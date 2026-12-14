@@ -12,6 +12,9 @@ __pycache__/
 .venv/
 venv/
 
+# Unduhan GTD dan hasil yang belum boleh dipublikasikan
+/data/private/
+
 # Rahasia dan lingkungan
 .env
 .env.*

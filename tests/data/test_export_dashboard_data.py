@@ -67,6 +67,7 @@ class DashboardExportTests(unittest.TestCase):
         meta = dataset["meta"]
         self.assertEqual(meta["totalIncidents"], 5)
         self.assertEqual(meta["coveredYears"], [1992, 1994, 1995])
+        self.assertEqual(meta["classBreaks"], [1, 21])
         self.assertEqual(meta["inputSha256"], hashlib.sha256(self.events.read_bytes()).hexdigest())
         self.assertNotIn(EVENTS[0][0], json.dumps(dataset))
         self.assertEqual([(r["year"], r["countryId"], r["incidents"]) for r in dataset["rows"]], [
@@ -116,6 +117,12 @@ class DashboardExportTests(unittest.TestCase):
                 manifest = {**self.manifest, "checks": {**checks, key: expected}}
                 with self.assertRaisesRegex(ValueError, f"{message} reconciliation failed"):
                     build_dashboard(self.events, manifest)
+
+    def test_refuses_class_breaks_the_map_cannot_render(self):
+        for breaks in ([2], [1, 1], [1, 20, 10], [1, 2, 3, 4, 5, 6]):
+            with self.subTest(breaks=breaks):
+                with self.assertRaisesRegex(ValueError, "positiveClassThresholds"):
+                    build_dashboard(self.events, {**self.manifest, "positiveClassThresholds": breaks})
 
     def test_preserves_country_without_geometry(self):
         path = self.add_crosswalk({"1": "shape-a", "2": "shape-b"})

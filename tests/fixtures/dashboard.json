@@ -6,7 +6,7 @@
     "yearMin": 1992,
     "yearMax": 1995,
     "coveredYears": [1992, 1994, 1995],
-    "positiveClassThresholds": [1, 21],
+    "classBreaks": [1, 21],
     "totalIncidents": 74
   },
   "regions": [

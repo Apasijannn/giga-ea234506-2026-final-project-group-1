@@ -46,9 +46,10 @@ def validate_manifest(manifest):
     require(isinstance(years, list) and years and all(is_year(y) and low <= y <= high for y in years)
             and years == sorted(set(years)), "coveredYears must be sorted, unique and within bounds")
     thresholds = manifest.get("positiveClassThresholds")
-    require(isinstance(thresholds, list) and thresholds and thresholds[0] == 1
+    require(isinstance(thresholds, list) and 1 <= len(thresholds) <= 5 and thresholds[0] == 1
             and all(type(n) is int and n > 0 for n in thresholds)
-            and thresholds == sorted(set(thresholds)), "Invalid positiveClassThresholds")
+            and thresholds == sorted(set(thresholds)),
+            "positiveClassThresholds must contain 1–5 increasing bounds starting at 1")
     return set(years)
 
 
@@ -176,9 +177,10 @@ def build_dashboard(events_path, manifest, geometry_path=None):
     verify_checks(manifest.get("checks"), counts, total, covered)
     crosswalk, geo_meta = validate_geometry(manifest.get("geometry"), geometry_path, countries)
     meta_keys = ("source", "sourceUrl", "release", "sourceSha256", "coverageEvidence", "yearMin", "yearMax",
-                 "coveredYears", "positiveClassThresholds")
+                 "coveredYears")
     meta = {key: manifest[key] for key in meta_keys}
-    meta.update(schemaVersion=1, inputSha256=sha256(events_path), totalIncidents=total)
+    meta.update(schemaVersion=1, inputSha256=sha256(events_path), totalIncidents=total,
+                classBreaks=manifest["positiveClassThresholds"])
     if geo_meta is not None:
         meta["geometry"] = geo_meta
     return {

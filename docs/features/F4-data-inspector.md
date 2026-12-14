@@ -22,6 +22,7 @@ F4 tidak mengambil JSON, menghitung ulang total/ranking, melengkapi kalender, me
 | `dashboard-2d/web/core/accessibility.mjs` | Utilitas satu pengumuman status untuk aplikasi |
 | `tests/data-inspector/model.test.mjs` | Kasus model lokal |
 | `tests/data-inspector/store-compat.test.mjs` | Kompatibilitas dengan store/query aktual |
+| `tests/data-inspector/f5-compat.test.mjs` | Kompatibilitas dengan fungsi seri dan model F5 aktual |
 | `tests/data-inspector/snapshots.mjs` | Snapshot sintetis lokal F4 |
 | `tests/data-inspector/preview.html`, `preview.mjs` | Preview pengembangan F4 |
 | `tests/data-inspector/dom-checks.html`, `dom-checks.mjs` | Pemeriksaan perilaku DOM |
@@ -54,25 +55,32 @@ Query menilai `status: complete` terhadap tahun sumber yang tercakup. Bila kalen
 
 ## Batas integrasi seri tahunan F5
 
-**Belum ada fungsi seri tahunan F5 yang diintegrasikan.** `activeRows` adalah agregat input query, bukan kalender lengkap. F4 tidak mengubahnya menjadi seri sendiri.
+**Fungsi `buildAnnualSeries` dan model F5 sudah diuji bersama F4**, mengikuti model Aditya pada commit `bba28b6`. Tampilan F5 dan pemasangan di aplikasi bersama belum terintegrasi. `activeRows` adalah agregat input query, bukan kalender lengkap. F4 tidak mengubahnya menjadi seri sendiri.
 
-Aplikasi harus memasok seri yang sama dengan F5, dalam konteks filter dan versi data yang sama. Bentuk baris masukan F4 saat ini:
+Aplikasi memasok objek hasil `buildAnnualSeries` yang sama kepada F4 dan F5, dalam konteks filter dan versi data yang sama:
 
 ```js
-[
-  { year: 1992, incidents: 8, coverage: 'complete' },
-  { year: 1993, incidents: null, coverage: 'unavailable', reason: 'Alasan bila diketahui' },
-  { year: 1994, incidents: 12, coverage: 'complete' },
-  { year: 1995, incidents: 24, coverage: 'complete' }
-]
+{
+  status: 'ready', // ready | no-observations | invalid-input
+  series: [
+    { year: 1992, incidents: 8 },
+    { year: 1993, incidents: null },
+    { year: 1994, incidents: 12 },
+    { year: 1995, incidents: 24 }
+  ]
+}
 ```
 
-Contoh tersebut sintetis. Bentuk baris ini adalah batas masukan lokal F4, **belum bukti persetujuan API F5**. Cocokkan dengan Aditya sebelum integrasi. Jika output F5 berbeda, petakan field di titik integrasi bersama tanpa menghitung ulang nilai atau melengkapi kalender di F4.
+Contoh tersebut sintetis. Adapter F4 menerima shape aktual Aditya tanpa mengubah fungsi F5. `invalid-input` atau wrapper/status yang tidak konsisten memblokir jawaban numerik. `no-observations` tetap menampilkan tahun/status jika kalender valid. Array lama dengan coverage eksplisit tetap didukung untuk preview lokal F4.
+
+Baris F5 belum memiliki metadata cakupan per negara. F4 menandai nilai tahunan non-null untuk satu negara sebagai tersedia. Untuk wilayah/global, nilai non-null tanpa metadata cakupan diberi penjelasan bahwa kelengkapan seluruh negara belum terkonfirmasi. Nilai tidak diubah. Metadata `coverage`/`reason` eksplisit pada baris, bila kelak dipasok melalui keputusan kontrak bersama, dipertahankan dan divalidasi.
+
+**Blocker aplikasi:** `runQuery` saat ini belum menghasilkan `annualTotals` (satu baris per tahun pada scope aktif) yang dibutuhkan `buildAnnualSeries`. Jangan memasukkan banyak baris country-year dari `activeRows` langsung ke fungsi tersebut pada scope wilayah/global karena tahun duplikat ditolak. Dayyan/Aditya perlu menyediakan agregasi tahunan bersama; F4 tidak menambahkan agregasi sendiri.
 
 Aturannya:
 
 - Tepat satu baris setiap tahun pada rentang inklusif; F4 mengurutkan salinan, bukan membuat tahun baru.
-- `complete`/`partial` memakai integer aman nonnegatif; `unavailable` wajib `incidents: null`.
+- Pada masukan F4 yang membawa metadata cakupan, `complete`/`partial` memakai integer aman nonnegatif; `unavailable` wajib `incidents: null`. Untuk hasil F5 tanpa metadata tersebut, adapter menerapkan batas interpretasi yang dijelaskan di atas.
 - `0` hanya bila terkonfirmasi; baris hilang tidak menjadi nol.
 - `reason` opsional, berdasarkan metadata yang diketahui; tanpa alasan, tampilkan bahwa ketersediaan belum dapat dipastikan.
 - Seri berisi seluruh `null` tetap dapat menampilkan tabel status bila ringkasan dan kalender valid.
@@ -94,6 +102,9 @@ import { mount } from './features/data-inspector/view.mjs';
 const inspector = mount(rootF4, store.dispatch);
 
 function renderF4(snapshot, annualSeriesForCurrentContext) {
+  // annualSeriesForCurrentContext adalah hasil buildAnnualSeries({
+  //   startYear, endYear, annualTotals
+  // }) yang sama dengan masukan deriveModel F5.
   const input = fromSharedSnapshot(snapshot, annualSeriesForCurrentContext);
   const model = deriveModel(input);
   inspector.render(model);
@@ -163,27 +174,28 @@ Ini bukan kutipan langsung dari Ware. Halaman kuliah yang dicoba sebelumnya tida
 Dari root repository:
 
 ```sh
-node --test tests/core/*.test.mjs tests/data-inspector/*.test.mjs
+node --test tests/core/*.test.mjs tests/data-inspector/*.test.mjs tests/temporal-analysis/*.test.mjs
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Jika Node Homebrew laptop gagal karena dependensi `simdjson`, runtime alternatif yang tersedia saat pemeriksaan:
 
 ```sh
-/Applications/ChatGPT.app/Contents/Resources/node --test tests/core/*.test.mjs tests/data-inspector/*.test.mjs
+/Applications/ChatGPT.app/Contents/Resources/node --test tests/core/*.test.mjs tests/data-inspector/*.test.mjs tests/temporal-analysis/*.test.mjs
 ```
 
-Runtime pemeriksaan: Node v24.22.3. Hasil pada 15 Desember 2026: **69 tes lulus**, terdiri dari 32 tes core milik Dayyan, 25 tes model F4, dan 12 tes kompatibilitas F4. Tes kompatibilitas memakai store/query aktual, tetapi seri tahunan masih test double sintetis, bukan fungsi F5 asli.
+Runtime pemeriksaan: Node v24.22.3. Hasil pada 15 Desember 2026: **87 tes lulus**, terdiri dari 32 tes core milik Dayyan, 25 tes model F4, 12 tes kompatibilitas store, 9 tes kompatibilitas model F4/F5, dan 9 tes model F5 milik Aditya. Tes F4/F5 memanggil fungsi seri dan model F5 aktual dengan data sintetis, serta memeriksa perubahan tahun melalui store. Tes store awal tetap memakai array sintetis untuk kompatibilitas batas lokal. Ini bukan bukti integrasi view F5 atau pengujian data asli.
 
 Buka `http://127.0.0.1:8000/tests/data-inspector/preview.html` untuk preview. Buka `http://127.0.0.1:8000/tests/data-inspector/dom-checks.html` untuk pemeriksaan DOM di browser. Hentikan server dengan Ctrl+C. File HTML ES modules perlu server, bukan dibuka dengan `file://`.
 
-Sebelas pemeriksaan DOM sebelumnya lulus pada emulator happy-dom (alat sementara di workspace pengembangan, bukan dependensi produksi). Pemeriksaan mencakup struktur tabel, dispatch, perubahan dari luar, fokus/lipatan, nol eksplisit, error/retry, label sebagai teks aman, scope global, cleanup, dan pengumuman. Ini tidak membuktikan layout, sentuhan, screen reader, atau integrasi F5 nyata. Preview menggunakan snapshot lokal dan simulasi aksi F5, bukan store aplikasi produksi.
+Sebelas pemeriksaan DOM sebelumnya lulus pada emulator happy-dom dan kemudian pada Safari melalui halaman pemeriksaan DOM. Alat emulator hanya sementara di workspace pengembangan, bukan dependensi produksi. Preview Safari juga diperiksa untuk nilai A/1995, nol B/1995, tahun tidak tersedia, tabel, dan error/retry. Pemeriksaan mencakup struktur tabel, dispatch, perubahan dari luar, fokus/lipatan, nol eksplisit, error/retry, label sebagai teks aman, scope global, cleanup, dan pengumuman. Ini tidak membuktikan layout, sentuhan, screen reader, atau integrasi F5 nyata. Preview menggunakan snapshot lokal dan simulasi aksi F5, bukan store aplikasi produksi.
 
 Angka penerimaan sintetis: A/periode = 44, A/1995 = 24, B/1995 = 0, C/1992 dan A/1993 tidak tersedia; R = 64 dan global = 74. Jangan menyebut angka ini statistik GTD.
 
 ## Checklist integrasi dan pekerjaan tersisa
 
-- [ ] Sepakati shape seri dengan Aditya dan gunakan seri bersama untuk F4/F5.
+- [x] Sesuaikan adapter dan uji model F4 dengan shape hasil seri F5 aktual.
+- [ ] Pasok satu hasil seri bersama ke kedua view lewat aplikasi; lengkapi agregasi `annualTotals` bersama Dayyan/Aditya.
 - [ ] Pasang root, lifecycle render, CSS, serta satu pengumuman status di app bersama.
 - [ ] Uji pemilihan tahun dua arah F4/F5; perubahan negara/wilayah/periode; reset dan retry.
 - [ ] Cocokkan formatter, token, serta angka/ranking dengan F2/F3.

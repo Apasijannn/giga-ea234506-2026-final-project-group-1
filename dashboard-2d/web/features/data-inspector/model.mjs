@@ -15,9 +15,29 @@ function validObservation(value, coverage) {
 function blocked(kind, message, retry = false) {
   return { kind, message, retry, rows: [], announcement: message };
 }
-/** Adapt Dayyan's store snapshot to the F4 view boundary.
- * annualSeries is supplied by app/F5, not computed here. Its row shape remains
- * {year, incidents, coverage, reason?}; agree this boundary with the F5 owner.
+/** Read Aditya's {status, series} result without completing/aggregating again.
+ * A bare aggregate count does not prove all countries were observed that year.
+ * Preserve explicit row coverage if app supplies it; otherwise disclose that limit.
+ */
+function readSharedAnnualSeries(annualSeries, scope) {
+  if (Array.isArray(annualSeries) || annualSeries === undefined) return annualSeries;
+  if (!annualSeries || !['ready', 'no-observations'].includes(annualSeries.status) ||
+      !Array.isArray(annualSeries.series)) return null;
+  const hasValues = annualSeries.series.some(row => row?.incidents !== null && row?.incidents !== undefined);
+  if ((annualSeries.status === 'ready') !== hasValues) return null;
+  return annualSeries.series.map(row => {
+    if (!row || typeof row !== 'object') return row;
+    const missing = row.incidents === null;
+    return {
+      ...row,
+      coverage: row.coverage ?? (missing ? 'unavailable' : scope === 'country' ? 'complete' : 'partial'),
+      reason: row.reason ?? (!missing && scope !== 'country' && row.coverage === undefined ?
+        'Nilai teramati; kelengkapan seluruh negara pada tahun ini belum terkonfirmasi.' : '')
+    };
+  });
+}
+/** Adapt Dayyan's store snapshot and the SAME buildAnnualSeries result as F5.
+ * Legacy arrays with explicit coverage remain accepted for isolated F4 previews.
  */
 export function fromSharedSnapshot(snapshot, annualSeries = snapshot?.annualSeries) {
   if (!snapshot || snapshot.loadState !== 'ready' || !snapshot.state) return snapshot;
@@ -38,7 +58,7 @@ export function fromSharedSnapshot(snapshot, annualSeries = snapshot?.annualSeri
   const coverage = item?.status === 'complete' && !calendarComplete ? 'partial' : item?.status;
   return {
     loadState: snapshot.loadState, state: s, validationError: snapshot.rangeError,
-    annualSeries,
+    annualSeries: readSharedAnnualSeries(annualSeries, scope),
     summary: item && {
       scope, label: country ? item.label : scope === 'region' ? region?.label : 'Global',
       regionLabel: countryRegion?.label, countryId: s.countryId, regionId: s.regionId,

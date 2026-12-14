@@ -1,0 +1,26 @@
+.f4-inspector { background: var(--surface, #fff); color: var(--text, #172b4d); border: 1px solid #ccd5e0; border-radius: 12px; padding: 24px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+.f4-inspector [hidden] { display: none !important; }
+.f4-inspector h2, .f4-inspector h3 { line-height: 1.3; margin: 0 0 16px; overflow-wrap: anywhere; }
+.f4-inspector h2 { font-size: 1.375rem; }
+.f4-inspector h3 { font-size: 1.125rem; }
+.f4-inspector p { margin: 8px 0; }
+.f4-inspector .f4-period, .f4-inspector .f4-note { color: var(--text-secondary, #43566f); }
+.f4-inspector .f4-total { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.f4-inspector .f4-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; }
+.f4-inspector label { font-weight: 600; }
+.f4-inspector select, .f4-inspector button { font: inherit; min-height: 44px; max-width: 100%; color: inherit; background: var(--surface, #fff); border: 1px solid #7186a3; border-radius: 6px; padding: 8px 12px; }
+.f4-inspector button, .f4-inspector select, .f4-inspector summary { cursor: pointer; }
+.f4-inspector :focus-visible { outline: 3px solid var(--selection, #1556b0); outline-offset: 3px; }
+.f4-inspector .f4-answer { padding: 16px; border-left: 4px solid var(--selection, #1556b0); background: var(--background, #f5f7fa); overflow-wrap: anywhere; }
+.f4-inspector summary { padding: 16px 0; font-weight: 600; }
+.f4-inspector .f4-table-scroll { overflow-x: auto; }
+.f4-inspector table { border-collapse: collapse; width: 100%; }
+.f4-inspector caption { text-align: left; padding: 8px 0 16px; color: var(--text-secondary, #43566f); }
+.f4-inspector th, .f4-inspector td { padding: 12px; text-align: left; border-bottom: 1px solid #ccd5e0; vertical-align: top; }
+.f4-inspector thead { background: var(--background, #f5f7fa); }
+.f4-inspector .f4-number { text-align: right; font-variant-numeric: tabular-nums; }
+.f4-inspector .f4-selected { background: #edf3fc; }
+.f4-inspector .f4-selected th { box-shadow: inset 4px 0 var(--selection, #1556b0); }
+.f4-inspector [aria-pressed="true"] { font-weight: 700; border: 2px solid var(--selection, #1556b0); }
+@media (max-width: 480px) { .f4-inspector { padding: 16px; } .f4-inspector th, .f4-inspector td { padding: 8px; } }
+@media (forced-colors: active) { .f4-inspector .f4-selected th { border-left: 4px solid Highlight; } }

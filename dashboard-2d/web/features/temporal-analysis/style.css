@@ -1,0 +1,39 @@
+.f5-trend {
+  min-width: 0;
+  color: var(--color-text, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
+.f5-trend .f5-context {
+  font-weight: var(--font-weight-bold, 600);
+  margin: 0 0 var(--space-2, 0.5rem);
+}
+
+.f5-trend .f5-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-label, 14px);
+}
+
+.f5-trend .f5-chart text { fill: currentColor; }
+.f5-trend .f5-grid { stroke: var(--color-border, currentColor); }
+.f5-trend .f5-line { fill: none; stroke: var(--color-mark, currentColor); stroke-width: 2; }
+.f5-trend .f5-point { fill: var(--color-mark, currentColor); }
+.f5-trend .f5-summary { margin: var(--space-2, 0.5rem) 0 0; }
+
+.f5-trend .f5-year-control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.f5-trend .f5-year-control select { font: inherit; max-width: 100%; min-height: 2.75rem; }
+.f5-trend :is(select, a):focus-visible {
+  outline: var(--focus-ring, 3px solid currentColor);
+  outline-offset: var(--focus-offset, 2px);
+}
+.f5-trend .f5-hit { fill: transparent; cursor: pointer; }
+.f5-trend .f5-selected-year { stroke: var(--selection-stroke, currentColor); stroke-dasharray: 4 3; }
+.f5-trend .f5-selection-ring {
+  fill: none;
+  stroke: var(--selection-stroke, currentColor);
+  stroke-width: var(--selection-stroke-width, 2px);
+}
+.f5-trend .f5-selection { font-weight: var(--font-weight-bold, 600); margin: .5rem 0 0; }

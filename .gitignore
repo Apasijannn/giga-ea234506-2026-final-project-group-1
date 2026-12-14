@@ -15,6 +15,7 @@ venv/
 # Secrets and environment files
 .env
 .env.*
+README.md
 
 # Operating system and editor files
 .DS_Store

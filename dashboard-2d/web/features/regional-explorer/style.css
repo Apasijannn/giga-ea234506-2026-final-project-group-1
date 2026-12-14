@@ -1,4 +1,4 @@
-/* F2 peta dunia. Semua selector berawalan .f2 agar tidak mengenai panel lain. Warna dari styles/tokens.css. */
+/* F2 world map. Every selector starts with .f2 so other panels are not affected. Colours come from styles/tokens.css. */
 
 .f2-label { display: block; margin-bottom: var(--space-1); font-size: var(--font-size-label); font-weight: var(--font-weight-bold); color: var(--color-text); }
 .f2-select {
@@ -22,7 +22,7 @@
 .f2-map { position: relative; margin-top: var(--space-2); }
 .f2-map svg { display: block; width: 100%; height: auto; overflow: hidden; }
 
-/* Isian. 'unavailable' memakai atribut fill (arsiran) dari view.mjs. */
+/* Fills. 'unavailable' uses the fill attribute (hatching) set in view.mjs. */
 .f2-map path, .f2-swatch rect { stroke: var(--map-country-stroke); stroke-width: var(--map-country-stroke-width); vector-effect: non-scaling-stroke; }
 .f2 .f2-fill-class-1 { fill: var(--choropleth-1); }
 .f2 .f2-fill-class-2 { fill: var(--choropleth-2); }
@@ -35,7 +35,7 @@
 .f2-hatch-base { fill: var(--map-unavailable-fill); }
 .f2-hatch-line { fill: var(--map-unavailable-hatch); }
 
-/* Pilihan: garis utuh. Pratinjau: garis putus. Keduanya tidak menangkap kursor. */
+/* Selection: solid line. Preview: dashed line. Neither captures the pointer. */
 .f2-map .f2-outline { fill: none; pointer-events: none; stroke-linejoin: round; }
 .f2-map .f2-halo { stroke: var(--selection-halo); stroke-width: var(--selection-halo-width); }
 .f2-map .f2-selected { stroke: var(--selection-stroke); stroke-width: var(--selection-stroke-width); }

@@ -1,13 +1,13 @@
 /**
- * Data SINTETIS dari tabel contoh di dokumen kontrak. Hanya untuk tes core.
- * Baris yang tidak ada berarti "tidak tersedia". B/1995 adalah nol eksplisit.
+ * SYNTHETIC data from the example table in the contract document. For core tests only.
+ * A missing row means "unavailable". B/1995 is an explicit zero.
  */
 export function sampleData() {
   return {
     meta: {
       schemaVersion: 1,
-      source: 'sintetis',
-      release: 'contoh',
+      source: 'synthetic',
+      release: 'sample',
       yearMin: 1992,
       yearMax: 1995,
       coveredYears: [1992, 1994, 1995],
@@ -15,13 +15,13 @@ export function sampleData() {
       classBreaks: [1, 21],
     },
     regions: [
-      { regionId: 'R', label: 'Wilayah R' },
-      { regionId: 'S', label: 'Wilayah S' },
+      { regionId: 'R', label: 'Region R' },
+      { regionId: 'S', label: 'Region S' },
     ],
     countries: [
-      { countryId: 'A', label: 'Negara A', regionId: 'R', geometryId: 'geo-a' },
-      { countryId: 'B', label: 'Negara B', regionId: 'R', geometryId: 'geo-b' },
-      { countryId: 'C', label: 'Negara C', regionId: 'S', geometryId: null },
+      { countryId: 'A', label: 'Country A', regionId: 'R', geometryId: 'geo-a' },
+      { countryId: 'B', label: 'Country B', regionId: 'R', geometryId: 'geo-b' },
+      { countryId: 'C', label: 'Country C', regionId: 'S', geometryId: null },
     ],
     rows: [
       { year: 1992, regionId: 'R', countryId: 'A', incidents: 8 },

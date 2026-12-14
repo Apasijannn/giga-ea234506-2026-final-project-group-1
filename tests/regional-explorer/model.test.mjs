@@ -19,25 +19,25 @@ const period = (startYear, endYear) => ({ type: 'SET_PERIOD', startYear, endYear
 const shape = (model, id) => model.shapes.find((s) => s.geometryId === id);
 const fills = (model) => Object.fromEntries(model.shapes.map((s) => [s.geometryId, s.fill]));
 
-test('kelas warna mengikuti ambang metadata: A 44 di kelas 2, B 20 di kelas 1', () => {
+test('colour classes follow the metadata breaks: A 44 in class 2, B 20 in class 1', () => {
   const model = modelAfter();
   assert.equal(shape(model, 'geo-a').fill, 'class-2');
   assert.equal(shape(model, 'geo-b').fill, 'class-1');
 });
 
-test('nol eksplisit dan data tidak tersedia memakai isian berbeda', () => {
+test('explicit zero and unavailable data use different fills', () => {
   assert.equal(shape(modelAfter([period(1995, 1995)]), 'geo-b').fill, 'zero');
   assert.equal(shape(modelAfter([period(1993, 1993)]), 'geo-b').fill, 'unavailable');
 });
 
-test('di luar wilayah aktif diredupkan tanpa angka atau peringkat', () => {
+test('countries outside the active region are dimmed, without values or ranks', () => {
   const model = modelAfter([region('S')]);
   const a = shape(model, 'geo-a');
   assert.equal(a.fill, 'outside');
-  assert.deepEqual(a.preview, ['Negara A', 'Wilayah R', 'Di luar wilayah aktif']);
+  assert.deepEqual(a.preview, ['Country A', 'Region R', 'Outside the active region']);
 });
 
-test('memilih B memindahkan outline saja, semua isian tetap', () => {
+test('selecting B moves only the outline; every fill stays the same', () => {
   const before = modelAfter([region('R'), country('A')]);
   const after = modelAfter([region('R'), country('B')]);
   assert.deepEqual(fills(after), fills(before));
@@ -45,81 +45,81 @@ test('memilih B memindahkan outline saja, semua isian tetap', () => {
   assert.equal(after.selectedGeometryId, 'geo-b');
 });
 
-test('pratinjau memuat nama, wilayah, periode, total, dan peringkat sesuai lingkup', () => {
+test('the preview holds name, region, period, total and rank for the active scope', () => {
   assert.deepEqual(shape(modelAfter([region('R')]), 'geo-b').preview, [
-    'Negara B', 'Wilayah R', '1992–1995', '20 insiden tercatat', 'Peringkat #2 di Wilayah R',
+    'Country B', 'Region R', '1992–1995', '20 recorded incidents', 'Rank #2 in Region R',
   ]);
-  assert.equal(shape(modelAfter(), 'geo-b').preview.at(-1), 'Peringkat #2 dari semua wilayah');
+  assert.equal(shape(modelAfter(), 'geo-b').preview.at(-1), 'Rank #2 across all regions');
 });
 
-test('pratinjau data tidak tersedia tidak menyebut angka atau peringkat', () => {
+test('the preview for unavailable data mentions no value or rank', () => {
   assert.deepEqual(shape(modelAfter([period(1993, 1993)]), 'geo-a').preview, [
-    'Negara A', 'Wilayah R', '1993', 'Data tidak tersedia',
+    'Country A', 'Region R', '1993', 'Data unavailable',
   ]);
 });
 
-test('total sebagian menyebut jumlah tahun teramati', () => {
+test('a partial total states how many years were observed', () => {
   const data = sampleData();
   data.rows = data.rows.filter((r) => !(r.countryId === 'A' && r.year === 1992));
-  assert.ok(shape(modelAfter([], data), 'geo-a').preview.includes('36 insiden tercatat (2 dari 3 tahun tercakup)'));
+  assert.ok(shape(modelAfter([], data), 'geo-a').preview.includes('36 recorded incidents (2 of 3 covered years)'));
 });
 
-test('bentuk yang tidak ada di data: tidak tersedia, atau luar wilayah saat ada filter', () => {
+test('a shape missing from the data is unavailable, or outside when a region is active', () => {
   const x = shape(modelAfter(), 'geo-x');
   assert.equal(x.fill, 'unavailable');
-  assert.deepEqual(x.preview, ['Bentuk X', 'Tidak ada padanan di sumber data']);
+  assert.deepEqual(x.preview, ['Shape X', 'No match in the source data']);
   assert.equal(shape(modelAfter([region('R')]), 'geo-x').fill, 'outside');
 });
 
-test('negara tanpa geometri tetap dilaporkan dengan angkanya', () => {
-  assert.deepEqual(modelAfter().unmapped, [{ label: 'Negara C', valueText: '10 insiden' }]);
+test('a country without geometry is still reported with its value', () => {
+  assert.deepEqual(modelAfter().unmapped, [{ label: 'Country C', valueText: '10 incidents' }]);
   assert.deepEqual(modelAfter([region('R')]).unmapped, []);
 });
 
-test('negara kedua yang memakai bentuk sama dilaporkan sebagai tanpa batas, bukan ditimpa', () => {
+test('a second country using the same shape is reported as unmapped, not overwritten', () => {
   const data = sampleData();
   data.countries[1].geometryId = 'geo-a';
   const model = modelAfter([], data);
-  assert.equal(shape(model, 'geo-a').preview[0], 'Negara A');
-  assert.ok(model.unmapped.some((c) => c.label === 'Negara B'));
+  assert.equal(shape(model, 'geo-a').preview[0], 'Country A');
+  assert.ok(model.unmapped.some((c) => c.label === 'Country B'));
 });
 
-test('legenda: nol, tiap kelas, tidak tersedia, luar wilayah; tetap saat filter berubah', () => {
+test('legend: zero, each class, unavailable, outside; unchanged when filters change', () => {
   const { legend } = modelAfter();
   assert.deepEqual(legend, [
-    { fill: 'zero', label: '0 (tercatat nol)' },
+    { fill: 'zero', label: '0 (recorded zero)' },
     { fill: 'class-1', label: '1–20' },
     { fill: 'class-2', label: '21+' },
-    { fill: 'unavailable', label: 'Data tidak tersedia' },
-    { fill: 'outside', label: 'Di luar wilayah aktif' },
+    { fill: 'unavailable', label: 'Data unavailable' },
+    { fill: 'outside', label: 'Outside the active region' },
   ]);
   assert.deepEqual(modelAfter([region('S'), period(1995, 1995)]).legend, legend);
 });
 
-test('daftar wilayah selalu lengkap, menurun, dan menyebut status cakupan', () => {
+test('the region list is always complete, descending and states coverage', () => {
   const { regionList, globalText } = modelAfter([region('S')]);
   assert.deepEqual(regionList, [
-    { label: 'Wilayah R', valueText: '64 insiden', rankText: '#1', statusText: 'Data lengkap', active: false },
-    { label: 'Wilayah S', valueText: '10 insiden', rankText: '#2', statusText: 'Data sebagian', active: true },
+    { label: 'Region R', valueText: '64 incidents', rankText: '#1', statusText: 'Complete data', active: false },
+    { label: 'Region S', valueText: '10 incidents', rankText: '#2', statusText: 'Partial data', active: true },
   ]);
-  assert.equal(globalText, '74 insiden');
+  assert.equal(globalText, '74 incidents');
 });
 
-test('wilayah seri ditampilkan dengan peringkat yang sama', () => {
+test('tied regions share the same rank', () => {
   const data = sampleData();
   data.rows.push({ year: 1992, regionId: 'S', countryId: 'C', incidents: 54 });
   assert.deepEqual(modelAfter([], data).regionList.map((r) => r.rankText), ['#1', '#1']);
 });
 
-test('ringkasan teks menyebut periode, lingkup, dan pilihan', () => {
-  assert.equal(modelAfter([region('R')]).scopeText, '1992–1995 · Wilayah R: 64 insiden');
-  assert.equal(modelAfter().scopeText, '1992–1995 · Semua wilayah: 74 insiden');
-  assert.equal(modelAfter([country('A')]).selectionText, 'Dipilih: Negara A, 44 insiden.');
-  assert.equal(modelAfter([country('C')]).selectionText, 'Dipilih: Negara C, 10 insiden. Batas negara tidak tersedia di peta.');
+test('the text summary states period, scope and selection', () => {
+  assert.equal(modelAfter([region('R')]).scopeText, '1992–1995 · Region R: 64 incidents');
+  assert.equal(modelAfter().scopeText, '1992–1995 · All regions: 74 incidents');
+  assert.equal(modelAfter([country('A')]).selectionText, 'Selected: Country A, 44 incidents.');
+  assert.equal(modelAfter([country('C')]).selectionText, 'Selected: Country C, 10 incidents. No boundary available on the map.');
   assert.equal(modelAfter().selectionText, null);
 });
 
-test('geometri gagal: daftar wilayah dan pilihan tetap ada', () => {
+test('geometry failure keeps the region list and the selection', () => {
   const store = createStore();
   store.setData(sampleData());
   store.setGeometryState('error');
@@ -130,8 +130,17 @@ test('geometri gagal: daftar wilayah dan pilihan tetap ada', () => {
   assert.equal(model.regionList.length, 2);
 });
 
-test('sebelum data siap model tidak memuat angka', () => {
+test('before data is ready the model holds no values', () => {
   const model = deriveModel(createStore().getSnapshot());
   assert.equal(model.loadState, 'loading');
   assert.deepEqual([model.shapes, model.regionList, model.legend], [[], [], []]);
+});
+
+test('a single incident uses the singular form', () => {
+  const data = sampleData();
+  data.rows = [{ year: 1992, regionId: 'R', countryId: 'A', incidents: 1 }];
+  const model = modelAfter([country('A')], data);
+  assert.equal(model.globalText, '1 incident');
+  assert.equal(model.selectionText, 'Selected: Country A, 1 incident.');
+  assert.ok(shape(model, 'geo-a').preview.includes('1 recorded incident (1 of 3 covered years)'));
 });

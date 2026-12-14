@@ -1,35 +1,35 @@
 /**
- * view.mjs: peta dunia, dropdown Wilayah, dan daftar total wilayah (F2).
+ * view.mjs: world map, Region dropdown and list of region totals (F2).
  *
- * root = { control, content }: slot dropdown dan slot isi panel, disediakan app.mjs.
- * Hover hanya pratinjau lokal. Peta tidak pernah mengirim aksi; hanya dropdown dan tombol coba lagi.
+ * root = { control, content }: the dropdown slot and the panel content slot, provided by app.mjs.
+ * Hover is a local preview. The map never sends actions; only the dropdown and the retry button do.
  */
 import { HEIGHT, WIDTH, toPath } from './projection.mjs';
 
 const SVG = 'http://www.w3.org/2000/svg';
-/** Jeda agar kursor sempat masuk ke tooltip tanpa berganti negara. */
+/** Delay that lets the pointer reach the tooltip without switching country. */
 const HOVER_DELAY = 180;
 
 export function mount(root, dispatch) {
   const events = new AbortController();
   const on = (target, type, listener) => target.addEventListener(type, listener, { signal: events.signal });
 
-  // Dropdown Wilayah
+  // Region dropdown
   const select = element('select', { id: 'f2-region', className: 'f2-select' });
-  const label = element('label', { htmlFor: select.id, className: 'f2-label', textContent: 'Wilayah' });
+  const label = element('label', { htmlFor: select.id, className: 'f2-label', textContent: 'Region' });
   root.control.replaceChildren(label, select);
 
-  // Isi panel
+  // Panel content
   const scope = element('p', { className: 'f2-scope' });
   const selection = element('p', { className: 'f2-selection' });
   const hint = element('p', { className: 'f2-hint', id: 'f2-hint' });
   hint.append(
-    'Warna menunjukkan jumlah insiden tercatat, bukan risiko per penduduk. Peta tidak memilih negara; gunakan dropdown Negara.',
-    element('span', { className: 'f2-hover-hint', textContent: ' Arahkan kursor ke peta untuk pratinjau.' }),
+    'Colour shows the number of recorded incidents, not risk per person. The map does not select countries; use the Country dropdown.',
+    element('span', { className: 'f2-hover-hint', textContent: ' Hover over the map for a preview.' }),
   );
 
   const svg = svgElement('svg', {
-    viewBox: `0 0 ${WIDTH} ${HEIGHT}`, role: 'img', 'aria-label': 'Peta dunia insiden tercatat per negara', 'aria-describedby': 'f2-scope f2-hint',
+    viewBox: `0 0 ${WIDTH} ${HEIGHT}`, role: 'img', 'aria-label': 'World map of recorded incidents by country', 'aria-describedby': 'f2-scope f2-hint',
   });
   scope.id = 'f2-scope';
   svg.append(hatchPattern());
@@ -41,27 +41,27 @@ export function mount(root, dispatch) {
   svg.append(land, hoverHalo, hoverOutline, halo, outline);
 
   const tooltip = element('div', { className: 'f2-tooltip', hidden: true });
-  tooltip.setAttribute('aria-hidden', 'true'); // isi yang sama ada di tabel negara F3
+  tooltip.setAttribute('aria-hidden', 'true'); // the F3 country table holds the same content
   const map = element('div', { className: 'f2-map' });
   map.append(svg, tooltip);
 
   const message = element('p', { className: 'f2-message' });
-  const retry = element('button', { type: 'button', className: 'f2-retry', textContent: 'Coba muat peta lagi' });
+  const retry = element('button', { type: 'button', className: 'f2-retry', textContent: 'Retry loading the map' });
   const legend = element('ul', { className: 'f2-legend' });
-  legend.setAttribute('aria-label', 'Legenda warna, jumlah insiden');
+  legend.setAttribute('aria-label', 'Colour legend, number of incidents');
   const unmapped = element('details', { className: 'f2-unmapped' });
 
-  const regionHeading = element('h3', { className: 'f2-subheading', textContent: 'Total per wilayah' });
+  const regionHeading = element('h3', { className: 'f2-subheading', textContent: 'Totals by region' });
   const regionList = element('ol', { className: 'f2-regions' });
   const globalTotal = element('p', { className: 'f2-global' });
 
-  const heading = element('h2', { className: 'f2-heading', tabIndex: -1, textContent: 'Peta dunia: insiden per negara' });
+  const heading = element('h2', { className: 'f2-heading', tabIndex: -1, textContent: 'World map: incidents by country' });
   root.content.classList.add('f2');
   root.content.replaceChildren(
     heading, scope, map, message, retry, legend, selection, hint, unmapped, regionHeading, regionList, globalTotal,
   );
 
-  // Status lokal view
+  // Local view state
   let model = null;
   let drawnGeometry = null;
   let drawnRegions = null;
@@ -75,11 +75,11 @@ export function mount(root, dispatch) {
     dispatch({ type: 'SET_REGION', regionId: region ? region.regionId : null });
   });
   on(retry, 'click', () => {
-    heading.focus(); // tombol ini segera disembunyikan; jangan biarkan fokus keyboard hilang
+    heading.focus(); // this button is about to be hidden; do not lose keyboard focus
     dispatch({ type: 'RETRY', target: 'geometry' });
   });
 
-  // Pratinjau hover. Sentuhan diabaikan: informasinya ada di tabel F3.
+  // Hover preview. Touch is ignored: the information is in the F3 table.
   on(land, 'pointerover', (event) => {
     if (event.pointerType === 'touch') return;
     const id = event.target.dataset.id;
@@ -99,7 +99,7 @@ export function mount(root, dispatch) {
   on(tooltip, 'pointerleave', () => schedule(hidePreview, HOVER_DELAY));
   on(document, 'keydown', (event) => {
     if (event.key !== 'Escape' || hoverId === null) return;
-    // Tooltip yang hilang membuat negara di bawah kursor menerima pointerover baru; jangan buka lagi.
+    // Hiding the tooltip gives the country under the pointer a new pointerover; do not reopen it.
     dismissedId = hoverId;
     hidePreview();
   });
@@ -150,7 +150,7 @@ export function mount(root, dispatch) {
 
   function drawRegionOptions(regions) {
     select.replaceChildren(
-      ...['Semua wilayah', ...regions.map((region) => region.label)].map((text) => element('option', { textContent: text })),
+      ...['All regions', ...regions.map((region) => region.label)].map((text) => element('option', { textContent: text })),
     );
     drawnRegions = regions;
   }
@@ -178,7 +178,7 @@ export function mount(root, dispatch) {
     for (const shape of model.shapes) {
       const path = paths.get(shape.geometryId);
       path.setAttribute('class', `f2-fill-${shape.fill}`);
-      // url() di CSS eksternal dihitung relatif ke file CSS, jadi arsiran dipasang lewat atribut.
+      // url() in external CSS resolves against the CSS file, so hatching is set as an attribute.
       path.setAttribute('fill', shape.fill === 'unavailable' ? 'url(#f2-hatch)' : '');
     }
     trace([halo, outline], model.selectedGeometryId);
@@ -201,7 +201,7 @@ export function mount(root, dispatch) {
     const names = element('ul', {});
     names.append(...model.unmapped.map((row) => element('li', { textContent: `${row.label}: ${row.valueText}` })));
     unmapped.replaceChildren(
-      element('summary', { textContent: `${model.unmapped.length} negara tanpa batas di peta` }),
+      element('summary', { textContent: `Countries without a boundary on the map: ${model.unmapped.length}` }),
       names,
     );
 
@@ -210,7 +210,7 @@ export function mount(root, dispatch) {
       if (row.active) item.setAttribute('aria-current', 'true');
       item.append(
         element('span', { className: 'f2-rank', textContent: row.rankText }),
-        element('span', { className: 'f2-name', textContent: row.active ? `${row.label} (aktif)` : row.label }),
+        element('span', { className: 'f2-name', textContent: row.active ? `${row.label} (active)` : row.label }),
         element('span', { className: 'f2-value', textContent: row.valueText }),
         element('span', { className: 'f2-status', textContent: row.statusText }),
       );
@@ -230,10 +230,10 @@ export function mount(root, dispatch) {
 }
 
 function messageOf({ loadState, geometryState }) {
-  if (loadState === 'error') return 'Data tidak dapat dimuat.';
-  if (loadState === 'loading') return 'Memuat data…';
-  if (geometryState === 'error') return 'Peta gagal dimuat. Angka, peringkat, dan tabel tetap dapat dipakai.';
-  return geometryState === 'loading' ? 'Memuat peta…' : '';
+  if (loadState === 'error') return 'The data could not be loaded.';
+  if (loadState === 'loading') return 'Loading data…';
+  if (geometryState === 'error') return 'The map could not be loaded. Values, rankings and tables still work.';
+  return geometryState === 'loading' ? 'Loading map…' : '';
 }
 
 function setText(node, text) {

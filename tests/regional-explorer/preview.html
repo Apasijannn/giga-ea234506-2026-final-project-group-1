@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preview F2 (data sintetis)</title>
+<title>F2 preview (synthetic data)</title>
 <link rel="stylesheet" href="../../dashboard-2d/web/styles/tokens.css">
 <link rel="stylesheet" href="../../dashboard-2d/web/features/regional-explorer/style.css">
 <style>
@@ -10,17 +10,17 @@
   #content { padding: 16px; background: var(--color-surface); border-radius: var(--radius-panel); }
   #tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 16px; }
 </style>
-<!-- Jalankan dari root repo: python -m http.server 8000, lalu buka /tests/regional-explorer/preview.html -->
-<p><strong>DATA DAN BENTUK SINTETIS.</strong> Hanya untuk pengembangan F2. Kontrol lain meniru F1 dan F3.</p>
+<!-- Run from the repo root: python -m http.server 8000, then open /tests/regional-explorer/preview.html -->
+<p><strong>SYNTHETIC DATA AND SHAPES.</strong> For F2 development only. The other controls stand in for F1 and F3.</p>
 <div id="tools">
   <div id="control"></div>
-  <label>Negara (F3)<br><select id="country"></select></label>
-  <label>Sampai (F1)<br><select id="end"><option>1995<option>1994<option>1992</select></label>
+  <label>Country (F3)<br><select id="country"></select></label>
+  <label>To (F1)<br><select id="end"><option>1995<option>1994<option>1992</select></label>
   <button id="reset">Reset</button>
-  <button id="fail">Gagalkan peta</button>
+  <button id="fail">Fail the map</button>
 </div>
 <section id="content"></section>
-<p>Aksi terkirim: <code id="log">-</code></p>
+<p>Actions sent: <code id="log">-</code></p>
 <script type="module">
   import { createStore } from '../../dashboard-2d/web/core/store.mjs';
   import { deriveModel } from '../../dashboard-2d/web/features/regional-explorer/model.mjs';
@@ -40,7 +40,7 @@
   store.subscribe((snapshot) => {
     view.render(deriveModel(snapshot));
     const { regionId, countryId, endYear } = snapshot.state ?? {};
-    $('country').replaceChildren(new Option('Semua negara', ''), ...snapshot.countries
+    $('country').replaceChildren(new Option('All countries', ''), ...snapshot.countries
       .filter((c) => regionId === null || c.regionId === regionId)
       .map((c) => new Option(c.label, c.countryId, false, c.countryId === countryId)));
     $('end').value = endYear;

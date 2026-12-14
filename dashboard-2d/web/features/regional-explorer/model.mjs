@@ -1,10 +1,10 @@
 /**
- * model.mjs: snapshot bersama menjadi model peta F2. Fungsi murni, tanpa DOM.
- * Angka dan peringkat berasal dari query.mjs; tidak ada yang dihitung ulang di sini.
+ * model.mjs: turns the shared snapshot into the F2 map model. Pure functions, no DOM.
+ * Counts and ranks come from query.mjs; nothing is recalculated here.
  */
-import { formatCount, formatIncidents, formatPeriod, formatRank } from '../../core/format.mjs';
+import { formatCount, formatPeriod, formatRank } from '../../core/format.mjs';
 
-const STATUS_TEXT = { complete: 'Data lengkap', partial: 'Data sebagian', unavailable: 'Data tidak tersedia' };
+const STATUS_TEXT = { complete: 'Complete data', partial: 'Partial data', unavailable: 'Data unavailable' };
 
 export function deriveModel(snapshot) {
   const { loadState, geometryState, geometry, regions, state } = snapshot;
@@ -32,22 +32,22 @@ export function deriveModel(snapshot) {
     legend: toLegend(context.breaks),
     regionList: snapshot.regionTotals.map((row) => ({
       label: row.label,
-      valueText: formatIncidents(row.total),
-      rankText: formatRank(row.rank),
+      valueText: countText(row.total),
+      rankText: row.rank === null ? 'Unranked' : formatRank(row.rank),
       statusText: STATUS_TEXT[row.status],
       active: row.regionId === state.regionId,
     })),
     unmapped: geometryState !== 'ready' ? [] : snapshot.countrySummaries
       .filter((row) => !isMapped(row))
-      .map((row) => ({ label: row.label, valueText: formatIncidents(row.total) })),
-    globalText: formatIncidents(snapshot.globalTotal.total),
+      .map((row) => ({ label: row.label, valueText: countText(row.total) })),
+    globalText: countText(snapshot.globalTotal.total),
     scopeText: scopeText(snapshot, context),
     selectionText: selected ? selectionText(context.summaries.get(selected.countryId), geometryState, isMapped(selected)) : null,
     selectedGeometryId: selected && isMapped(selected) ? selected.geometryId : null,
   };
 }
 
-/** Satu bentuk untuk satu negara. Negara berikutnya dengan bentuk sama dilaporkan sebagai tanpa batas. */
+/** One shape per country. A later country using the same shape is reported as having no boundary. */
 function matchGeometry(countries, features) {
   const ids = new Set(features.map((feature) => feature.id));
   const mapped = new Map();
@@ -63,34 +63,34 @@ function toShape(feature, country, { state, breaks, regionLabels, summaries }) {
     return {
       geometryId,
       fill: state.regionId === null ? 'unavailable' : 'outside',
-      preview: [feature.properties.name, 'Tidak ada padanan di sumber data'],
+      preview: [feature.properties.name, 'No match in the source data'],
     };
   }
 
   const regionLabel = regionLabels.get(country.regionId);
   const row = summaries.get(country.countryId);
   if (!row) {
-    return { geometryId, fill: 'outside', preview: [country.label, regionLabel, 'Di luar wilayah aktif'] };
+    return { geometryId, fill: 'outside', preview: [country.label, regionLabel, 'Outside the active region'] };
   }
 
   const identity = [country.label, regionLabel, formatPeriod(row.startYear, row.endYear)];
   if (row.total === null) {
     return { geometryId, fill: 'unavailable', preview: [...identity, STATUS_TEXT.unavailable] };
   }
-  const coverage = row.status === 'partial' ? ` (${row.observedYears} dari ${row.coveredYears} tahun tercakup)` : '';
-  const rankScope = row.rankScope === null ? 'dari semua wilayah' : `di ${regionLabels.get(row.rankScope)}`;
+  const coverage = row.status === 'partial' ? ` (${row.observedYears} of ${row.coveredYears} covered years)` : '';
+  const rankScope = row.rankScope === null ? 'across all regions' : `in ${regionLabels.get(row.rankScope)}`;
   return {
     geometryId,
     fill: fillOf(row.total, breaks),
     preview: [
       ...identity,
-      `${formatIncidents(row.total)} tercatat${coverage}`,
-      `Peringkat ${formatRank(row.rank)} ${rankScope}`,
+      `${countText(row.total, 'recorded incident')}${coverage}`,
+      `Rank ${formatRank(row.rank)} ${rankScope}`,
     ],
   };
 }
 
-/** breaks = batas bawah tiap kelas positif, menaik, dimulai dari 1. */
+/** breaks = lower bound of each positive class, ascending, starting at 1. */
 function fillOf(total, breaks) {
   if (total === 0) return 'zero';
   return `class-${breaks.filter((lower) => total >= lower).length}`;
@@ -98,7 +98,7 @@ function fillOf(total, breaks) {
 
 function toLegend(breaks) {
   return [
-    { fill: 'zero', label: '0 (tercatat nol)' },
+    { fill: 'zero', label: '0 (recorded zero)' },
     ...breaks.map((lower, index) => ({
       fill: `class-${index + 1}`,
       label: index + 1 < breaks.length
@@ -106,7 +106,7 @@ function toLegend(breaks) {
         : `${formatCount(lower)}+`,
     })),
     { fill: 'unavailable', label: STATUS_TEXT.unavailable },
-    { fill: 'outside', label: 'Di luar wilayah aktif' },
+    { fill: 'outside', label: 'Outside the active region' },
   ];
 }
 
@@ -114,12 +114,18 @@ function scopeText({ regionTotals, globalTotal }, { state, regionLabels }) {
   const total = state.regionId === null
     ? globalTotal.total
     : regionTotals.find((row) => row.regionId === state.regionId).total;
-  const scope = state.regionId === null ? 'Semua wilayah' : regionLabels.get(state.regionId);
-  return `${formatPeriod(state.startYear, state.endYear)} · ${scope}: ${formatIncidents(total)}`;
+  const scope = state.regionId === null ? 'All regions' : regionLabels.get(state.regionId);
+  return `${formatPeriod(state.startYear, state.endYear)} · ${scope}: ${countText(total)}`;
 }
 
 function selectionText(row, geometryState, isMapped) {
-  const value = row.total === null ? 'data tidak tersedia' : formatIncidents(row.total);
-  const missing = geometryState === 'ready' && !isMapped ? ' Batas negara tidak tersedia di peta.' : '';
-  return `Dipilih: ${row.label}, ${value}.${missing}`;
+  const value = row.total === null ? 'data unavailable' : countText(row.total);
+  const missing = geometryState === 'ready' && !isMapped ? ' No boundary available on the map.' : '';
+  return `Selected: ${row.label}, ${value}.${missing}`;
+}
+
+/** 1 -> "1 incident"; 44 -> "44 incidents"; null -> "Data unavailable". */
+function countText(total, noun = 'incident') {
+  if (total === null) return STATUS_TEXT.unavailable;
+  return `${formatCount(total)} ${noun}${total === 1 ? '' : 's'}`;
 }

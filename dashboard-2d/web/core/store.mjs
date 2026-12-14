@@ -1,19 +1,19 @@
 /**
- * store.mjs: satu state untuk semua panel.
- * Pemilik: Dayyan. Panel hanya membaca snapshot dan mengirim aksi; tidak menyimpan salinan filter.
+ * store.mjs: one state for every panel.
+ * Owner: Dayyan. Panels only read the snapshot and send actions; they keep no copy of the filters.
  *
- * Aksi dari panel, lewat dispatch:
+ * Actions from panels, through dispatch:
  *   { type: 'SET_PERIOD', startYear, endYear }
- *   { type: 'SET_REGION', regionId }          null = semua wilayah
- *   { type: 'SET_COUNTRY', countryId }        null = semua negara
- *   { type: 'SET_DETAIL_YEAR', detailYear }   null = belum memilih
+ *   { type: 'SET_REGION', regionId }          null = all regions
+ *   { type: 'SET_COUNTRY', countryId }        null = all countries
+ *   { type: 'SET_DETAIL_YEAR', detailYear }   null = none selected
  *   { type: 'RESET' }
- *   { type: 'RETRY', target }                 'data' (default) atau 'geometry'
+ *   { type: 'RETRY', target }                 'data' (default) or 'geometry'
  *
- * Dipanggil app.mjs: setData(data), setLoadError(), setGeometryState('ready', geojson) atau setGeometryState('error').
+ * Called by app.mjs: setData(data), setLoadError(), setGeometryState('ready', geojson) or setGeometryState('error').
  *
- * Tahun harus number dan ID harus persis seperti di data. Nilai <select> selalu string, jadi
- * konversi dulu. Nilai cacat melempar RangeError; rentang keliru dari pengguna menjadi rangeError.
+ * Years must be numbers and IDs must match the data exactly. <select> values are always strings, so
+ * convert them first. Malformed values throw RangeError; an invalid range from the user becomes rangeError.
  */
 import { runQuery } from './query.mjs';
 
@@ -99,7 +99,7 @@ function defaultState(meta) {
   return { regionId: null, countryId: null, startYear: meta.yearMin, endYear: meta.yearMax, detailYear: null };
 }
 
-/** Menghasilkan { state, rangeError, notice }; state hanya memuat field yang berubah. */
+/** Returns { state, rangeError, notice }; state holds only the fields that changed. */
 function reduce(data, state, action) {
   switch (action.type) {
     case 'SET_PERIOD': {
@@ -160,5 +160,5 @@ function regionOf(data, countryId) {
 }
 
 function requireValid(condition, action) {
-  if (!condition) throw new RangeError(`Aksi tidak valid: ${JSON.stringify(action)}`);
+  if (!condition) throw new RangeError(`Invalid action: ${JSON.stringify(action)}`);
 }

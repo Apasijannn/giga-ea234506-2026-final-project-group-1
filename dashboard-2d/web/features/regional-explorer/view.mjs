@@ -1,7 +1,7 @@
 /**
  * view.mjs: world map, Region dropdown and list of region totals (F2).
  *
- * root = { control, content }: the dropdown slot and the panel content slot, provided by app.mjs.
+ * root = { controls, content }: the dropdown slot and the panel content slot, provided by app.mjs.
  * Hover is a local preview. The map never sends actions; only the dropdown and the retry button do.
  */
 import { HEIGHT, WIDTH, toPath } from './projection.mjs';
@@ -17,7 +17,7 @@ export function mount(root, dispatch) {
   // Region dropdown
   const select = element('select', { id: 'f2-region', className: 'f2-select' });
   const label = element('label', { htmlFor: select.id, className: 'f2-label', textContent: 'Region' });
-  root.control.replaceChildren(label, select);
+  root.controls.replaceChildren(label, select);
 
   // Panel content
   const scope = element('p', { className: 'f2-scope' });
@@ -221,7 +221,7 @@ export function mount(root, dispatch) {
   function destroy() {
     clearTimeout(timer);
     events.abort();
-    root.control.replaceChildren();
+    root.controls.replaceChildren();
     root.content.replaceChildren();
     root.content.classList.remove('f2');
   }

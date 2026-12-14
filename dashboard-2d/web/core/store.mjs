@@ -17,7 +17,7 @@
  */
 import { runQuery } from './query.mjs';
 
-const NO_RESULT = { countrySummaries: [], regionTotals: [], globalTotal: null, activeRows: [] };
+const NO_RESULT = { countrySummaries: [], regionTotals: [], globalTotal: null, activeRows: [], annualTotals: [] };
 
 export function createStore({ onRetry = () => {} } = {}) {
   const listeners = new Set();

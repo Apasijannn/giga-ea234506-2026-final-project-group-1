@@ -124,6 +124,7 @@ test('a load failure clears previous answers', () => {
   assert.equal(snapshot.state, null);
   assert.equal(snapshot.globalTotal, null);
   assert.deepEqual(snapshot.activeRows, []);
+  assert.deepEqual(snapshot.annualTotals, []);
 });
 
 test('RETRY for data returns to loading and requests a reload', () => {

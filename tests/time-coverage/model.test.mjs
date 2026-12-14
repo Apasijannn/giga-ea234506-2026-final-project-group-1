@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { createStore } from '../../dashboard-2d/web/core/store.mjs';
 import { deriveModel } from '../../dashboard-2d/web/features/time-coverage/model.mjs';
 
-const { meta } = JSON.parse(readFileSync(new URL('../fixtures/dashboard.json', import.meta.url), 'utf8'));
+const fixture = JSON.parse(readFileSync(new URL('../fixtures/dashboard.json', import.meta.url), 'utf8'));
+const { meta } = fixture;
 const snapshot = (startYear, endYear) => ({ loadState: 'ready', meta, state: { startYear, endYear } });
 
 test('default inclusive period includes 1995 and reports 1993 as unavailable, not zero', () => {
@@ -39,6 +41,30 @@ test('reversed and out-of-bounds periods do not produce stale coverage', () => {
   const outOfBounds = deriveModel(snapshot(1991, 1994));
   assert.equal(outOfBounds.status, 'invalid-period');
   assert.match(outOfBounds.message, /antara 1992 dan 1995/);
+});
+
+test('shared store keeps the last valid query but F1 reports the attempted period', () => {
+  const store = createStore();
+  store.setData(fixture);
+  store.dispatch({ type: 'SET_DETAIL_YEAR', detailYear: 1995 });
+  store.dispatch({ type: 'SET_PERIOD', startYear: 1995, endYear: 1994 });
+  const rejected = store.getSnapshot();
+  const model = deriveModel(rejected);
+  assert.equal(rejected.globalTotal.total, 74);
+  assert.equal(rejected.state.detailYear, 1995);
+  assert.deepEqual([model.startYear, model.endYear], [1995, 1994]);
+  assert.equal(model.status, 'invalid-period');
+  assert.equal(model.calendar, undefined);
+
+  store.dispatch({ type: 'SET_PERIOD', startYear: 1994, endYear: 1994 });
+  const corrected = store.getSnapshot();
+  assert.equal(corrected.state.detailYear, null);
+  assert.equal(corrected.globalTotal.total, 24);
+  assert.equal(deriveModel(corrected).coveredCount, 1);
+
+  store.dispatch({ type: 'RESET' });
+  assert.equal(deriveModel(store.getSnapshot()).coveredCount, 3);
+  assert.equal(store.getSnapshot().globalTotal.total, 74);
 });
 
 test('missing or corrupt metadata blocks year controls and answers', () => {

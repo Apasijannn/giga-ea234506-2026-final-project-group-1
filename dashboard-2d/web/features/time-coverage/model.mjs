@@ -1,6 +1,6 @@
 const isYear = (value) => Number.isInteger(value) && value >= 1000 && value <= 9999;
 
-export function deriveModel({ loadState, meta, state }) {
+export function deriveModel({ loadState, meta, state, rangeError }) {
   if (loadState === 'loading') {
     return { status: 'loading', message: 'Memuat cakupan tahun…' };
   }
@@ -20,7 +20,7 @@ export function deriveModel({ loadState, meta, state }) {
     previous = year;
   }
 
-  const { startYear, endYear } = state;
+  const { startYear, endYear } = rangeError ?? state;
   const period = { yearMin, yearMax, startYear, endYear };
   if (!isYear(startYear) || !isYear(endYear) || startYear < yearMin || startYear > yearMax
     || endYear < yearMin || endYear > yearMax) {

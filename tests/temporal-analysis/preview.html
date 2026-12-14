@@ -30,12 +30,27 @@
         <li><a href="?case=single">One year</a></li>
         <li><a href="?case=zero">All zero</a></li>
         <li><a href="?case=long">Long period</a></li>
+        <li><a href="?case=loading">Loading</a></li>
+        <li><a href="?case=error">Load error</a></li>
+        <li><a href="?case=invalid">Invalid period</a></li>
       </ul>
     </nav>
   </header>
   <main>
     <h2>Annual trends</h2>
     <div id="f5-preview"></div>
+    <section id="panel-f4" tabindex="-1">
+      <h2>Annual details (simulated F4)</h2>
+      <label>Detail year <select id="f4-year"></select></label>
+      <details><summary>Annual data table (simulated)</summary>
+        <table><caption>Fictional annual counts</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Recorded incidents</th></tr></thead>
+          <tbody id="f4-rows"></tbody>
+        </table>
+      </details>
+    </section>
+    <h2>F5 actions</h2>
+    <pre id="f5-actions">[]</pre>
   </main>
   <script type="module">
     import { buildAnnualSeries, deriveModel } from '../../dashboard-2d/web/features/temporal-analysis/model.mjs';
@@ -51,13 +66,48 @@
       single: { scopeLabel: 'Country A', values: [12], startYear: 1994 },
       zero: { scopeLabel: 'All zero', values: [0, 0, 0, 0] },
       long: { scopeLabel: 'Global', values: Array.from({ length: 48 }, (_, index) => index % 17), startYear: 1970 },
+      loading: { scopeLabel: 'Country A', values: [], loadState: 'loading' },
+      error: { scopeLabel: 'Country A', values: [], loadState: 'error' },
+      invalid: { scopeLabel: 'Country A', values: [] },
     };
-    const panel = mount(document.getElementById('f5-preview'), () => {});
+    const f4Year = document.getElementById('f4-year');
+    const f4Rows = document.getElementById('f4-rows');
+    const actionLog = document.getElementById('f5-actions');
+    let detailYear = null;
+    let snapshot;
+    let actions = [];
+    const panel = mount(document.getElementById('f5-preview'), action => {
+      actions.push(action);
+      actionLog.textContent = JSON.stringify(actions);
+      detailYear = action.detailYear;
+      renderSelection();
+    });
+    function renderSelection() {
+      panel.render({ ...deriveModel({ annualSeries: snapshot.annualSeries, detailYear }),
+        scopeLabel: snapshot.scopeLabel, loadState: snapshot.loadState });
+      f4Year.value = detailYear ?? '';
+    }
+    f4Year.addEventListener('change', () => {
+      detailYear = f4Year.value === '' ? null : Number(f4Year.value);
+      renderSelection();
+    });
     function renderCase(key) {
-      const { scopeLabel, values, startYear = 1992 } = Object.hasOwn(cases, key) ? cases[key] : cases.a;
+      const { scopeLabel, values, startYear = 1992, loadState } = Object.hasOwn(cases, key) ? cases[key] : cases.a;
       const annualTotals = values.flatMap((incidents, index) => incidents === null ? [] : [{ year: startYear + index, incidents }]);
       const annualSeries = buildAnnualSeries({ startYear, endYear: startYear + values.length - 1, annualTotals });
-      panel.render({ ...deriveModel({ annualSeries }), scopeLabel });
+      snapshot = { annualSeries, scopeLabel, loadState };
+      detailYear = null;
+      actions = [];
+      actionLog.textContent = '[]';
+      f4Year.replaceChildren(new Option('No year selected', ''));
+      f4Rows.replaceChildren();
+      for (const { year, incidents } of annualSeries.series) {
+        f4Year.add(new Option(String(year), String(year)));
+        const row = f4Rows.insertRow();
+        row.insertCell().textContent = year;
+        row.insertCell().textContent = incidents ?? 'No observation';
+      }
+      renderSelection();
     }
     renderCase(new URLSearchParams(location.search).get('case'));
     document.querySelector('nav').addEventListener('click', event => {

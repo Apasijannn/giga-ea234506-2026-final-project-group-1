@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Global Incident Explorer</title>
   <link rel="icon" href="data:,">
   <style>
-    /* Tata letak kerangka saja; token dan gaya final menyusul. */
+    /* Scaffold layout only; final design tokens and styles will follow. */
     body { max-width: 72rem; margin: 1rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
     .overview-panels { display: grid; gap: 1rem; }
     @media (min-width: 48rem) {
@@ -16,41 +16,41 @@
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <a href="#dashboard-main">Lewati ke isi dashboard</a>
+  <a href="#dashboard-main">Skip to dashboard content</a>
   <header>
     <h1>Global Incident Explorer</h1>
-    <p>Mode A — Jelajah wilayah, negara, dan tahun</p>
-    <p>Sumber yang direncanakan: Global Terrorism Database (GTD), START.</p>
+    <p>Mode A — Explore by region, country, and year</p>
+    <p>Planned data source: Global Terrorism Database (GTD), START.</p>
   </header>
 
   <main id="dashboard-main" tabindex="-1">
-    <p id="app-status" role="status">Dashboard masih dalam tahap kerangka. Kontrol, panel, dan data belum tersedia.</p>
+    <p id="app-status" role="status">This is a dashboard scaffold. Controls, panel content, and data are not yet available.</p>
 
     <section aria-labelledby="controls-heading">
-      <h2 id="controls-heading">Kontrol analisis</h2>
-      <div id="f1-controls"><p>Kontrol periode, cakupan data, dan reset belum tersedia.</p></div>
-      <div id="f2-controls"><p>Pemilih wilayah belum tersedia.</p></div>
-      <div id="f3-controls"><p>Pemilih negara belum tersedia.</p></div>
+      <h2 id="controls-heading">Analysis controls</h2>
+      <div id="f1-controls"><p>The year range, data coverage, and reset options are not yet available.</p></div>
+      <div id="f2-controls"><p>The region selector is not yet available.</p></div>
+      <div id="f3-controls"><p>The country selector is not yet available.</p></div>
     </section>
 
     <div class="overview-panels">
       <section id="panel-f2" aria-labelledby="f2-heading">
-        <h2 id="f2-heading">Peta dunia</h2>
-        <div id="f2-content"><p>Peta belum tersedia.</p></div>
+        <h2 id="f2-heading">World map</h2>
+        <div id="f2-content"><p>The map is not yet available.</p></div>
       </section>
       <section id="panel-f3" aria-labelledby="f3-heading">
-        <h2 id="f3-heading">Peringkat negara</h2>
-        <div id="f3-content"><p>Peringkat dan tabel negara belum tersedia.</p></div>
+        <h2 id="f3-heading">Country rankings</h2>
+        <div id="f3-content"><p>The country rankings and table are not yet available.</p></div>
       </section>
     </div>
 
     <section id="panel-f5" aria-labelledby="f5-heading">
-      <h2 id="f5-heading">Tren tahunan</h2>
-      <div id="f5-content"><p>Grafik tren belum tersedia.</p></div>
+      <h2 id="f5-heading">Annual trends</h2>
+      <div id="f5-content"><p>The trend chart is not yet available.</p></div>
     </section>
     <section id="panel-f4" aria-labelledby="f4-heading">
-      <h2 id="f4-heading">Detail tahunan</h2>
-      <div id="f4-content"><p>Ringkasan dan tabel tahunan belum tersedia.</p></div>
+      <h2 id="f4-heading">Annual details</h2>
+      <div id="f4-content"><p>The summary and annual data table are not yet available.</p></div>
     </section>
   </main>
 </body>

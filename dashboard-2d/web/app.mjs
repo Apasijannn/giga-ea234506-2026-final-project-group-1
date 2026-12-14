@@ -2,7 +2,7 @@ export function getDashboardRoots(page) {
   function requireSlot(id) {
     const matches = page.querySelectorAll(`#${id}`);
     if (matches.length !== 1) {
-      throw new Error(`Slot #${id} harus ada tepat satu kali (ditemukan ${matches.length}).`);
+      throw new Error(`Expected exactly one #${id} slot; found ${matches.length}.`);
     }
     return matches[0];
   }
@@ -22,7 +22,7 @@ try {
 } catch (error) {
   const status = document.getElementById('app-status');
   if (status) {
-    status.textContent = 'Kerangka dashboard tidak lengkap. Panel belum dapat dipasang.';
+    status.textContent = 'The dashboard layout is incomplete. Panels could not be loaded.';
   }
   console.error(error);
 }

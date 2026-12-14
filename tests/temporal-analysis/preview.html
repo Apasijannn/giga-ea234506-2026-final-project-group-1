@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annual Trends Preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../dashboard-2d/web/features/temporal-analysis/style.css">
+  <style>
+    /* Temporary preview palette; the dashboard supplies the shared tokens. */
+    :root { --color-bg: #f5f7fa; --color-surface: #fff; --color-text: #172b4d; --color-text-secondary: #43566f; --color-mark: #7186a3; --color-border: #c2cad5; }
+    body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; background: var(--color-bg); color: var(--color-text); font: 1rem/1.5 system-ui, sans-serif; }
+    main { background: var(--color-surface); padding: 1rem; }
+    h1, h2 { line-height: 1.2; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Annual trends preview</h1>
+    <p><strong>Synthetic data.</strong> These are fictional counts, not recorded incident data.</p>
+    <nav aria-label="Preview cases">
+      <ul>
+        <li><a href="?case=a">Country A</a></li>
+        <li><a href="?case=b">Country B</a></li>
+        <li><a href="?case=c">Country C</a></li>
+        <li><a href="?case=r">Region R</a></li>
+        <li><a href="?case=global">Global</a></li>
+        <li><a href="?case=empty">No observations</a></li>
+        <li><a href="?case=single">One year</a></li>
+        <li><a href="?case=zero">All zero</a></li>
+        <li><a href="?case=long">Long period</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h2>Annual trends</h2>
+    <div id="f5-preview"></div>
+  </main>
+  <script type="module">
+    import { buildAnnualSeries, deriveModel } from '../../dashboard-2d/web/features/temporal-analysis/model.mjs';
+    import { mount } from '../../dashboard-2d/web/features/temporal-analysis/view.mjs';
+
+    const cases = {
+      a: { scopeLabel: 'Country A', values: [8, null, 12, 24] },
+      b: { scopeLabel: 'Country B', values: [15, null, 5, 0] },
+      c: { scopeLabel: 'Country C', values: [null, null, 7, 3] },
+      r: { scopeLabel: 'Region R', values: [23, null, 17, 24] },
+      global: { scopeLabel: 'Global', values: [23, null, 24, 27] },
+      empty: { scopeLabel: 'No observations', values: [null, null, null, null] },
+      single: { scopeLabel: 'Country A', values: [12], startYear: 1994 },
+      zero: { scopeLabel: 'All zero', values: [0, 0, 0, 0] },
+      long: { scopeLabel: 'Global', values: Array.from({ length: 48 }, (_, index) => index % 17), startYear: 1970 },
+    };
+    const panel = mount(document.getElementById('f5-preview'), () => {});
+    function renderCase(key) {
+      const { scopeLabel, values, startYear = 1992 } = Object.hasOwn(cases, key) ? cases[key] : cases.a;
+      const annualTotals = values.flatMap((incidents, index) => incidents === null ? [] : [{ year: startYear + index, incidents }]);
+      const annualSeries = buildAnnualSeries({ startYear, endYear: startYear + values.length - 1, annualTotals });
+      panel.render({ ...deriveModel({ annualSeries }), scopeLabel });
+    }
+    renderCase(new URLSearchParams(location.search).get('case'));
+    document.querySelector('nav').addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.replaceState(null, '', link.href);
+      renderCase(new URL(link.href).searchParams.get('case'));
+    });
+  </script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 /**
- * query.mjs: agregasi bersama untuk semua fitur. Fungsi murni, tanpa DOM.
- * Pemilik: Dayyan. Hasilnya dibaca F1-F5; ubah bentuknya hanya setelah dibahas dengan pemakainya.
+ * query.mjs: shared aggregation for every feature. Pure functions, no DOM.
+ * Owner: Dayyan. F1-F5 read the result; change its shape only after discussing it with those features.
  *
- * Total null berarti tidak ada observasi, bukan nol. Baris yang tidak ada tidak pernah dihitung sebagai nol.
+ * A null total means no observation, not zero. Missing rows are never counted as zero.
  */
 
 /**
- * @param data    { meta, regions, countries, rows } yang sudah divalidasi loader
- * @param filters { regionId, countryId, startYear, endYear }; ID null berarti semua
+ * @param data    { meta, regions, countries, rows } already validated by the loader
+ * @param filters { regionId, countryId, startYear, endYear }; a null ID means all
  */
 export function runQuery(data, filters) {
   const { regionId, countryId, startYear, endYear } = filters;
@@ -60,7 +60,7 @@ function statusOf(observedYears, coveredYears) {
   return observedYears < coveredYears ? 'partial' : 'complete';
 }
 
-/** Gabungkan total negara. Negara tanpa observasi membuat status partial, bukan menambah nol. */
+/** Combine country totals. A country without observations makes the status partial; it does not add zero. */
 function combine(countries) {
   const known = countries.filter((country) => country.total !== null);
   if (known.length === 0) return { total: null, status: 'unavailable' };
@@ -70,7 +70,7 @@ function combine(countries) {
   };
 }
 
-/** Urut menurun; nilai sama berbagi peringkat (1, 1, 3). Total null di akhir tanpa peringkat. */
+/** Sort descending; equal values share a rank (1, 1, 3). Null totals go last without a rank. */
 function rank(items) {
   const sorted = [...items].sort(
     (a, b) => (b.total ?? -1) - (a.total ?? -1) || a.label.localeCompare(b.label, 'id'),

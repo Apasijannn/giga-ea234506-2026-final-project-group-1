@@ -46,13 +46,25 @@ export function runQuery(data, filters) {
   }));
 
   const inScope = (item) => regionId === null || item.regionId === regionId;
+  const activeRows = periodRows.filter((row) => (countryId === null ? inScope(row) : row.countryId === countryId));
 
   return {
     countrySummaries: rank(countries.filter(inScope)).map((row) => ({ ...row, rankScope: regionId })),
     regionTotals: rank(regions),
     globalTotal: combine(countries),
-    activeRows: periodRows.filter((row) => (countryId === null ? inScope(row) : row.countryId === countryId)),
+    activeRows,
+    annualTotals: totalsByYear(activeRows),
   };
+}
+
+/**
+ * One { year, incidents } per observed year, ascending: the input of buildAnnualSeries (F5), which completes
+ * the calendar for F4 and F5. Years without observations are omitted, not reported as zero.
+ */
+function totalsByYear(rows) {
+  const totals = new Map();
+  for (const { year, incidents } of rows) totals.set(year, (totals.get(year) ?? 0) + incidents);
+  return [...totals].map(([year, incidents]) => ({ year, incidents })).sort((a, b) => a.year - b.year);
 }
 
 function statusOf(observedYears, coveredYears) {

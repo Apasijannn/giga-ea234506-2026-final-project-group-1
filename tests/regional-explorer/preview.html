@@ -37,7 +37,7 @@
     $('log').textContent = JSON.stringify(action);
     store.dispatch(action);
   };
-  const view = mount({ control: $('control'), content: $('content') }, send);
+  const view = mount({ controls: $('control'), content: $('content') }, send);
   store.subscribe((snapshot) => {
     view.render(deriveModel(snapshot));
     const { regionId, countryId, endYear } = snapshot.state ?? {};

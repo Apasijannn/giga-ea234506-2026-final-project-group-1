@@ -29,8 +29,8 @@ test('the region filter limits countries and rank scope, not region totals', () 
 });
 
 test('selecting a country does not change summaries, region totals or the global total', () => {
-  const { activeRows: before, ...without } = query({ regionId: 'R' });
-  const { activeRows: after, ...withCountry } = query({ regionId: 'R', countryId: 'B' });
+  const { activeRows: a, annualTotals: before, ...without } = query({ regionId: 'R' });
+  const { activeRows: b, annualTotals: after, ...withCountry } = query({ regionId: 'R', countryId: 'B' });
   assert.deepEqual(withCountry, without);
   assert.notDeepEqual(after, before);
 });
@@ -96,7 +96,30 @@ test('activeRows follow the country, then the region, then global', () => {
   assert.equal(sum(query({ regionId: 'R', countryId: 'B' }).activeRows), 20);
   assert.equal(sum(query({ regionId: 'R' }).activeRows), 64);
   assert.equal(sum(query().activeRows), 74);
-  assert.deepEqual(query({ countryId: 'A', startYear: 1994, endYear: 1994 }).activeRows.map((r) => r.year), [1994]);
+});
+
+const totals = (filters) => query(filters).annualTotals.map((row) => [row.year, row.incidents]);
+
+test('annualTotals has one row per observed year for the country, region or whole world', () => {
+  assert.deepEqual(totals({ regionId: 'R', countryId: 'A' }), [[1992, 8], [1994, 12], [1995, 24]]);
+  assert.deepEqual(totals({ regionId: 'R' }), [[1992, 23], [1994, 17], [1995, 24]]);
+  assert.deepEqual(totals({}), [[1992, 23], [1994, 24], [1995, 27]]);
+});
+
+test('annualTotals works for a country when all regions are active', () => {
+  assert.deepEqual(totals({ countryId: 'A', startYear: 1994, endYear: 1994 }), [[1994, 12]]);
+});
+
+test('annualTotals keeps an explicit zero and omits years without observations', () => {
+  assert.deepEqual(totals({ countryId: 'B' }), [[1992, 15], [1994, 5], [1995, 0]]);
+  assert.deepEqual(totals({ countryId: 'C' }), [[1994, 7], [1995, 3]]);
+  assert.deepEqual(totals({ startYear: 1993, endYear: 1993 }), []);
+});
+
+test('annualTotals adds up to the period total of the same scope', () => {
+  const sum = (rows) => rows.reduce((n, [, incidents]) => n + incidents, 0);
+  assert.equal(sum(totals({})), query().globalTotal.total);
+  assert.equal(sum(totals({ regionId: 'S' })), 10);
 });
 
 test('the query does not mutate its input', () => {

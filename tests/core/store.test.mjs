@@ -158,3 +158,12 @@ test('subscribe menerima snapshot terbaru dan bisa dihentikan', () => {
   store.dispatch(country('B'));
   assert.deepEqual(seen, ['A']);
 });
+
+test('setGeometryState menyimpan geometri saat siap dan mengosongkannya saat gagal', () => {
+  const store = ready();
+  const geometry = { type: 'FeatureCollection', features: [] };
+  store.setGeometryState('ready', geometry);
+  assert.equal(store.getSnapshot().geometry, geometry);
+  store.setGeometryState('error');
+  assert.equal(store.getSnapshot().geometry, null);
+});

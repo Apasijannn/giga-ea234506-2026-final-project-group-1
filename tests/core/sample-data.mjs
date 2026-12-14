@@ -12,6 +12,7 @@ export function sampleData() {
       yearMax: 1995,
       coveredYears: [1992, 1994, 1995],
       totalIncidents: 74,
+      classBreaks: [1, 21],
     },
     regions: [
       { regionId: 'R', label: 'Wilayah R' },

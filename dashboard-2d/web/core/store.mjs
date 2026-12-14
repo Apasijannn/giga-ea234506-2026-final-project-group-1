@@ -10,7 +10,7 @@
  *   { type: 'RESET' }
  *   { type: 'RETRY', target }                 'data' (default) atau 'geometry'
  *
- * Dipanggil app.mjs: setData, setLoadError, setGeometryState.
+ * Dipanggil app.mjs: setData(data), setLoadError(), setGeometryState('ready', geojson) atau setGeometryState('error').
  *
  * Tahun harus number dan ID harus persis seperti di data. Nilai <select> selalu string, jadi
  * konversi dulu. Nilai cacat melempar RangeError; rentang keliru dari pengguna menjadi rangeError.
@@ -24,6 +24,7 @@ export function createStore({ onRetry = () => {} } = {}) {
   let data = null;
   let loadState = 'loading';
   let geometryState = 'loading';
+  let geometry = null;
   let state = null;
   let rangeError = null;
   let notice = null;
@@ -33,6 +34,7 @@ export function createStore({ onRetry = () => {} } = {}) {
     return {
       loadState,
       geometryState,
+      geometry,
       meta: data?.meta ?? null,
       regions: data?.regions ?? [],
       countries: data?.countries ?? [],
@@ -57,8 +59,9 @@ export function createStore({ onRetry = () => {} } = {}) {
     publish();
   }
 
-  function setGeometryState(next) {
+  function setGeometryState(next, nextGeometry = null) {
     geometryState = next;
+    geometry = nextGeometry;
     publish();
   }
 

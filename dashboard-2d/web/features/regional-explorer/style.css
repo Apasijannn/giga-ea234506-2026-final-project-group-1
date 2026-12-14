@@ -1,0 +1,70 @@
+/* F2 peta dunia. Semua selector berawalan .f2 agar tidak mengenai panel lain. Warna dari styles/tokens.css. */
+
+.f2-label { display: block; margin-bottom: var(--space-1); font-size: var(--font-size-label); font-weight: var(--font-weight-bold); color: var(--color-text); }
+.f2-select {
+  min-height: 44px; max-width: 100%; padding: 0 var(--space-2);
+  font: inherit; color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-mark); border-radius: var(--radius-mark);
+}
+
+.f2 { color: var(--color-text); font-family: var(--font-family); font-size: var(--font-size-body); line-height: var(--line-height-body); }
+.f2 [hidden] { display: none; }
+.f2 p, .f2 ol, .f2 ul { margin: var(--space-2) 0 0; }
+.f2 ol, .f2 ul { padding: 0; list-style: none; }
+.f2-heading { margin: 0; font-size: var(--font-size-heading); }
+.f2-subheading { margin: var(--space-3) 0 0; font-size: var(--font-size-body); }
+.f2-scope, .f2-selection { font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.f2-hint, .f2-unmapped { font-size: var(--font-size-label); color: var(--color-text-secondary); }
+.f2-unmapped { margin-top: var(--space-2); }
+.f2-unmapped summary { min-height: 24px; cursor: pointer; }
+.f2-unmapped ul { columns: 16em; }
+
+.f2-map { position: relative; margin-top: var(--space-2); }
+.f2-map svg { display: block; width: 100%; height: auto; overflow: hidden; }
+
+/* Isian. 'unavailable' memakai atribut fill (arsiran) dari view.mjs. */
+.f2-map path, .f2-swatch rect { stroke: var(--map-country-stroke); stroke-width: var(--map-country-stroke-width); vector-effect: non-scaling-stroke; }
+.f2 .f2-fill-class-1 { fill: var(--choropleth-1); }
+.f2 .f2-fill-class-2 { fill: var(--choropleth-2); }
+.f2 .f2-fill-class-3 { fill: var(--choropleth-3); }
+.f2 .f2-fill-class-4 { fill: var(--choropleth-4); }
+.f2 .f2-fill-class-5 { fill: var(--choropleth-5); }
+.f2 .f2-fill-outside { fill: var(--map-outside-fill); }
+.f2 .f2-fill-zero { fill: var(--map-zero-fill); stroke: var(--map-zero-stroke); stroke-width: 1px; }
+.f2 .f2-fill-unavailable { stroke: var(--map-unavailable-hatch); }
+.f2-hatch-base { fill: var(--map-unavailable-fill); }
+.f2-hatch-line { fill: var(--map-unavailable-hatch); }
+
+/* Pilihan: garis utuh. Pratinjau: garis putus. Keduanya tidak menangkap kursor. */
+.f2-map .f2-outline { fill: none; pointer-events: none; stroke-linejoin: round; }
+.f2-map .f2-halo { stroke: var(--selection-halo); stroke-width: var(--selection-halo-width); }
+.f2-map .f2-selected { stroke: var(--selection-stroke); stroke-width: var(--selection-stroke-width); }
+.f2-map .f2-hovered { stroke: var(--hover-stroke); stroke-width: var(--hover-stroke-width); stroke-dasharray: var(--hover-stroke-dasharray); }
+
+.f2-tooltip {
+  position: absolute; z-index: 1; display: grid; width: max-content; max-width: min(260px, 100%);
+  padding: var(--space-2); font-size: var(--font-size-label); font-variant-numeric: tabular-nums;
+  background: var(--color-surface); border: 1px solid var(--color-text); border-radius: var(--radius-mark);
+}
+
+.f2 .f2-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--font-size-label); }
+.f2-legend li { display: flex; align-items: center; gap: var(--space-1); }
+.f2-swatch { width: 24px; height: 16px; }
+
+.f2-retry {
+  min-height: 44px; margin-top: var(--space-2); padding: 0 var(--space-3); font: inherit; cursor: pointer;
+  color: var(--color-accent); background: var(--color-surface); border: 1px solid var(--color-accent); border-radius: var(--radius-mark);
+}
+.f2-select:focus-visible, .f2-retry:focus-visible, .f2-unmapped summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+.f2-regions li {
+  display: grid; grid-template-columns: 2.5em 1fr auto; column-gap: var(--space-2);
+  padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--color-border);
+}
+.f2-regions .f2-active { font-weight: var(--font-weight-bold); box-shadow: inset 3px 0 var(--color-accent); }
+.f2-value { text-align: right; font-variant-numeric: tabular-nums; }
+.f2-status { grid-column: 2 / -1; font-size: var(--font-size-label); font-weight: var(--font-weight-regular); color: var(--color-text-secondary); }
+.f2-global { padding: 0 var(--space-2); font-weight: var(--font-weight-bold); text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (hover: none) { .f2-hover-hint { display: none; } }
+@media (forced-colors: active) { .f2-map svg, .f2-swatch { forced-color-adjust: none; background: #FFFFFF; } }

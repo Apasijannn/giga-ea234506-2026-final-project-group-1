@@ -1,42 +1,48 @@
 # Global Incident Explorer
 
-Final Project for EA234506 Information Visualization, Group 1 (BANGKUBEHIND), Track D (Dashboard).
+EA234506 Information Visualization Final Project, Group 1 (BANGKUBEHIND), Track D (Dashboard).
 
-A single-page 2D web dashboard for exploring the number of recorded incidents by region, country and year.
+A single-page 2D web dashboard for exploring recorded incident counts by region, country, and year.
 
-> **Status:** early development. There is no runnable build yet.
+> **Status:** The Mode A scaffold runs locally. Interactive features and data are not yet available.
 
 ## Features and team
 
 | Feature | Owner | Branch |
 |---|---|---|
-| F1: Period and data coverage | Fa'iz ([@paibull](https://github.com/paibull)) | `fp/01-time-coverage` |
-| F2: World map, hover and regions | Dayyan ([@Apasijannn](https://github.com/Apasijannn)) | `fp/02-regional-explorer` |
-| F3: Country dropdown, ranking and table | Sultan ([@sultanhamdi](https://github.com/sultanhamdi)) | `fp/03-country-ranking` |
-| F4: Country summary and annual table | Sitti ([@Penelo-page](https://github.com/Penelo-page)) | `fp/04-data-inspector` |
-| F5: Trend and change between years | Aditya ([@JustDitz](https://github.com/JustDitz)) | `fp/05-temporal-analysis` |
+| F1: Year range and data coverage | Fa'iz ([@paibull](https://github.com/paibull)) | `fp/01-time-coverage` |
+| F2: World map, hover previews, and region selection | Dayyan ([@Apasijannn](https://github.com/Apasijannn)) | `fp/02-regional-explorer` |
+| F3: Country selector, rankings, and country table | Sultan ([@sultanhamdi](https://github.com/sultanhamdi)) | `fp/03-country-ranking` |
+| F4: Country summary and annual data table | Sitti ([@Penelo-page](https://github.com/Penelo-page)) | `fp/04-data-inspector` |
+| F5: Annual trends and change over time | Muhammad Aditya Nugraha ([@JustDitz](https://github.com/JustDitz)) | `Adit` |
 
 ## Technology
 
-HTML, CSS, SVG and JavaScript ES modules. Python is used for data preprocessing.
+HTML, CSS, SVG, and JavaScript ES modules. Python is used for data preprocessing.
 
-## Planned structure
+## Planned repository structure
 
 ```text
 dashboard-2d/web/   web application
-tools/              data exporter
+tools/              data export scripts
 data/               data source documentation
-tests/              tests and synthetic data
+tests/              tests and synthetic fixtures
 docs/               feature notes and design decisions
 evaluation/         user study protocol and results
 ```
 
 ## Data
 
-Source: [Global Terrorism Database (GTD)](https://www.start.umd.edu/gtd), START, University of Maryland.
+Planned source: [Global Terrorism Database (GTD)](https://www.start.umd.edu/gtd), START, University of Maryland.
 
-The dashboard uses aggregated data only. Do not commit raw GTD data or the identities of study participants. Synthetic data is for development and testing only.
+The dashboard uses only aggregate data. Do not commit raw GTD data or information that identifies study participants. Synthetic data is for development and testing only.
 
-## Running
+## Run locally
 
-Instructions and tool versions will be added once the first build is available.
+From the repository root, run this command with Python 3:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory dashboard-2d/web
+```
+
+Open `http://127.0.0.1:8000/` in a browser. Press `Ctrl+C` to stop the server.

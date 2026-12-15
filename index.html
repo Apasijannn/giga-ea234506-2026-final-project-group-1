@@ -94,7 +94,11 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 
 /* Side list: every region and country, scrollable */
 .picker h3{font-size:13px;letter-spacing:1.4px;color:var(--text-2)}
-.picker input[type=search]{width:100%;margin-top:10px}
+.picker input[type=search]{width:100%}
+.control-icon{position:relative;display:block;min-width:0}
+.control-icon svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text-2);pointer-events:none}
+.control-icon input,.control-icon select{padding-left:38px}
+.search-control{margin-top:10px}
 .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
 .pickrow select{width:100%;font-size:15px}
 .list{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--rule);overscroll-behavior:contain}
@@ -192,10 +196,10 @@ footer{font-size:14px;color:var(--text-2);padding:20px 0 40px}
     <div class="side">
       <div class="picker">
         <h3 id="pickTitle">SELECT COUNTRIES OR REGIONS</h3>
-        <input type="search" id="q" placeholder="Search for a country or region" aria-label="Search for a country or region" autocomplete="off">
+        <span class="control-icon search-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg><input type="search" id="q" placeholder="Search for a country or region" aria-label="Search for a country or region" autocomplete="off"></span>
         <div class="pickrow">
-          <label>Sort by<select id="sort"><option value="value">Most incidents</option><option value="name">Name A–Z</option><option value="deaths">Recorded deaths</option><option value="injuries">Recorded injuries</option></select></label>
-          <label>Show<select id="type"></select></label>
+          <label>Sort by<span class="control-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg><select id="sort"><option value="value">Most incidents</option><option value="name">Name A–Z</option><option value="deaths">Recorded deaths</option><option value="injuries">Recorded injuries</option></select></span></label>
+          <label>Show<span class="control-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><select id="type"></select></span></label>
         </div>
         <div class="listbar"><p class="sel-note" id="selNote"></p><button type="button" id="reset" aria-describedby="resetHelp">↺ Reset</button></div>
         <p class="sr" id="resetHelp">Clears every selection and resets the period, sort order, filter and search.</p>

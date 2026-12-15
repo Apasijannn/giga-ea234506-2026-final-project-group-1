@@ -41,6 +41,32 @@ An invalid year range does not change the filters. The store sets `rangeError` s
 4. Each change is announced once through a single status area, not by every panel.
 5. All tooltip information is also available as text outside the map.
 
+## Shared yearly series
+
+`runQuery` and the store snapshot provide `annualTotals`: one `{ year, incidents }` row per observed year for the active scope (the selected country, otherwise the active region, otherwise the world), in ascending order. A year without observations has no row; it is not reported as zero. `app.mjs` turns it into one calendar series with `buildAnnualSeries` (F5) and passes the same result to F4 and F5. `activeRows` (country-year rows) is kept for compatibility.
+
 ## Status
 
-State rules are tested automatically in `tests/core/`. This map describes the design of the whole dashboard. The full T1–T5 paths can only be tested once all five features are integrated.
+State rules are tested automatically in `tests/core/`.
+
+### Integration check
+
+Developer check on 15 December 2026, not a user study. Desktop browser, the real `index.html` and `app.mjs` from `main` at `22139cf`. Data: a local aggregate of the GTD CSV from Assignment 2 (181,691 incidents, 1970–2017 without 1993), not the final published file. All steps used the visible controls. Expected values were counted separately from the same data in Python.
+
+| Task | Steps | Result |
+|---|---|---|
+| T1 | Period 2010–2014 | F2 region list: #1 South Asia 17,532, #2 Middle East & North Africa 17,034, #3 Sub-Saharan Africa 5,313. Matches the separate count. |
+| T2 | Region South Asia | F3: #1 Pakistan 7,745, #2 Afghanistan 5,699, #3 India 3,473. Matches. |
+| T3 | Region Middle East & North Africa, country Iraq | F2, F3 and F4 all show 10,709. F5: change from 2010 to 2014 is +2,754 (1,179 to 3,933). Matches. |
+| T4 | Year 2014 in F4, then year 2012 in F5 | F4 shows 3,933 for 2014 and F5 selects 2014. Choosing 2012 in F5 also selects 2012 in F4. |
+| T5 | Period 1990–1995, year 1993 | F4 shows 1993 as unavailable, not zero. F5 shows 1993 as a gap. |
+| Period change | Period 2015–2017 while 1993 is the detail year | Detail year cleared, with a notice in the status area. |
+| Region change | Region South Asia while Iraq is selected | Iraq cleared, with a notice in the status area. |
+| Invalid range | Start 2015, end 2014 | Answers cleared and the status area explains why. Old filters kept. |
+| Reset | Reset button in F1 | All filters return to 1970–2017, all regions, no country. |
+
+No errors in the browser console.
+
+**Found during the check:** panel text mixes English (F2, F5, status area) and Indonesian (F1, F3, F4), and numbers use different formats (17.034, 1,179 and 10709). The owners of those panels decide the fix.
+
+**Not tested yet:** screen reader, touch devices, projector, high-contrast mode, and the final published data and geometry.

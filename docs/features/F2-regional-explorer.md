@@ -11,6 +11,7 @@ F2 answers T1 and gives context for T2. See the [task and interaction map](../ta
 
 ## Data
 
+- `mount(root, dispatch)` takes `root = { controls, content }`: `#f2-controls` holds the Region dropdown and `#f2-content` holds the map and region list.
 - F2 reads `countrySummaries`, `regionTotals` and `globalTotal` from the shared snapshot. It does not recalculate counts or ranks, so they match F3 and F4.
 - Region totals and the global total follow the period, but do not change with the region or country filter.
 - Equal values share a rank: 1, 1, 3.
@@ -95,6 +96,7 @@ Manual checks in a desktop browser, 14 December 2026:
 | 320 px width (emulated) | No horizontal scrolling |
 | Greyscale simulation | Colour classes can still be told apart |
 | GTD data and Assignment 2 geometry, not yet verified as final | 12 regions shown, total 181,691 |
+| Full dashboard (`main` at `22139cf`), local GTD aggregate | Same totals and ranks as F3 and F4; see the [task and interaction map](../task-interaction-map.md#integration-check) |
 
 **Not tested yet:** screen reader, physical touch devices, projector, high-contrast mode, and the final data and geometry.
 

@@ -7,8 +7,8 @@
 
 ### Muhammad Dayyan Ghazanfar Latief
 
-- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
-- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]
+- **What I used an AI assistant for:** I used Claude Code (Claude Opus 5.5) to help implement the shared store and query (`core/store.mjs`, `core/query.mjs`, including the shared yearly totals), the F2 world map and region view, and their node:test tests; to check the integrated dashboard against tasks T1–T5 and keyboard, touch and accessibility-tree paths; and to add the year detail card to the trend chart.
+- **One thing I disagreed with it about, and what I did instead:** When I added yearly totals to the shared query, the assistant first replaced the existing `activeRows` field in the snapshot with the new `annualTotals` series, because the yearly series seemed to make it redundant. This broke eight tests in another panel that still read `activeRows` to build its annual table. I kept `activeRows` unchanged and added `annualTotals` beside it, so existing panels kept working while new ones could use the shared yearly series. I also made missing years stay out of the series instead of becoming zero.
 
 ### Sultan Hamdi Jailani Daulay
 

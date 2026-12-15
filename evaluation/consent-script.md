@@ -1,14 +1,14 @@
 # Participant consent
 
-Status: draft. Estimated duration, access to notes, retention period, and withdrawal rules have not been established. Complete the bracketed sections before using the script.
+Status: final. Session length about 10 minutes (measured task time per participant 2 min 21 s to 4 min 5 s, median 3 min 19 s, from `trials.csv`). Notes are accessed only by the five team members and the course lecturer, kept until final course grades are published, and can be withdrawn by asking any team member until the report is submitted.
 
 ## Verbal script
 
 We are the BANGKUBEHIND team, evaluating the Global Incident Explorer dashboard for our Information Visualization course assignment. We aim to find out whether information on the dashboard is easy to locate and understand.
 
-The dashboard presents recorded terrorism incident counts. You will complete three tasks in approximately [session duration]. Participation is voluntary. You may skip questions or stop at any time without consequences.
+The dashboard presents recorded terrorism incident counts. You will complete three tasks in about 10 minutes. Participation is voluntary. You may skip questions or stop at any time without consequences.
 
-We record answers, completion times, assistance, difficulties, and comments using anonymous codes. The notes are used for the course report and dashboard improvements, can be accessed by [agreed parties], and are retained until [retention deadline]. If you request withdrawal of your notes, we will follow [agreed withdrawal rules and deadline].
+We record answers, completion times, assistance, difficulties, and comments using anonymous codes. The notes are used for the course report and dashboard improvements, can be accessed only by the five members of our team, and are retained until the final course grades are published. If you want your notes withdrawn, ask any team member before the report is submitted and we will delete your rows from the study files; after the report is submitted, your anonymous answers can no longer be removed from it.
 
 This session is not recorded in audio or video. Participant names, contact details, and identities are not included in the repository.
 

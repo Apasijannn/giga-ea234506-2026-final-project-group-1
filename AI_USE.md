@@ -12,8 +12,8 @@
 
 ### Sultan Hamdi Jailani Daulay
 
-- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
-- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]
+- **What I used an AI assistant for:** I used Claude Code (Claude Opus 5.5) to help with vibe coding F3, the shared design tokens, number formatting, layout and the explorer prototype, writing automated code tests (node:test unit tests and browser tests for F3, formatting and layout), and drafting the F3 and encoding documents.
+- **One thing I disagreed with it about, and what I did instead:** The assistant advised keeping the yearly table under the trend chart in the explorer as a non-visual path to the numbers. I removed it because it repeated what the chart already showed; the yearly values remain in the point tooltips, and I noted the gap this leaves for screen reader users.
 
 ### Sitti Aminah
 

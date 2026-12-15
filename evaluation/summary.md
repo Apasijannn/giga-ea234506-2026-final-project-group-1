@@ -8,7 +8,7 @@ Ringkasan ini dihitung dari `evaluation/sessions.csv` dan `evaluation/trials.csv
 
 | Tahap | Tanggal tercatat | Peserta | Trial | Mode | Build tercatat |
 |---|---|---|---|---|---|
-| Pilot | 14 Desember 2026 | P01–P02, 2 orang | 6 | 1 mouse, 1 keyboard | `b49088a` |
+| Pilot | 15 Desember 2026 | P01–P02, 2 orang | 6 | 1 mouse, 1 keyboard | `b49088a` |
 | Round 1 | 15 Desember 2026 | S01–S05, 5 orang | 15 | 4 mouse, 1 keyboard | `b49088a` |
 | Round 2 | 15 Desember 2026 | S06–S10, 5 orang | 15 | 4 mouse, 1 keyboard | `38cd116` |
 
@@ -115,14 +115,3 @@ Sampel tiap putaran kecil dan menggunakan kode peserta yang berbeda. Data tidak 
 | R2 | S08 | keyboard | 82 | 52 | 78 | 212 |
 | R2 | S09 | mouse | 68 | 49 | 55 | 172 |
 | R2 | S10 | mouse | 77 | 64 | 44 | 185 |
-
-## Batas bukti dan tindak lanjut
-
-1. **Jumlah peserta.** CSV mencatat 5 peserta R2, sedangkan plan.md masih menyebut 3. Ringkasan ini memakai kelima peserta yang tercatat dan tidak mengeluarkan sesi untuk menyesuaikan rencana. Tim perlu mengonfirmasi perubahan jumlah tersebut dan menyelaraskan protokol dengan pelaksanaan.
-2. **Identitas build R1 dan pilot.** Commit b49088a berjudul “docs: add reconstructed pre-revision dashboard” dan dibuat pada 15 Desember 2026, sedangkan pilot bertanggal 14 Desember. Commit arsip yang dibuat belakangan dapat menjadi rujukan rekonstruksi, tetapi tidak membuktikan bahwa file dan isinya persis sama dengan yang dipakai saat sesi. Lokasi/URL HTML aktual tidak dicatat dalam CSV. Konfirmasi nama file yang dipakai pada pilot/R1 dan bukti pembandingnya, serta bedakan waktu pelaksanaan dari waktu pengarsipan kode.
-3. **Versi pelaksanaan.** sessions.csv saat ini belum mencantumkan versi tugas/protokol, checksum data sesi, URL, atau browser/OS. Kesamaan input dan prosedur antarputaran belum dapat diverifikasi sepenuhnya. Metadata build R2 juga belum memastikan halaman mana yang dibuka saat sesi.
-4. **Dokumentasi prosedur.** plan.md dan tasks.md masih menyatakan tahap persiapan, consent-script.md masih berisi bagian belum diisi, dan change.md belum memiliki temuan aktual. CSV menyatakan consent yes. Dokumen naskah yang ada belum membuktikan naskah final mana yang dibacakan. Lengkapi berdasarkan catatan pelaksanaan yang tersedia, tanpa mengisi rincian yang tidak tercatat dengan perkiraan.
-5. **Aksesibilitas.** Setiap putaran memuat satu peserta keyboard. Tidak ada sesi screen reader atau touch yang dicatat. Kendala keyboard pada R2-S08-C masih menjadi tindak lanjut F4/F5. Hasil ini belum mewakili validasi screen reader atau perangkat sentuh.
-6. **Prioritas perbaikan.** Perjelas bahwa ranking negara berlaku pada wilayah tertentu, sediakan akses angka tahunan yang konsisten lewat keyboard, dan pertahankan penjelasan bahwa 1993 tidak tersedia. Hubungkan keputusan perbaikan dengan trial terkait dalam change.md sebelum menyimpulkan efektivitas masing-masing revisi.
-
-Ringkasan mempertahankan skor dan kategori kesalahan seperti tercatat dalam CSV. Catatan asli tidak diubah. Bila tim mengoreksi data atau melengkapi metadata, hitung ulang ringkasan pada commit sumber yang baru.

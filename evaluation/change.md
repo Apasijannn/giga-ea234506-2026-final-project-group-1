@@ -102,7 +102,7 @@ Records: `sessions.csv` and `trials.csv`. Pilot sessions P01–P02 (14 Dec 2026,
 
 ## Pilot notes (not participant findings)
 
-Pilot sessions P01 (mouse) and P02 (keyboard) on 14 Dec 2026 used build `b49088a`. They showed the same three problems as Round 1 (control not found for region totals, scope error in T2, 1993 read as zero) and one keyboard user who could not find the yearly value (P-P02-C). The tasks, wording and scoring were kept unchanged for Round 1.
+Pilot sessions P01 (mouse) and P02 (keyboard) on 15 Dec 2026 used build `b49088a`. They showed the same three problems as Round 1 (control not found for region totals, scope error in T2, 1993 read as zero) and one keyboard user who could not find the yearly value (P-P02-C). The tasks, wording and scoring were kept unchanged for Round 1.
 
 ## Technical changes between the two builds (not driven by a finding)
 

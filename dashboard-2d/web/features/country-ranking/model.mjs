@@ -4,10 +4,11 @@
  *
  * Peringkat TIDAK dihitung di sini; dibaca dari ringkasan negara bersama (query.mjs, Dayyan).
  *
- * ASUMSI KONTRAK (menunggu konfirmasi Dayyan/Aditya):
- *   snapshot = { loadState, state, regions[], countries[], countrySummary[] }
- *   countrySummary: satu baris per negara dalam lingkup aktif (wilayah + periode, sebelum filter negara)
- *     { countryId, label, regionId, total: number|null, rank: number|null }
+ * Kontrak input: snapshot dari core/store.mjs (Dayyan).
+ *   snapshot = { loadState, state, regions[], countries[], countrySummaries[], ... }; state = null saat loading/error.
+ *   countrySummaries: satu baris per negara dalam lingkup aktif (wilayah + periode, sebelum filter negara),
+ *     sudah diurutkan dan diberi peringkat 1-1-3 oleh query.mjs:
+ *     { countryId, label, regionId, total: number|null, status: 'complete'|'partial'|'unavailable', rank: number|null, ... }
  */
 
 import { formatCount, formatPeriod, formatRank } from '../../core/format.mjs';
@@ -18,18 +19,18 @@ const collator = new Intl.Collator('id');
 const byLabel = (a, b) => collator.compare(a.label, b.label);
 
 export function deriveModel(snapshot) {
-  const { loadState, state, regions, countries, countrySummary } = snapshot;
+  const { loadState, state, regions, countries, countrySummaries } = snapshot;
   if (loadState !== 'ready') return notReadyModel(loadState);
 
   const regionLabels = new Map(regions.map((r) => [r.regionId, r.label]));
   const activeRegionLabel = state.regionId === null ? null : regionLabels.get(state.regionId);
-  const scopeLabel = activeRegionLabel ? `Wilayah ${activeRegionLabel}` : 'Semua wilayah';
+  const scopeLabel = activeRegionLabel ?? 'Semua wilayah';
   const periodLabel = formatPeriod(state.startYear, state.endYear);
 
-  const ranked = countrySummary
+  const ranked = countrySummaries
     .filter((row) => row.total !== null)
     .sort((a, b) => a.rank - b.rank || byLabel(a, b));
-  const unavailable = countrySummary.filter((row) => row.total === null).sort(byLabel);
+  const unavailable = countrySummaries.filter((row) => row.total === null).sort(byLabel);
 
   const xMax = ranked.length > 0 ? Math.max(...ranked.map((r) => r.total)) : 0;
   const toRow = (row) => ({
@@ -40,6 +41,8 @@ export function deriveModel(snapshot) {
     rank: row.rank,
     valueText: formatCount(row.total),
     rankText: formatRank(row.rank),
+    // Total parsial: tidak semua tahun tercakup punya observasi. Teks sama dengan F4.
+    coverageText: row.status === 'partial' ? 'Cakupan parsial' : null,
     barRatio: row.total !== null && xMax > 0 ? row.total / xMax : 0,
     isSelected: row.countryId === state.countryId,
   });

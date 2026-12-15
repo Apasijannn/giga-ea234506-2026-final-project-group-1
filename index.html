@@ -205,8 +205,8 @@ footer{font-size:14px;color:var(--text-2);padding:20px 0 40px}
           <label>Sort by<span class="control-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg><select id="sort"><option value="value">Most incidents</option><option value="name">Name A–Z</option><option value="deaths">Recorded deaths</option><option value="injuries">Recorded injuries</option></select></span></label>
           <label>Show<span class="control-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><select id="type"></select></span></label>
         </div>
-        <div class="listbar"><p class="sel-note" id="selNote"></p><button type="button" id="reset" aria-describedby="resetHelp">↺ Reset</button></div>
-        <p class="sr" id="resetHelp">Clears every selection and resets the period, sort order, filter and search.</p>
+        <div class="listbar"><p class="sel-note" id="selNote"></p><button type="button" id="reset" aria-label="Reset selection" aria-describedby="resetHelp">↺ Reset</button></div>
+        <p class="sr" id="resetHelp">Clears selected countries and regions.</p>
         <div class="list" id="list" role="group" aria-labelledby="pickTitle" aria-describedby="listHelp"></div>
         <p class="sr" id="listHelp">Use the up and down arrows to move, Enter or Space to select or deselect. You can select several at once.</p>
         <p class="scale-note" id="sortNote">Bar lengths compare within the same section (regions with regions, countries with countries).</p>
@@ -365,7 +365,7 @@ $('list').addEventListener('keydown',e=>{
   const t=items[Math.max(0,Math.min(items.length-1,next))];
   items[i].tabIndex=-1;t.tabIndex=0;t.focus();
 });
-$('reset').addEventListener('click',()=>{stop();zoomMap(1);Object.assign(state,{start:YMIN,end:YMAX,sel:[],sort:'value',type:'all',q:''});slotOf.clear();$('sort').value='value';$('type').value='all';$('q').value='';render();announce('Everything reset: global, '+period(YMIN,YMAX)+'.')});
+$('reset').addEventListener('click',()=>{state.sel=[];slotOf.clear();render();announce('Selection cleared. Showing global, '+period(state.start,state.end)+'.')});
 
 function toggle(key,focus=true){
   const e=byKey.get(key),i=state.sel.indexOf(key);

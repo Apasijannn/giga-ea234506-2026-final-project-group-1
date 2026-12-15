@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Tes layout.css (browser)</title>
+</head>
+<body>
+  <h1>Tes layout.css</h1>
+  <p>Jalankan dari root repo: <code>python -m http.server 8765 --bind 127.0.0.1</code>, lalu buka
+    <code>/tests/layout/layout.test.html</code>. Hasil juga ada di <code>window.__testResults</code>.</p>
+  <p>Tes memuat <code>dashboard-2d/web/index.html</code> asli ke iframe tanpa &lt;style&gt; dan &lt;script&gt; scaffold,
+    lalu memasang <code>tokens.css</code> dan <code>layout.css</code>.</p>
+  <ul id="results"></ul>
+  <div id="frames"></div>
+  <script type="module" src="./layout.browser-test.mjs"></script>
+</body>
+</html>

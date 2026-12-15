@@ -20,11 +20,11 @@ h2 .yr{color:var(--text-2);font-weight:400}
 .intro{padding:24px 0 16px}.intro p{color:var(--text-2);margin-top:6px}
 a{color:var(--accent);font-weight:600}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button,select,input[type=search]{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:5px;min-height:44px;padding:8px 12px}
+button,select,input[type=search]{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:0;min-height:44px;padding:8px 12px}
 button,select{cursor:pointer}
 button:hover,select:hover{background:#F0F5FA}
 label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);padding:20px;min-width:0}
 .kicker{font-size:12px;letter-spacing:1.5px;font-weight:700;color:var(--text-2);margin-bottom:6px}
 .sub{color:var(--text-2);font-size:14px;margin-top:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -45,6 +45,7 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .map path{stroke:#fff;stroke-width:.5;stroke-linejoin:round}
 .map .none{fill:url(#hatch)}.map .out{fill:var(--outside)}.map .zero{fill:#fff;stroke:var(--mark)}
 .map #land path:hover{stroke:var(--sel);stroke-width:1.5;stroke-dasharray:4 2}
+.map:not(.is-zoomed) #land path{cursor:pointer}
 .map #hl path{fill:none;pointer-events:none}
 .map #hl .halo{stroke:var(--halo);stroke-width:4}
 .map #hl .outline{stroke:var(--sel);stroke-width:2}
@@ -66,13 +67,14 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 
 /* Year range slider (two thumbs) */
 .time{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;margin:14px 0 4px}
-.play{width:44px;padding:0;display:grid;place-items:center}
+.play{width:44px;padding:0;display:grid;place-items:center;border-radius:6px}
 .play svg{width:14px;height:14px;fill:var(--text)}
-.time .yearbox{font:inherit;font-weight:700;color:inherit;width:5.2em;min-height:44px;padding:8px 6px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:5px;-moz-appearance:textfield}
+.play[aria-pressed=false] svg path{stroke:var(--text);stroke-width:1;stroke-linejoin:round}
+.time .yearbox{font:inherit;font-weight:700;color:inherit;width:5.2em;min-height:44px;padding:8px 6px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:6px;-moz-appearance:textfield}
 .time .yearbox::-webkit-inner-spin-button,.time .yearbox::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .time .yearbox[aria-invalid=true]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
-.range{position:relative;height:44px}
-.range .track,.range .fill{position:absolute;top:50%;height:4px;transform:translateY(-50%);border-radius:2px}
+.range{position:relative;height:44px;touch-action:none}
+.range .track,.range .fill{position:absolute;top:50%;height:4px;transform:translateY(-50%)}
 .range .track{left:10px;right:10px;background:#C9D3DE}
 .range .fill{background:var(--accent)}
 .range input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
@@ -96,13 +98,13 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 
 /* Side list: every region and country, scrollable */
 .picker h3{font-size:13px;letter-spacing:1.4px;color:var(--text-2)}
-.picker input[type=search]{width:100%}
+.picker input[type=search]{width:100%;border-radius:6px}
 .control-icon{position:relative;display:block;min-width:0}
 .control-icon svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text-2);pointer-events:none}
 .control-icon input,.control-icon select{padding-left:38px}
 .search-control{margin-top:10px}
 .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
-.pickrow select{width:100%;font-size:15px}
+.pickrow select{width:100%;font-size:15px;border-radius:6px}
 .list{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--rule);overscroll-behavior:contain}
 .sect{position:sticky;top:0;z-index:1;background:#F1F4F8;font-size:13px;letter-spacing:1px;font-weight:700;color:var(--text-2);padding:6px 8px;margin:0;border-bottom:1px solid var(--rule)}
 .item{position:relative;display:grid;grid-template-columns:2.6em 1fr auto;grid-template-areas:"rk nm vl" ". bar bar";align-items:center;gap:2px 8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:#fff;padding:7px 8px;min-height:44px;font-size:15px}
@@ -110,18 +112,18 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .item .nm{grid-area:nm;overflow-wrap:anywhere}
 .item .vl{grid-area:vl;text-align:right;white-space:nowrap}
 .item .vl.na{font-size:13px;color:var(--text-2);font-style:italic}
-.item .bar{grid-area:bar;height:7px;background:var(--mark);border-radius:0 2px 2px 0;width:var(--v);min-width:0}
+.item .bar{grid-area:bar;height:7px;background:var(--mark);width:var(--v);min-width:0}
 .item[aria-pressed=true]{font-weight:700;outline:2px solid var(--sel);outline-offset:-3px;background:#EEF4FB}
 .item[aria-pressed=true] .bar{background:var(--sel)}
 .tag{color:var(--accent);font-size:13px;margin-left:6px;font-weight:700}
-.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px #fff,0 0 0 2px #A9B6C4}
+.sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px #fff,0 0 0 2px #A9B6C4}
 .series{display:flex;flex-wrap:wrap;gap:8px 24px;margin:10px 0 2px;padding:0;list-style:none}
 .series li{display:grid;grid-template-columns:auto 1fr;align-items:baseline;font-size:14px;color:var(--text-2)}
 .series li b{grid-column:2;font-size:18px;color:var(--text)}
 .plot .lbl{font-size:17px;fill:var(--text)}
 .listbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
 .sel-note{font-size:13px;color:var(--text-2);margin:0;flex:1;min-width:0}
-.listbar button{flex:none;color:var(--accent);font-weight:600;padding:8px 14px}
+.listbar button{flex:none;color:var(--accent);font-weight:600;padding:8px 14px;border-radius:6px}
 .empty{padding:14px 8px;color:var(--text-2);font-size:14px}
 .scale-note{font-size:13px;color:var(--text-2);margin-top:6px}
 
@@ -292,6 +294,32 @@ function syncRange(){
 $('start').addEventListener('input',()=>{stop();state.start=Math.min(+$('start').value,state.end);render()});
 $('end').addEventListener('input',()=>{stop();state.end=Math.max(+$('end').value,state.start);render()});
 for(const id of ['start','end'])$(id).addEventListener('change',()=>announce('Period '+period(state.start,state.end)+'.'));
+const range=$('range');
+let overlapDrag=null;
+range.addEventListener('pointerdown',e=>{
+  if(state.start!==state.end||e.button!==0||!['start','end'].includes(e.target.id))return;
+  e.preventDefault();
+  overlapDrag={id:e.pointerId,x:e.clientX,year:state.start,target:e.target.id};
+  range.setPointerCapture(e.pointerId);
+});
+range.addEventListener('pointermove',e=>{
+  if(!overlapDrag||overlapDrag.id!==e.pointerId)return;
+  const delta=e.clientX-overlapDrag.x;
+  const year=Math.max(YMIN,Math.min(YMAX,overlapDrag.year+Math.round(delta/(range.clientWidth-22)*(YMAX-YMIN))));
+  const start=Math.min(year,overlapDrag.year),end=Math.max(year,overlapDrag.year);
+  if(start===state.start&&end===state.end)return;
+  stop();state.start=start;state.end=end;render();
+});
+function endOverlapDrag(e){
+  if(!overlapDrag||overlapDrag.id!==e.pointerId)return;
+  const target=state.start<overlapDrag.year?'start':state.end>overlapDrag.year?'end':overlapDrag.target;
+  overlapDrag=null;
+  if(e.type==='pointerup')$(target).focus({preventScroll:true});
+  announce('Period '+period(state.start,state.end)+'.');
+}
+range.addEventListener('pointerup',endOverlapDrag);
+range.addEventListener('pointercancel',endOverlapDrag);
+range.addEventListener('lostpointercapture',endOverlapDrag);
 /* Year boxes: applied on Enter or when focus leaves (change), not on every keystroke */
 function commitYear(which){
   const el=$(which+'In'),raw=el.value.trim(),y=Number(raw);
@@ -339,16 +367,16 @@ $('list').addEventListener('keydown',e=>{
 });
 $('reset').addEventListener('click',()=>{stop();zoomMap(1);Object.assign(state,{start:YMIN,end:YMAX,sel:[],sort:'value',type:'all',q:''});slotOf.clear();$('sort').value='value';$('type').value='all';$('q').value='';render();announce('Everything reset: global, '+period(YMIN,YMAX)+'.')});
 
-function toggle(key){
+function toggle(key,focus=true){
   const e=byKey.get(key),i=state.sel.indexOf(key);
   if(i>=0){
-    state.sel.splice(i,1);slotOf.delete(key);render();focusItem(key);
+    state.sel.splice(i,1);slotOf.delete(key);render();if(focus)focusItem(key);
     announce('Deselected: '+e.label+'. '+(state.sel.length?state.sel.length+' selected.':'Showing global.'));
     return;
   }
   if(state.sel.length>=MAX_SEL){announce('Up to '+MAX_SEL+' selections. Deselect one first.');flashNote();return}
   let slot=0;const used=new Set(slotOf.values());while(used.has(slot))slot++;
-  slotOf.set(key,slot);state.sel.push(key);render();focusItem(key);
+  slotOf.set(key,slot);state.sel.push(key);render();if(focus)focusItem(key);
   const rk=rankMap(key.startsWith('r:')?regions:countries).map.get(key),v=total(e);
   announce('Added: '+e.label+', '+fmt(v)+unit(v)+' in '+period(state.start,state.end)+(rk?', rank #'+rk:'')+'. '+state.sel.length+' selected.');
 }
@@ -399,7 +427,7 @@ function renderList(){
 const map=$('map'), mapWidth=1000, mapHeight=435;
 let mapZoom=1, mapX=0, mapY=0, drag=null;
 map.setAttribute('tabindex','0');
-map.setAttribute('aria-description','Scroll to zoom; drag or use arrow keys to move.');
+map.setAttribute('aria-description','Click a country to select it. Scroll to zoom; drag or use arrow keys to move. Countries can also be selected from the list.');
 function updateMapView(){
   const width=mapWidth/mapZoom,height=mapHeight/mapZoom;
   mapX=Math.max(0,Math.min(mapWidth-width,mapX));
@@ -442,14 +470,17 @@ map.addEventListener('keydown',e=>{
   updateMapView();
 });
 map.addEventListener('pointerdown',e=>{
-  if(mapZoom===1||e.button!==0)return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  if(drag||e.button!==0)return;
+  const path=e.target.closest('path[data-id]');
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false,country:path?.dataset.id};
   map.setPointerCapture(e.pointerId);
-  map.classList.add('is-dragging');
   $('tip').hidden=true;
 });
 map.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>5)drag.moved=true;
+  if(!drag.moved||mapZoom===1)return;
+  map.classList.add('is-dragging');
   const bounds=map.getBoundingClientRect();
   mapX-=(e.clientX-drag.x)*mapWidth/mapZoom/bounds.width;
   mapY-=(e.clientY-drag.y)*mapHeight/mapZoom/bounds.height;
@@ -458,8 +489,13 @@ map.addEventListener('pointermove',e=>{
 });
 function endMapDrag(e){
   if(!drag||drag.id!==e.pointerId)return;
+  const previous=drag;
   drag=null;
   map.classList.remove('is-dragging');
+  if(e.type!=='pointerup'||previous.moved||!previous.country)return;
+  const path=document.elementFromPoint(e.clientX,e.clientY)?.closest('path[data-id]');
+  const country=path?.dataset.id===previous.country?byGeo.get(previous.country):null;
+  if(country)toggle(country.key,false);
 }
 map.addEventListener('pointerup',endMapDrag);
 map.addEventListener('pointercancel',endMapDrag);

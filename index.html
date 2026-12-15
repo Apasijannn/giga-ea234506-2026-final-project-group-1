@@ -542,7 +542,7 @@ function render(){
   syncRange();
   $('titleYears').textContent=period(state.start,state.end);
   const miss=YEARS.filter(y=>y>=state.start&&y<=state.end&&!COVERED.has(y));
-  $('coverage').textContent=miss.length?'Not available in source: '+miss.join(', ')+'. Totals exclude '+(miss.length>1?'these years':'this year')+'.':'Every year in this period is covered by the source.';
+  $('coverage').textContent=miss.length?'Not available in source: '+miss.join(', ')+'.':'Every year in this period is covered by the source.';
   renderMap();renderList();renderTrend();
 }
 let statusTimer=null;

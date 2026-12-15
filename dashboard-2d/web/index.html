@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Global Incident Explorer</title>
   <link rel="icon" href="data:,">
-  <style>
-    /* Scaffold layout only; final design tokens and styles will follow. */
-    body { max-width: 72rem; margin: 1rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
-    .overview-panels { display: grid; gap: 1rem; }
-    @media (min-width: 48rem) {
-      .overview-panels { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-    }
-  </style>
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./features/time-coverage/style.css">
+  <link rel="stylesheet" href="./features/regional-explorer/style.css">
+  <link rel="stylesheet" href="./features/country-ranking/style.css">
+  <link rel="stylesheet" href="./features/data-inspector/style.css">
+  <link rel="stylesheet" href="./features/temporal-analysis/style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -24,33 +23,32 @@
   </header>
 
   <main id="dashboard-main" tabindex="-1">
-    <p id="app-status" role="status">This is a dashboard scaffold. Controls, panel content, and data are not yet available.</p>
+    <p id="app-status" role="status">Loading dashboard data…</p>
 
     <section aria-labelledby="controls-heading">
       <h2 id="controls-heading">Analysis controls</h2>
-      <div id="f1-controls"><p>The year range, data coverage, and reset options are not yet available.</p></div>
-      <div id="f2-controls"><p>The region selector is not yet available.</p></div>
-      <div id="f3-controls"><p>The country selector is not yet available.</p></div>
+      <div id="f1-controls" lang="id" tabindex="-1"></div>
+      <button id="retry-data" type="button" hidden>Retry loading data</button>
+      <div id="f2-controls"></div>
+      <div id="f3-controls" lang="id"></div>
     </section>
 
     <div class="overview-panels">
-      <section id="panel-f2" aria-labelledby="f2-heading">
-        <h2 id="f2-heading">World map</h2>
-        <div id="f2-content"><p>The map is not yet available.</p></div>
+      <section id="panel-f2" aria-label="World map">
+        <div id="f2-content"></div>
       </section>
       <section id="panel-f3" aria-labelledby="f3-heading">
         <h2 id="f3-heading">Country rankings</h2>
-        <div id="f3-content"><p>The country rankings and table are not yet available.</p></div>
+        <div id="f3-content" lang="id"></div>
       </section>
     </div>
 
     <section id="panel-f5" aria-labelledby="f5-heading">
       <h2 id="f5-heading">Annual trends</h2>
-      <div id="f5-content"><p>The trend chart is not yet available.</p></div>
+      <div id="f5-content"></div>
     </section>
-    <section id="panel-f4" aria-labelledby="f4-heading">
-      <h2 id="f4-heading">Annual details</h2>
-      <div id="f4-content"><p>The summary and annual data table are not yet available.</p></div>
+    <section id="panel-f4" aria-label="Annual details">
+      <div id="f4-content" lang="id"></div>
     </section>
   </main>
 </body>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview F3: peringkat negara (data sintetis)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../dashboard-2d/web/styles/tokens.css">
+  <link rel="stylesheet" href="../../dashboard-2d/web/features/country-ranking/style.css">
+  <style>
+    /* Tata letak khusus preview (bukan layout dashboard). */
+    body { margin: 0; padding: var(--space-3); background: var(--color-bg); color: var(--color-text);
+      font-family: var(--font-family); font-size: var(--font-size-body); line-height: var(--line-height-body); }
+    h1 { margin: 0; font-size: var(--font-size-title); }
+    .note { margin: var(--space-1) 0 var(--space-3); color: var(--color-text-secondary); font-size: var(--font-size-label); }
+    .grid { display: grid; gap: var(--space-3); }
+    @media (min-width: 60rem) { .grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+    .panel { padding: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-panel); min-width: 0; }
+    .panel > h2 { margin: 0 0 var(--space-2); font-size: var(--font-size-heading); }
+    .controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; }
+    .controls label { display: grid; gap: var(--space-1); font-size: var(--font-size-label); font-weight: var(--font-weight-bold); }
+    .controls select, .controls button { min-height: 44px; font: inherit; font-size: var(--font-size-body); }
+    .sim { border-left: 4px solid var(--color-border); padding-left: var(--space-2); }
+    #log { margin: 0; padding-left: var(--space-4); font-size: var(--font-size-label); font-variant-numeric: tabular-nums; }
+    #log .rejected { color: #8A1C1C; }
+    pre { overflow-x: auto; font-size: var(--font-size-label); background: var(--color-bg); padding: var(--space-2); }
+    :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+  </style>
+</head>
+<body>
+  <h1>Preview F3: dropdown, peringkat, dan tabel negara</h1>
+  <p class="note">Data <strong>sintetis</strong> (bukan GTD) dengan store dan query asli. Jalankan dari root repo:
+    <code>python -m http.server 8765 --bind 127.0.0.1</code>, lalu buka <code>/tests/country-ranking/preview.html</code>.</p>
+
+  <div class="grid">
+    <div class="grid" style="grid-template-columns: minmax(0, 1fr)">
+      <section class="panel" aria-labelledby="scenario-heading">
+        <h2 id="scenario-heading">Skenario</h2>
+        <div class="controls">
+          <label>Skenario uji <select id="scenario"></select></label>
+        </div>
+        <p id="scenario-description" class="note"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="sim-heading">
+        <h2 id="sim-heading">Kontrol simulasi</h2>
+        <p class="note">Pengganti F1 dan F2, hanya di preview. Mengirim <code>SET_REGION</code>, <code>SET_PERIOD</code> dan <code>RESET</code> ke store.</p>
+        <div class="controls sim" id="sim-controls"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="log-heading">
+        <h2 id="log-heading">Log aksi</h2>
+        <p class="note">Setiap aksi yang dikirim, beserta hasilnya dari store. Klik batang atau baris tabel F3 tidak boleh menambah entri.</p>
+        <ol id="log"></ol>
+        <details>
+          <summary>State store saat ini</summary>
+          <pre id="state"></pre>
+        </details>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="f3-panel-heading">
+      <h2 id="f3-panel-heading">F3 (seperti di dashboard)</h2>
+      <div id="f3-controls"></div>
+      <div id="f3-content" style="margin-top: var(--space-3)"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./preview.mjs"></script>
+</body>
+</html>

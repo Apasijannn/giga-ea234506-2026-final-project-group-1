@@ -83,8 +83,9 @@
   display: grid;
   grid-template-columns: 3.5ch minmax(0, 1fr) auto;
   grid-template-areas:
-    "rank name tag"
-    ".    track value";
+    "rank name     tag"
+    ".    track    value"
+    ".    coverage coverage";
   column-gap: var(--space-2);
   row-gap: 2px;
   align-items: center;
@@ -113,6 +114,21 @@
 
 .f3-bar-row > .f3-selected-tag {
   grid-area: tag;
+}
+
+/* Cakupan parsial: teks, bukan warna (total belum mencakup semua tahun tercakup) */
+.f3-coverage {
+  font-size: var(--font-size-label);
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.f3-bar-row > .f3-coverage {
+  grid-area: coverage;
+}
+
+.f3-table .f3-coverage {
+  display: block;
 }
 
 .f3-track {

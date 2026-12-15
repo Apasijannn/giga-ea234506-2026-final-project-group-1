@@ -12,6 +12,9 @@ __pycache__/
 .venv/
 venv/
 
+# Private GTD data and unpublished exports
+/data/private/
+
 # Secrets and environment files
 .env
 .env.*

@@ -25,7 +25,9 @@ test('direct shared snapshot supports annualSeries appended by app',()=>{
 });
 test('global rank scope when country selected without region',()=>{
  const store=setup('global');store.dispatch({type:'SET_COUNTRY',countryId:'B'});
- const m=deriveModel(fromSharedSnapshot(store.getSnapshot(),example('B').annualSeries));assert.match(m.ranking,/global: #2/);assert.equal(m.regionLabel,'Wilayah R');
+ const m=deriveModel(fromSharedSnapshot(store.getSnapshot(),example('B').annualSeries));assert.match(m.ranking,/global: #2/);
+ const expectedRegion = sampleData().regions.find(({ regionId }) => regionId === 'R');
+ assert.equal(m.regionLabel, expectedRegion.label);
 });
 test('source-year complete is not claimed calendar complete',()=>{
  const store=setup();assert.equal(store.getSnapshot().countrySummaries[0].status,'complete');

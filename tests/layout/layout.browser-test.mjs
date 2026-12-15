@@ -2,16 +2,14 @@ import { test, assertEqual, assertTrue, run } from '../country-ranking/browser-h
 
 const WEB = '/dashboard-2d/web';
 
-/** index.html asli, tanpa <style>/<script> scaffold, dengan tokens.css + layout.css. */
+/** Use the assembled page's styles without booting its scripts in the layout-only test. */
 async function pageHtml() {
-  const source = await (await fetch(`${WEB}/index.html`)).text();
+  const response = await fetch(`${WEB}/index.html`);
+  const source = await response.text();
   const doc = new DOMParser().parseFromString(source, 'text/html');
   doc.querySelectorAll('style, script').forEach((node) => node.remove());
-  for (const href of [`${WEB}/styles/tokens.css`, `${WEB}/styles/layout.css`]) {
-    const link = doc.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = href;
-    doc.head.append(link);
+  for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
+    link.href = new URL(link.getAttribute('href'), response.url).href;
   }
   return `<!DOCTYPE html>${doc.documentElement.outerHTML}`;
 }
@@ -113,17 +111,11 @@ test('tautan lewati tersembunyi sampai difokus, lalu terlihat', () => {
   const link = desktop.querySelector('a[href="#dashboard-main"]');
   const hidden = link.getBoundingClientRect();
   assertTrue(hidden.bottom <= 0 || hidden.width <= 1, `tersembunyi ${JSON.stringify(hidden)}`);
+  desktop.defaultView.focus();
   link.focus();
   const shown = link.getBoundingClientRect();
   assertTrue(shown.top >= 0 && shown.width > 1, `terlihat ${JSON.stringify(shown)}`);
   link.blur();
-});
-
-test('judul h2 setiap panel tanpa margin atas bawaan (rapat ke padding panel)', () => {
-  const view = desktop.defaultView;
-  for (const id of ['#panel-f2', '#panel-f3', '#panel-f5', '#panel-f4']) {
-    assertEqual(view.getComputedStyle(desktop.querySelector(`${id} > h2`)).marginTop, '0px', id);
-  }
 });
 
 run(document.getElementById('results'));

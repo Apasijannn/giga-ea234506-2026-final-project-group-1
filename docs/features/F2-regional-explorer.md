@@ -11,6 +11,7 @@ F2 answers T1 and gives context for T2. See the [task and interaction map](../ta
 
 ## Data
 
+- `mount(root, dispatch)` takes `root = { controls, content }`: `#f2-controls` holds the Region dropdown and `#f2-content` holds the map and region list.
 - F2 reads `countrySummaries`, `regionTotals` and `globalTotal` from the shared snapshot. It does not recalculate counts or ranks, so they match F3 and F4.
 - Region totals and the global total follow the period, but do not change with the region or country filter.
 - Equal values share a rank: 1, 1, 3.
@@ -95,8 +96,27 @@ Manual checks in a desktop browser, 14 December 2026:
 | 320 px width (emulated) | No horizontal scrolling |
 | Greyscale simulation | Colour classes can still be told apart |
 | GTD data and Assignment 2 geometry, not yet verified as final | 12 regions shown, total 181,691 |
+| Full dashboard (`main` at `22139cf`), local GTD aggregate | Same totals and ranks as F3 and F4; see the [task and interaction map](../task-interaction-map.md#integration-check) |
 
-**Not tested yet:** screen reader, physical touch devices, projector, high-contrast mode, and the final data and geometry.
+### Hover information without hover
+
+Developer check on 15 December 2026 on the full dashboard (`main` at `aecb2fd`, local GTD aggregate, period 2010–2014, country Iraq). The tooltip shows five items. Each one is also available as text outside the map:
+
+| Tooltip item | Hover shows | Also available without hover |
+|---|---|---|
+| Country name | Iraq | F3 table row, F4 heading, F2 "Selected" line, status area |
+| Region | Middle East & North Africa | F4 heading ("Iraq · Middle East & North Africa"), F3 Region column |
+| Period | 2010–2014 | F3 heading, F4 period, status area |
+| Total or status | 10,709 recorded incidents | F3 row, F4 summary, F2 "Selected" line, status area |
+| Rank | #1 across all regions | F3 row (#1), F4 ("global rank #1") |
+
+| Path | Steps | Result |
+|---|---|---|
+| Keyboard only | From the top of the page: Tab six times (skip link, From, To, Reset, Region, Country), then type "iraq" on the Country dropdown | Iraq selected without the mouse. All five items appear in F3 and F4, and the status area reads "Iraq. 2010–2014. 10709 recorded incidents". Focus stays on the dropdown. |
+| Screen reader semantics (browser accessibility tree, not a screen reader) | Read the roles and names | The map is `role="img"` named "World map of recorded incidents by country". The tooltip is `aria-hidden`, so it is not read twice. The status area is `role="status"`. Map shapes are not in the tab order. The F3 ranking is an HTML table with column headers. |
+| Touch (Chrome mobile emulation, 375 × 812, touch events) | Tap Iraq on the map, then choose Iraq in the Country dropdown | The tap opens no tooltip and sends no action. The dropdown (44 px tall) selects Iraq, and F2 shows "Selected: Iraq". No horizontal scrolling. |
+
+**Not tested yet:** a real screen reader (NVDA or Narrator), a physical phone, projector, high-contrast mode, and the final published data and geometry.
 
 ### Bugs found and fixed
 

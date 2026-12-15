@@ -36,6 +36,7 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .picker{position:absolute;inset:0;display:flex;flex-direction:column;padding:20px 18px 16px}
 .titlebar{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .map{width:100%;display:block;margin:12px 0 8px}
+.map:focus:not(:focus-visible){outline:none}
 .map.is-zoomed{cursor:grab;touch-action:none}
 .map.is-dragging{cursor:grabbing}
 .map-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-bottom:8px}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periode dan cakupan data — Global Incident Explorer</title>
+  <link rel="stylesheet" href="../../dashboard-2d/web/features/time-coverage/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: oklch(0.28 0.045 260); background: oklch(0.97 0.009 255); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-inline-size: 71rem; padding: 2rem 1rem; margin-inline: auto; }
+    h1 { font-size: 1.625rem; line-height: 1.25; margin: 0; }
+    main > p { margin: 0.375rem 0 1.5rem; color: oklch(0.44 0.043 254); }
+    #announcement { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  </style>
+  <script type="module" src="./preview.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Global Incident Explorer</h1>
+    <p>Pratinjau F1 · Data sintetis, bukan statistik GTD</p>
+    <div id="time-coverage"></div>
+    <p id="announcement" role="status"></p>
+    <button id="retry" type="button" hidden>Coba lagi</button>
+  </main>
+</body>
+</html>

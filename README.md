@@ -93,3 +93,13 @@ Index.html          design preview served at the site root (standalone page, not
 The user study plan, tasks and answer key are in [evaluation/](evaluation/plan.md). The planned rounds are Round 1 with five participants, revisions, then Round 2 with three participants.
 
 _TODO (Sitti): add a short summary of each round and the changes made after Round 1._
+
+## Sign-off
+
+> Each member adds one line in their own commit, so the history shows who agreed.
+
+- [ ] Fa'iz Akbar Hizbullah · I have read this contract and agree to it · date 15 Dec 2026
+- [ ] Muhammad Aditya Nugraha · I have read this contract and agree to it · date 15 Dec 2026
+- [ ] Muhammad Dayyan Ghazanfar Latief · I have read this contract and agree to it · date 15 Dec 2026
+- [ ] Sitti Aminah · I have read this contract and agree to it · date 15 Dec 2026
+- [ ] Sultan Hamdi Jailani Daulay · I have read this contract and agree to it · date 15 Dec 2026

@@ -1,13 +1,26 @@
-# AI use declaration
+## AI disclosure
 
-Global Terrorist Attacks · BANGKUBEHIND · EA234506 Visualisasi Informasi
+### Fa’iz Akbar Hizbullah
 
-- **Fa’iz Akbar Hizbullah** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
+- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
+- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]
 
-- **Muhammad Dayyan Ghazanfar Latief** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
+### Muhammad Dayyan Ghazanfar Latief
 
-- **Sultan Hamdi Jailani Daulay** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
+- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
+- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]
 
-- **Sitti Aminah** — I used ChatGPT and Codex to assist with implementing F4, writing documentation, and preparing user evaluation materials. The code was checked through automated tests and browser checks.
+### Sultan Hamdi Jailani Daulay
 
-- **Muhammad Aditya Nugraha** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
+- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
+- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]
+
+### Sitti Aminah
+
+- **What I used an AI assistant for:** I used ChatGPT and Codex to help implement F4, write documentation, explore dashboard designs, and prepare the user evaluation protocol and recording forms.
+- **One thing I disagreed with it about, and what I did instead:** The initial AI-assisted compatibility tests hard-coded region labels such as “Wilayah R” and “Wilayah S”. This made the tests fail when the shared fixture changed to English, even though the region IDs and analytical results remained correct. I revised the tests to identify regions by their stable IDs and check the labels supplied by the shared data. The revised tests passed against both my branch and the updated main snapshot.
+
+### Muhammad Aditya Nugraha
+
+- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
+- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]

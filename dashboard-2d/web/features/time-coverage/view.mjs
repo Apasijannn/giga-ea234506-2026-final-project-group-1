@@ -19,15 +19,7 @@ export function mount(root, dispatch) {
       </div>
     </header>
     <p class="time-coverage__status" id="${id}-status"></p>
-    <div class="time-coverage__calendar" hidden>
-      <ul class="time-coverage__years" aria-hidden="true"></ul>
-      <p class="time-coverage__legend" aria-hidden="true">
-        <span><i class="time-coverage__mark" data-covered="true"></i>Tersedia</span>
-        <span><i class="time-coverage__mark" data-covered="false"></i>Tidak tersedia</span>
-        <span><i class="time-coverage__mark" data-active="true"></i>Periode aktif</span>
-      </p>
-      <p class="time-coverage__missing"></p>
-    </div>`;
+    <p class="time-coverage__missing" hidden></p>`;
   root.replaceChildren(panel);
 
   const controls = panel.querySelector('.time-coverage__controls');
@@ -35,9 +27,7 @@ export function mount(root, dispatch) {
   const end = controls.querySelector('[name="endYear"]');
   const reset = controls.querySelector('[data-reset]');
   const status = panel.querySelector('.time-coverage__status');
-  const calendar = panel.querySelector('.time-coverage__calendar');
-  const years = calendar.querySelector('.time-coverage__years');
-  const missing = calendar.querySelector('.time-coverage__missing');
+  const missing = panel.querySelector('.time-coverage__missing');
 
   const changePeriod = (event) => {
     if (event.target !== start && event.target !== end) return;
@@ -48,7 +38,6 @@ export function mount(root, dispatch) {
   reset.addEventListener('click', resetPeriod);
 
   let optionMin, optionMax;
-  let marks = [];
   return {
     render(model) {
       const { yearMin, yearMax, startYear, endYear } = model;
@@ -77,28 +66,11 @@ export function mount(root, dispatch) {
       }
       status.dataset.error = String(invalid || model.status.endsWith('-error'));
       if (status.textContent !== model.message) status.textContent = model.message;
-      calendar.hidden = !model.calendar;
-      if (calendar.hidden) return;
-
-      if (marks.length !== model.calendar.length || marks[0]?.textContent !== String(yearMin)) {
-        const fragment = doc.createDocumentFragment();
-        marks = model.calendar.map(({ year }) => {
-          const item = doc.createElement('li');
-          item.textContent = String(year);
-          fragment.append(item);
-          return item;
-        });
-        years.replaceChildren(fragment);
-      }
-      for (let index = 0; index < marks.length; index++) {
-        const { covered, active } = model.calendar[index];
-        const mark = marks[index];
-        if (mark.dataset.covered !== String(covered)) mark.dataset.covered = String(covered);
-        if (mark.dataset.active !== String(active)) mark.dataset.active = String(active);
-      }
-      const text = model.missingYears.length
-        ? `Di periode aktif, data tidak tersedia untuk: ${model.missingYears.join(', ')}.`
-        : 'Tidak ada tahun yang hilang dalam periode aktif.';
+      const missingYears = model.missingYears;
+      const text = missingYears?.length
+        ? `Di periode aktif, data tidak tersedia untuk: ${missingYears.join(', ')}.`
+        : '';
+      missing.hidden = !text;
       if (missing.textContent !== text) missing.textContent = text;
     },
     destroy() {

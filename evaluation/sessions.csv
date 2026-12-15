@@ -1,0 +1,13 @@
+session_id,participant_code,round,date,setting,input_mode,build_commit,age_18_plus,consent_verbal,team_present,status
+P,P01,pilot,14/12/2026,in_person,mouse,b49088a,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+P,P02,pilot,14/12/2026,in_person,keyboard,b49088a,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R1,S01,R1,15/12/2026,in_person,mouse,b49088a,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R1,S02,R1,15/12/2026,in_person,mouse,b49088a,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R1,S03,R1,15/12/2026,in_person,keyboard,b49088a,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R1,S04,R1,15/12/2026,in_person,mouse,b49088a,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R1,S05,R1,15/12/2026,in_person,mouse,b49088a,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R2,S06,R2,15/12/2026,in_person,mouse,38cd116,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R2,S07,R2,15/12/2026,in_person,mouse,38cd116,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R2,S08,R2,15/12/2026,in_person,keyboard,38cd116,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R2,S09,R2,15/12/2026,in_person,mouse,38cd116,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed
+R2,S10,R2,15/12/2026,in_person,mouse,38cd116,yes,yes,"Aditya, Faiz, Ghazan, Sultan, Sitti",completed

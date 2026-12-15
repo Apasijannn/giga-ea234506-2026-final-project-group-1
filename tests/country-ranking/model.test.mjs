@@ -93,7 +93,7 @@ test('tanpa observasi sama sekali: status empty dengan pesan, bukan error', () =
   const m = deriveModel(makeSnapshot({ state: { startYear: 1993, endYear: 1993 }, countrySummaries: SUMMARY_ALL_1993 }));
   assert.equal(m.status, 'empty');
   assert.deepEqual(m.rows, []);
-  assert.equal(m.message, 'Tidak ada data teramati untuk Semua wilayah pada 1993.');
+  assert.equal(m.message, 'Tidak ada data teramati untuk semua wilayah pada 1993.');
 });
 
 test('wilayah kecil: tidak ada catatan pemotongan', () => {
@@ -146,6 +146,7 @@ test('caption dan label pembuka tabel menyebut lingkup dan periode', () => {
   assert.equal(r.caption, 'Insiden tercatat dan peringkat per negara, Wilayah R, 1992–1995');
   const g = deriveModel(makeSnapshot({ countrySummaries: SUMMARY_ALL_FULL }));
   assert.equal(g.tableToggleLabel, 'Semua negara, semua wilayah');
+  assert.equal(g.caption, 'Insiden tercatat dan peringkat per negara, semua wilayah, 1992–1995');
 });
 
 // --- Siklus 3: dropdown, loading/error, ID cacat ---

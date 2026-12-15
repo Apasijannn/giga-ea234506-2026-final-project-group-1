@@ -93,7 +93,7 @@ test('1993 saja: ranking kosong, bukan error', () => {
   store.dispatch({ type: 'SET_PERIOD', startYear: 1993, endYear: 1993 });
   const m = modelOf(store);
   assert.equal(m.status, 'empty');
-  assert.equal(m.message, 'Tidak ada data teramati untuk Semua wilayah pada 1993.');
+  assert.equal(m.message, 'Tidak ada data teramati untuk semua wilayah pada 1993.');
 });
 
 test('ganti wilayah ke S saat A dipilih: pilihan dihapus store, opsi mengikuti S', () => {

@@ -25,6 +25,8 @@ export function deriveModel(snapshot) {
   const regionLabels = new Map(regions.map((r) => [r.regionId, r.label]));
   const activeRegionLabel = state.regionId === null ? null : regionLabels.get(state.regionId);
   const scopeLabel = activeRegionLabel ?? 'Semua wilayah';
+  // Di tengah kalimat: nama wilayah tetap kapital, "semua wilayah" huruf kecil.
+  const scopeInSentence = activeRegionLabel ?? 'semua wilayah';
   const periodLabel = formatPeriod(state.startYear, state.endYear);
 
   const ranked = countrySummaries
@@ -65,15 +67,15 @@ export function deriveModel(snapshot) {
     unavailableRows,
     tableRows: [...rankedRows, ...unavailableRows],
     tableToggleLabel: activeRegionLabel ? `Semua negara di ${activeRegionLabel}` : 'Semua negara, semua wilayah',
-    caption: `Insiden tercatat dan peringkat per negara, ${scopeLabel}, ${periodLabel}`,
-    countryNotice: countryNotice(state, countries, scopeLabel, unavailableRows, periodLabel),
+    caption: `Insiden tercatat dan peringkat per negara, ${scopeInSentence}, ${periodLabel}`,
+    countryNotice: countryNotice(state, countries, scopeInSentence, unavailableRows, periodLabel),
     options: countryOptions(countries, state),
     controlDisabled: false,
     message: null,
   };
 
   if (rankedRows.length === 0) {
-    return { ...base, status: 'empty', message: `Tidak ada data teramati untuk ${scopeLabel} pada ${periodLabel}.` };
+    return { ...base, status: 'empty', message: `Tidak ada data teramati untuk ${scopeInSentence} pada ${periodLabel}.` };
   }
   return { ...base, status: 'ready' };
 }

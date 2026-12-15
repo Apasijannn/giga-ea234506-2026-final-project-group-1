@@ -98,8 +98,8 @@ _TODO (Sitti): add a short summary of each round and the changes made after Roun
 
 > Each member adds one line in their own commit, so the history shows who agreed.
 
-- [ ] Sitti Aminah · I have read this contract and agree to it · date 15 Dec 2026
-- [ ] Sultan Hamdi Jailani Daulay · I have read this contract and agree to it · date 15 Dec 2026
 - [ ] Fa'iz Akbar Hizbullah · I have read this contract and agree to it · date 15 Dec 2026
 - [ ] Muhammad Aditya Nugraha · I have read this contract and agree to it · date 15 Dec 2026
 - [ ] Muhammad Dayyan Ghazanfar Latief · I have read this contract and agree to it · date 15 Dec 2026
+- [ ] Sitti Aminah · I have read this contract and agree to it · date 15 Dec 2026
+- [ ] Sultan Hamdi Jailani Daulay · I have read this contract and agree to it · date 15 Dec 2026

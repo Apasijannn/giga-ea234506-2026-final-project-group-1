@@ -22,5 +22,5 @@
 
 ### Muhammad Aditya Nugraha
 
-- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
-- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]
+- **What I used an AI assistant for:** I used ChatGPT to draft and revise READMEs, especially the instructions for running and testing the project. I used it to review our existing work and break down what each team member needed to do. For the final project build, I used it to implement the annual trends feature, integrate the dashboard panels, troubleshoot Git issues, and check that the dashboard worked in the browser
+- **One thing I disagreed with it about, and what I did instead:** I disagreed with the initial dashboard layout for the final project build because the main results were hard to find. I asked for a layout that made those results easier to find and compare.

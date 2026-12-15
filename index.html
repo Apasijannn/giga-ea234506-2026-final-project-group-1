@@ -39,8 +39,9 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .map:focus:not(:focus-visible){outline:none}
 .map.is-zoomed{cursor:grab;touch-action:none}
 .map.is-dragging{cursor:grabbing}
-.map-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-bottom:8px}
-.map-tools button{min-width:44px;padding:6px 10px;border-radius:0}
+.map-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px;margin-bottom:8px}
+.map-tools button{min-width:36px;min-height:36px;padding:4px;border:0;border-radius:0;background:#F1F4F8}
+.map-tools button:hover{background:#DFE5EC}
 .map path{stroke:#fff;stroke-width:.5;stroke-linejoin:round}
 .map .none{fill:url(#hatch)}.map .out{fill:var(--outside)}.map .zero{fill:#fff;stroke:var(--mark)}
 .map #land path:hover{stroke:var(--sel);stroke-width:1.5;stroke-dasharray:4 2}

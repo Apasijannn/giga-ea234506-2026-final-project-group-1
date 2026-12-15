@@ -45,6 +45,7 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .map path{stroke:#fff;stroke-width:.5;stroke-linejoin:round}
 .map .none{fill:url(#hatch)}.map .out{fill:var(--outside)}.map .zero{fill:#fff;stroke:var(--mark)}
 .map #land path:hover{stroke:var(--sel);stroke-width:1.5;stroke-dasharray:4 2}
+.map:not(.is-zoomed) #land path{cursor:pointer}
 .map #hl path{fill:none;pointer-events:none}
 .map #hl .halo{stroke:var(--halo);stroke-width:4}
 .map #hl .outline{stroke:var(--sel);stroke-width:2}
@@ -340,16 +341,16 @@ $('list').addEventListener('keydown',e=>{
 });
 $('reset').addEventListener('click',()=>{stop();zoomMap(1);Object.assign(state,{start:YMIN,end:YMAX,sel:[],sort:'value',type:'all',q:''});slotOf.clear();$('sort').value='value';$('type').value='all';$('q').value='';render();announce('Everything reset: global, '+period(YMIN,YMAX)+'.')});
 
-function toggle(key){
+function toggle(key,focus=true){
   const e=byKey.get(key),i=state.sel.indexOf(key);
   if(i>=0){
-    state.sel.splice(i,1);slotOf.delete(key);render();focusItem(key);
+    state.sel.splice(i,1);slotOf.delete(key);render();if(focus)focusItem(key);
     announce('Deselected: '+e.label+'. '+(state.sel.length?state.sel.length+' selected.':'Showing global.'));
     return;
   }
   if(state.sel.length>=MAX_SEL){announce('Up to '+MAX_SEL+' selections. Deselect one first.');flashNote();return}
   let slot=0;const used=new Set(slotOf.values());while(used.has(slot))slot++;
-  slotOf.set(key,slot);state.sel.push(key);render();focusItem(key);
+  slotOf.set(key,slot);state.sel.push(key);render();if(focus)focusItem(key);
   const rk=rankMap(key.startsWith('r:')?regions:countries).map.get(key),v=total(e);
   announce('Added: '+e.label+', '+fmt(v)+unit(v)+' in '+period(state.start,state.end)+(rk?', rank #'+rk:'')+'. '+state.sel.length+' selected.');
 }
@@ -400,7 +401,7 @@ function renderList(){
 const map=$('map'), mapWidth=1000, mapHeight=435;
 let mapZoom=1, mapX=0, mapY=0, drag=null;
 map.setAttribute('tabindex','0');
-map.setAttribute('aria-description','Scroll to zoom; drag or use arrow keys to move.');
+map.setAttribute('aria-description','Click a country to select it. Scroll to zoom; drag or use arrow keys to move. Countries can also be selected from the list.');
 function updateMapView(){
   const width=mapWidth/mapZoom,height=mapHeight/mapZoom;
   mapX=Math.max(0,Math.min(mapWidth-width,mapX));
@@ -443,14 +444,17 @@ map.addEventListener('keydown',e=>{
   updateMapView();
 });
 map.addEventListener('pointerdown',e=>{
-  if(mapZoom===1||e.button!==0)return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  if(drag||e.button!==0)return;
+  const path=e.target.closest('path[data-id]');
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false,country:path?.dataset.id};
   map.setPointerCapture(e.pointerId);
-  map.classList.add('is-dragging');
   $('tip').hidden=true;
 });
 map.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>5)drag.moved=true;
+  if(!drag.moved||mapZoom===1)return;
+  map.classList.add('is-dragging');
   const bounds=map.getBoundingClientRect();
   mapX-=(e.clientX-drag.x)*mapWidth/mapZoom/bounds.width;
   mapY-=(e.clientY-drag.y)*mapHeight/mapZoom/bounds.height;
@@ -459,8 +463,13 @@ map.addEventListener('pointermove',e=>{
 });
 function endMapDrag(e){
   if(!drag||drag.id!==e.pointerId)return;
+  const previous=drag;
   drag=null;
   map.classList.remove('is-dragging');
+  if(e.type!=='pointerup'||previous.moved||!previous.country)return;
+  const path=document.elementFromPoint(e.clientX,e.clientY)?.closest('path[data-id]');
+  const country=path?.dataset.id===previous.country?byGeo.get(previous.country):null;
+  if(country)toggle(country.key,false);
 }
 map.addEventListener('pointerup',endMapDrag);
 map.addEventListener('pointercancel',endMapDrag);

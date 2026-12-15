@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 preview (synthetic data)</title>
+<link rel="stylesheet" href="../../dashboard-2d/web/styles/tokens.css">
+<link rel="stylesheet" href="../../dashboard-2d/web/features/regional-explorer/style.css">
+<style>
+  body { max-width: 1100px; margin: 0 auto; padding: 16px; background: var(--color-bg); font-family: var(--font-family); }
+  #content { padding: 16px; background: var(--color-surface); border-radius: var(--radius-panel); }
+  #tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 16px; }
+</style>
+<!-- Run from the repo root: python -m http.server 8000, then open /tests/regional-explorer/preview.html -->
+<p><strong>SYNTHETIC VALUES on a real map.</strong> The numbers do not describe any real country. The other controls stand in for F1 and F3.</p>
+<div id="tools">
+  <div id="control"></div>
+  <label>Country (F3)<br><select id="country"></select></label>
+  <label>To (F1)<br><select id="end"><option>1995<option>1994<option>1992</select></label>
+  <button id="reset">Reset</button>
+  <button id="fail">Fail the map</button>
+</div>
+<section id="content"></section>
+<p>Actions sent: <code id="log">-</code></p>
+<script type="module">
+  import { createStore } from '../../dashboard-2d/web/core/store.mjs';
+  import { deriveModel } from '../../dashboard-2d/web/features/regional-explorer/model.mjs';
+  import { mount } from '../../dashboard-2d/web/features/regional-explorer/view.mjs';
+  import { worldData } from './world-data.mjs';
+
+  const geometry = await (await fetch('world.geo.json')).json();
+
+  const $ = (id) => document.getElementById(id);
+  const store = createStore({ onRetry: () => setTimeout(() => store.setGeometryState('ready', geometry), 300) });
+  const actions = (window.actions = []);
+  const send = (action) => {
+    actions.push(action);
+    $('log').textContent = JSON.stringify(action);
+    store.dispatch(action);
+  };
+  const view = mount({ controls: $('control'), content: $('content') }, send);
+  store.subscribe((snapshot) => {
+    view.render(deriveModel(snapshot));
+    const { regionId, countryId, endYear } = snapshot.state ?? {};
+    $('country').replaceChildren(new Option('All countries', ''), ...snapshot.countries
+      .filter((c) => regionId === null || c.regionId === regionId)
+      .map((c) => new Option(c.label, c.countryId, false, c.countryId === countryId)));
+    $('end').value = endYear;
+  });
+  $('country').onchange = (e) => send({ type: 'SET_COUNTRY', countryId: e.target.value || null });
+  $('end').onchange = (e) => send({ type: 'SET_PERIOD', startYear: 1992, endYear: Number(e.target.value) });
+  $('reset').onclick = () => send({ type: 'RESET' });
+  $('fail').onclick = () => store.setGeometryState('error');
+  store.setData(worldData(geometry));
+  store.setGeometryState('ready', geometry);
+</script>
+</html>

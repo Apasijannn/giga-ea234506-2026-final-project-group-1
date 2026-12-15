@@ -1,0 +1,241 @@
+/*
+ * F3: gaya dropdown Negara, batang peringkat, dan tabel lengkap.
+ * Pemilik: Sultan. Hanya memakai token dari styles/tokens.css.
+ */
+
+/* --- Kontrol --- */
+.f3-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family);
+}
+
+.f3-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.f3-select {
+  min-width: 12rem;
+  max-width: 100%;
+  min-height: 44px;                 /* target sentuh */
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-size: var(--font-size-body); /* >= 16 px mencegah zoom otomatis di ponsel */
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-mark);
+}
+
+.f3-select:disabled {
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+}
+
+.f3-select:focus-visible,
+.f3-table-toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* --- Panel --- */
+.f3 {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+}
+
+.f3-heading {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.f3-sub,
+.f3-cutoff,
+.f3-message {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--font-size-label);
+  color: var(--color-text-secondary);
+}
+
+.f3-notice {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-bg);
+  font-size: var(--font-size-label);
+}
+
+/* --- Batang: dua baris per negara (nama | batang + angka), sesuai wireframe --- */
+.f3-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.f3-bar-row {
+  display: grid;
+  grid-template-columns: 3.5ch minmax(0, 1fr) auto;
+  grid-template-areas:
+    "rank name tag"
+    ".    track value";
+  column-gap: var(--space-2);
+  row-gap: 2px;
+  align-items: center;
+  padding: var(--space-1) 0;
+}
+
+.f3-rank {
+  grid-area: rank;
+  align-self: start;
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.f3-name {
+  grid-area: name;
+  font-size: var(--font-size-label);
+  overflow-wrap: anywhere;          /* nama panjang dibungkus, tidak dipotong atau diputar */
+}
+
+.f3-selected-tag {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
+.f3-bar-row > .f3-selected-tag {
+  grid-area: tag;
+}
+
+.f3-track {
+  grid-area: track;
+  display: block;
+  height: 12px;
+  border-left: 1px solid var(--color-text-secondary); /* garis dasar nol bersama */
+}
+
+.f3-bar {
+  display: block;
+  height: 100%;
+  background: var(--color-mark);
+  border-radius: 0 var(--radius-mark) var(--radius-mark) 0;
+}
+
+.f3-value {
+  grid-area: value;
+  min-width: 5ch;
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Pilihan: garis gelap + halo (celah offset menampilkan permukaan putih) */
+.f3-bar-row.is-selected .f3-bar {
+  outline: var(--selection-stroke-width) solid var(--selection-stroke);
+  outline-offset: 1px;
+}
+
+.f3-bar-row.is-selected .f3-name {
+  font-weight: var(--font-weight-bold);
+}
+
+.f3-gap {
+  padding-left: calc(3.5ch + var(--space-2));
+  color: var(--color-text-secondary);
+}
+
+/* --- Tabel lengkap --- */
+.f3-table-wrap {
+  margin-top: var(--space-3);
+}
+
+.f3-table-toggle {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
+/* Gulir horizontal hanya cadangan; tinggi dibatasi hanya di layar lebar (hindari gulir bertumpuk di ponsel) */
+.f3-table-scroll {
+  overflow-x: auto;
+}
+
+@media (min-width: 768px) {
+  .f3-table-scroll {
+    max-height: 24rem;
+    overflow-y: auto;
+  }
+}
+
+.f3-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-label);
+}
+
+.f3-table caption {
+  padding: var(--space-2) 0;
+  text-align: left;
+  color: var(--color-text-secondary);
+}
+
+.f3-table th,
+.f3-table td {
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+  .f3-table th,
+  .f3-table td {
+    padding: var(--space-1);
+  }
+}
+
+.f3-table thead th {
+  overflow-wrap: normal;            /* judul kolom tidak dipotong di tengah kata */
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+}
+
+.f3-table tbody th {
+  font-weight: var(--font-weight-regular);
+}
+
+.f3-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.f3-table tr.is-selected th {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Teks khusus pembaca layar */
+.f3 .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .f3-bar { background: CanvasText; }
+}

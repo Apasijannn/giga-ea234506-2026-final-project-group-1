@@ -1,0 +1,37 @@
+trial_id,session_id,participant_code,task_id,task_order,status,duration_seconds,assistance,subanswers,subanswer_scores,score,error_type,seq
+P-P01-A,P,P01,A,1,completed,91,hint,T1=Middle East & North Africa (32965; no tie); T2=Philippines (3898; no tie),T1=1; T2=1,0.5,selector_discovery,3
+P-P01-B,P,P01,B,2,completed,63,none,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,5
+P-P01-C,P,P01,C,3,completed,58,none,Y1=27 recorded incidents; Y2=0 incidents,Y1=1; Y2=0,0.5,zero_vs_missing,4
+P-P02-A,P,P02,A,1,completed,80,none,T1=Middle East & North Africa (32965; no tie); T2=Iraq (global ranking),T1=1; T2=0,0.5,scope,4
+P-P02-B,P,P02,B,2,completed,51,none,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,6
+P-P02-C,P,P02,C,3,completed,73,none,Y1=Could not find the annual value; Y2=1993 is missing from the source and cannot be called zero,Y1=0; Y2=1,0.5,selector_discovery,3
+R1-S01-A,R1,S01,A,1,completed,102,hint,T1=Middle East & North Africa (32965; no tie); T2=Philippines (3898; no tie),T1=1; T2=1,0.5,selector_discovery,3
+R1-S01-B,R1,S01,B,2,completed,78,none,awal=4; akhir=27; arah_selisih=The change is 27 incidents,awal=1; akhir=1; arah_selisih=0,0.5,period_vs_year,3
+R1-S01-C,R1,S01,C,3,completed,54,none,Y1=27 recorded incidents; Y2=0 incidents,Y1=1; Y2=0,0.5,zero_vs_missing,3
+R1-S02-A,R1,S02,A,1,completed,111,none,T1=Could not find the region totals; T2=Philippines (3898; no tie),T1=0; T2=1,0.5,selector_discovery,2
+R1-S02-B,R1,S02,B,2,completed,69,none,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,4
+R1-S02-C,R1,S02,C,3,completed,65,none,Y1=27 recorded incidents; Y2=0 because no observation is plotted,Y1=1; Y2=0,0.5,zero_vs_missing,3
+R1-S03-A,R1,S03,A,1,completed,94,none,T1=South Asia; T2=Iraq (global ranking),T1=0; T2=0,0,scope,3
+R1-S03-B,R1,S03,B,2,completed,73,none,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,4
+R1-S03-C,R1,S03,C,3,completed,49,none,Y1=27 recorded incidents; Y2=1993 is missing from the source and cannot be called zero,Y1=1; Y2=1,1,none,5
+R1-S04-A,R1,S04,A,1,completed,88,none,T1=Could not find the region totals; T2=Philippines (3898; no tie),T1=0; T2=1,0.5,selector_discovery,3
+R1-S04-B,R1,S04,B,2,completed,83,none,awal=4; akhir=27; arah_selisih=Increase of 31 incidents,awal=1; akhir=1; arah_selisih=0,0.5,period_vs_year,3
+R1-S04-C,R1,S04,C,3,completed,60,none,Y1=27 recorded incidents; Y2=0 incidents,Y1=1; Y2=0,0.5,zero_vs_missing,4
+R1-S05-A,R1,S05,A,1,completed,66,none,T1=Middle East & North Africa (32965; no tie); T2=Philippines (3898; no tie),T1=1; T2=1,1,none,5
+R1-S05-B,R1,S05,B,2,completed,67,none,awal=4; akhir=27; arah_selisih=Could not find the difference,awal=1; akhir=1; arah_selisih=0,0.5,selector_discovery,3
+R1-S05-C,R1,S05,C,3,completed,46,none,Y1=27 recorded incidents; Y2=1993 is missing from the source and cannot be called zero,Y1=1; Y2=1,1,none,5
+R2-S06-A,R2,S06,A,1,completed,54,none,T1=Middle East & North Africa (32965; no tie); T2=Philippines (3898; no tie),T1=1; T2=1,1,none,6
+R2-S06-B,R2,S06,B,2,completed,44,none,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,6
+R2-S06-C,R2,S06,C,3,completed,43,none,Y1=27 recorded incidents; Y2=1993 is missing from the source and cannot be called zero,Y1=1; Y2=1,1,none,6
+R2-S07-A,R2,S07,A,1,completed,74,none,T1=Middle East & North Africa (32965; no tie); T2=Iraq (global ranking),T1=1; T2=0,0.5,scope,4
+R2-S07-B,R2,S07,B,2,completed,46,none,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,5
+R2-S07-C,R2,S07,C,3,completed,40,none,Y1=27 recorded incidents; Y2=1993 is missing from the source and cannot be called zero,Y1=1; Y2=1,1,none,6
+R2-S08-A,R2,S08,A,1,completed,82,none,T1=Middle East & North Africa (32965; no tie); T2=Could not find the ranking within Southeast Asia,T1=1; T2=0,0.5,scope,3
+R2-S08-B,R2,S08,B,2,completed,52,repeat_only,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,5
+R2-S08-C,R2,S08,C,3,completed,78,none,Y1=Could not read the exact annual value with keyboard; Y2=1993 is missing from the source and cannot be called zero,Y1=0; Y2=1,0.5,selector_discovery,3
+R2-S09-A,R2,S09,A,1,completed,68,none,T1=Middle East & North Africa (32965; no tie); T2=Philippines (3898; no tie),T1=1; T2=1,1,none,5
+R2-S09-B,R2,S09,B,2,completed,49,none,awal=4; akhir=27; arah_selisih=Increase of 23 incidents,awal=1; akhir=1; arah_selisih=1,1,none,6
+R2-S09-C,R2,S09,C,3,completed,55,none,Y1=27 recorded incidents; Y2=0 incidents,Y1=1; Y2=0,0.5,zero_vs_missing,4
+R2-S10-A,R2,S10,A,1,completed,77,none,T1=Middle East & North Africa (32965; no tie); T2=Could not find the ranking within Southeast Asia,T1=1; T2=0,0.5,scope,4
+R2-S10-B,R2,S10,B,2,completed,64,none,awal=4; akhir=27; arah_selisih=The change is 27 incidents,awal=1; akhir=1; arah_selisih=0,0.5,period_vs_year,4
+R2-S10-C,R2,S10,C,3,completed,44,none,Y1=27 recorded incidents; Y2=1993 is missing from the source and cannot be called zero,Y1=1; Y2=1,1,none,5

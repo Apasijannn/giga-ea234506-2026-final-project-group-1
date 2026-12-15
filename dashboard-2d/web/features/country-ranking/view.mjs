@@ -40,7 +40,7 @@ export function mount(root, dispatch) {
   ]);
   const onChange = () => dispatch(countryActionFromValue(select.value));
   select.addEventListener('change', onChange);
-  controlSlot.append(control);
+  controlSlot.replaceChildren(control);   // slot milik F3: ganti placeholder index.html
 
   // --- Slot isi ---
   const heading = el('h3', { id: `${uid}-heading`, className: 'f3-heading' });
@@ -69,7 +69,7 @@ export function mount(root, dispatch) {
 
   // div, bukan section: landmark panel sudah disediakan <section> di index.html.
   const panel = el('div', { className: 'f3' }, [heading, sub, notice, message, bars, cutoff, details]);
-  contentSlot.append(panel);
+  contentSlot.replaceChildren(panel);
 
   function headerCell(label, className = '') {
     const th = el('th', { textContent: label, className });

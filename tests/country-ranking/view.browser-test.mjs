@@ -199,7 +199,7 @@ test('ranking kosong: pesan tampil, tidak ada batang, tabel tetap ada', () => {
   view.render(deriveModel(makeSnapshot({ state: { startYear: 1993, endYear: 1993 }, countrySummaries: SUMMARY_ALL_1993 })));
   assertEqual(barRows(contentSlot).length, 0, 'bars');
   assertTrue(visible(contentSlot.querySelector('.f3-message')), 'message');
-  assertEqual(text(contentSlot.querySelector('.f3-message')), 'Tidak ada data teramati untuk Semua wilayah pada 1993.');
+  assertEqual(text(contentSlot.querySelector('.f3-message')), 'Tidak ada data teramati untuk semua wilayah pada 1993.');
   assertTrue(visible(contentSlot.querySelector('details')), 'table');
 });
 
@@ -282,6 +282,68 @@ test('cakupan parsial tampil di batang dan di sel Insiden tabel', () => {
   assertEqual(barRows(contentSlot)[0].querySelector('.f3-coverage'), null, 'complete: no marker');
   const cells = [...contentSlot.querySelectorAll('tbody tr')[2].children].map(text);
   assertEqual(cells, ['#3', 'Negara C', '10 Cakupan parsial', 'Wilayah S']);
+});
+
+test('mount mengganti teks placeholder yang sudah ada di slot (index.html)', () => {
+  sandbox.replaceChildren();
+  const controls = document.createElement('div');
+  const content = document.createElement('div');
+  controls.innerHTML = '<p>The country selector is not yet available.</p>';
+  content.innerHTML = '<p>The country rankings and table are not yet available.</p>';
+  sandbox.append(controls, content);
+  const view = mount({ controls, content }, () => {});
+  view.render(modelR());
+  assertTrue(!/not yet available/.test(controls.textContent), `kontrol: "${text(controls)}"`);
+  assertTrue(!/not yet available/.test(content.textContent), 'konten masih memuat placeholder');
+  view.destroy();
+});
+
+/** Jumlah baris visual yang dipakai satu kata di dalam elemen (1 = tidak terpotong). */
+function lineBoxesOfWord(element, word) {
+  const node = [...element.childNodes].find((n) => n.nodeType === 3 && n.data.includes(word))
+    ?? element.firstChild;
+  const start = node.data.indexOf(word);
+  const range = node.ownerDocument.createRange();
+  range.setStart(node, start);
+  range.setEnd(node, start + word.length);
+  return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+}
+
+/**
+ * Pengaman regresi (bukan tes TDD: lulus sejak sebelum perubahan apa pun).
+ * Viewport ponsel sungguhan lewat iframe 320 px (acuan reflow WCAG 1.4.10), supaya media query
+ * F3 untuk layar <= 480 px ikut berlaku. Lebar konten 254 px = 320 - padding main dan panel
+ * dari layout.css (2 x 16 + 2 x 16 + 2 x 1 border). Di bawah ~250 px (mis. bila <style> scaffold
+ * index.html menambah padding) kata bisa terpotong; penyebabnya padding ganda, bukan CSS F3.
+ */
+async function mountInPhoneFrame(model) {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'width:320px;height:900px;border:0';
+  sandbox.append(frame);
+  const base = new URL('../../dashboard-2d/web/', import.meta.url).href;
+  frame.srcdoc = `<!DOCTYPE html><html lang="id"><head>
+    <link rel="stylesheet" href="${base}styles/tokens.css">
+    <link rel="stylesheet" href="${base}features/country-ranking/style.css">
+    </head><body style="margin:0"><div id="c" style="width:254px"></div><div id="k"></div></body></html>`;
+  await new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
+  const doc = frame.contentDocument;
+  const content = doc.getElementById('c');
+  const view = mount({ controls: doc.getElementById('k'), content }, () => {});
+  view.render(model);
+  content.querySelector('details').open = true;
+  return { frame, content };
+}
+
+test('ponsel 320 px: catatan cakupan di tabel tidak terpotong di tengah kata dan tabel muat', async () => {
+  const { frame, content } = await mountInPhoneFrame(
+    deriveModel(makeSnapshot({ countrySummaries: SUMMARY_ALL_FULL })));
+  const note = content.querySelectorAll('tbody tr')[2].querySelector('.f3-coverage');
+  const lines = ['Cakupan', 'parsial'].map((word) => lineBoxesOfWord(note, word));
+  const scroller = content.querySelector('.f3-table-scroll');
+  const overflow = scroller.scrollWidth - scroller.clientWidth;
+  frame.remove();
+  assertEqual(lines, [1, 1], 'baris per kata');
+  assertTrue(overflow <= 0, `overflow ${overflow}px`);
 });
 
 run(document.getElementById('results'));

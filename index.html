@@ -570,7 +570,8 @@ function renderTrend(){
     $('stats').innerHTML='<ul class="series" aria-label="Total per selection, '+period(state.start,state.end)+'">'+series.map(x=>{const v=total(x.e);return '<li><i class="sw" aria-hidden="true" style="background:'+x.color+'"></i><span>'+esc(x.label)+'</span><b>'+fmt(v)+(v==null?'':'<span class="sr">'+unit(v)+'</span>')+'</b></li>'}).join('')+'</ul>';
   }else{
     const s=series[0].s,pk=Math.max(0,...s.filter(v=>v!=null)),first=s[0],last=s[s.length-1],diff=first==null||last==null?null:last-first,pi=s.indexOf(pk);
-    const st=[[state.start,fmt(first)]];if(ys.length>1)st.push([state.end,fmt(last)],['Change',diff==null?'None':(diff>0?'+':diff<0?'−':'')+nf.format(Math.abs(diff))]);
+    const sum=s.reduce((total,v)=>v==null?total:(total??0)+v,null);
+    const st=[['Total',fmt(sum)],[state.start,fmt(first)]];if(ys.length>1)st.push([state.end,fmt(last)],['Change',diff==null?'None':(diff>0?'+':diff<0?'−':'')+nf.format(Math.abs(diff))]);
     if(pi>=0&&pk>0)st.push(['Peak · '+ys[pi],nf.format(pk)]);
     $('stats').innerHTML='<div class="numbers">'+st.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>';
   }

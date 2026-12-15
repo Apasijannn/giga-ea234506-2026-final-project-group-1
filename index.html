@@ -420,10 +420,11 @@ $('zoomIn').addEventListener('click',()=>zoomMap(mapZoom*2));
 $('zoomOut').addEventListener('click',()=>zoomMap(mapZoom/2));
 $('zoomReset').addEventListener('click',()=>zoomMap(1));
 map.addEventListener('wheel',e=>{
-  if(e.ctrlKey||!e.deltaY)return;
+  if(e.ctrlKey)return;
+  e.preventDefault();
+  if(!e.deltaY)return;
   const next=Math.max(1,Math.min(8,mapZoom*(e.deltaY<0?1.25:1/1.25)));
   if(next===mapZoom)return;
-  e.preventDefault();
   const bounds=map.getBoundingClientRect();
   const anchorX=Math.max(0,Math.min(1,(e.clientX-bounds.left)/bounds.width));
   const anchorY=Math.max(0,Math.min(1,(e.clientY-bounds.top)/bounds.height));

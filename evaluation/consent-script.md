@@ -1,19 +1,19 @@
-# Persetujuan peserta
+# Participant consent
 
-Status: draft. Estimasi durasi, akses catatan, masa simpan, dan aturan penarikan belum ditetapkan. Bagian bertanda kurung diisi sebelum naskah digunakan.
+Status: draft. Estimated duration, access to notes, retention period, and withdrawal rules have not been established. Complete the bracketed sections before using the script.
 
-## Naskah lisan
+## Verbal script
 
-Kami dari tim BANGKUBEHIND sedang mengevaluasi dashboard Global Incident Explorer untuk tugas kuliah Visualisasi Informasi. Tujuannya mengetahui apakah informasi pada dashboard mudah ditemukan dan dipahami.
+We are the BANGKUBEHIND team, evaluating the Global Incident Explorer dashboard for our Information Visualization course assignment. We aim to find out whether information on the dashboard is easy to locate and understand.
 
-Dashboard membahas jumlah insiden terorisme yang tercatat. Anda akan mengerjakan tiga tugas selama sekitar [durasi sesi]. Keikutsertaan bersifat sukarela. Anda boleh melewati pertanyaan atau berhenti kapan saja tanpa konsekuensi.
+The dashboard presents recorded terrorism incident counts. You will complete three tasks in approximately [session duration]. Participation is voluntary. You may skip questions or stop at any time without consequences.
 
-Kami mencatat jawaban, waktu pengerjaan, bantuan, kesulitan, dan komentar menggunakan kode anonim. Catatan digunakan untuk laporan tugas kuliah dan perbaikan dashboard, dapat diakses oleh [pihak yang disepakati], dan disimpan sampai [batas retensi]. Jika Anda meminta catatan ditarik, kami akan mengikuti [aturan dan batas penarikan yang disepakati].
+We record answers, completion times, assistance, difficulties, and comments using anonymous codes. The notes are used for the course report and dashboard improvements, can be accessed by [agreed parties], and are retained until [retention deadline]. If you request withdrawal of your notes, we will follow [agreed withdrawal rules and deadline].
 
-Sesi ini tidak direkam dalam bentuk audio atau video. Nama, kontak, dan identitas peserta tidak dicantumkan dalam repository.
+This session is not recorded in audio or video. Participant names, contact details, and identities are not included in the repository.
 
-Apakah Anda berusia 18 tahun atau lebih, memahami penjelasan ini, dan bersedia berpartisipasi?
+Are you at least 18 years old, do you understand this explanation, and are you willing to participate?
 
-## Pencatatan persetujuan
+## Recording consent
 
-Fasilitator mencatat jawaban yes/no pada `adult_confirmed` dan `consent` di `sessions.csv`, tanpa tanggal lahir atau identitas. Tugas dimulai hanya jika kedua jawaban yes. Jika peserta berhenti atau menarik persetujuan, pengukuran dihentikan dan catatan ditangani sesuai ketentuan yang telah disampaikan.
+The facilitator records yes/no answers in `adult_confirmed` and `consent` in `sessions.csv`, without dates of birth or identifying details. Tasks begin only if both answers are yes. If a participant stops or withdraws consent, measurement stops and the notes are handled according to the terms explained beforehand.

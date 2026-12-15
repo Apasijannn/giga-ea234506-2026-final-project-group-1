@@ -1,107 +1,107 @@
-# Ringkasan evaluasi pengguna
+# User evaluation summary
 
-Global Incident Explorer · BANGKUBEHIND · EA234506 Visualisasi Informasi
+Global Incident Explorer · BANGKUBEHIND · EA234506 Information Visualization
 
-Ringkasan ini dihitung dari `evaluation/sessions.csv` dan `evaluation/trials.csv` pada commit `39b6dc2ff3b130731ccb794e416f4f7f2ef7e99d` di main. Pernyataan mengenai sesi, persetujuan, dan jawaban peserta mengikuti catatan tim. Hasil tes otomatis tidak dimasukkan sebagai hasil studi.
+This summary is calculated from `evaluation/sessions.csv` and `evaluation/trials.csv` at commit `39b6dc2ff3b130731ccb794e416f4f7f2ef7e99d` on main. Statements about sessions, consent, and participant answers follow the team’s records. Automated test results are not included as study results.
 
-## Pelaksanaan dan ukuran
+## Sessions and measures
 
-| Tahap | Tanggal tercatat | Peserta | Trial | Mode | Build tercatat |
+| Stage | Recorded date | Participants | Trials | Mode | Recorded build |
 |---|---|---|---|---|---|
-| Pilot | 15 Desember 2026 | P01–P02, 2 orang | 6 | 1 mouse, 1 keyboard | `b49088a` |
-| Round 1 | 15 Desember 2026 | S01–S05, 5 orang | 15 | 4 mouse, 1 keyboard | `b49088a` |
-| Round 2 | 15 Desember 2026 | S06–S10, 5 orang | 15 | 4 mouse, 1 keyboard | `38cd116` |
+| Pilot | 15 December 2026 | P01–P02, 2 people | 6 | 1 mouse, 1 keyboard | `b49088a` |
+| Round 1 | 15 December 2026 | S01–S05, 5 people | 15 | 4 mouse, 1 keyboard | `b49088a` |
+| Round 2 | 15 December 2026 | S06–S10, 5 people | 15 | 4 mouse, 1 keyboard | `38cd116` |
 
-Semua sesi tercatat berlangsung tatap muka dan berstatus completed. Kolom usia 18+ dan persetujuan lisan seluruhnya berisi yes. Tidak ada trial berhenti atau gangguan teknis yang dicatat. Terdapat 30 trial pada dua putaran resmi dan 6 trial pilot yang dianalisis terpisah.
+All sessions are recorded as in person with completed status. All age 18+ and verbal consent fields contain yes. No stopped trials or technical interruptions were recorded. There are 30 trials across the two official rounds and 6 pilot trials analyzed separately.
 
-Tugas A mencakup wilayah tertinggi global dan negara tertinggi di Asia Tenggara selama 2010–2017. Tugas B memeriksa nilai Indonesia pada 2010 dan 2017 serta selisihnya. Tugas C memeriksa Indonesia pada 2017 dan ketersediaan data 1993.
+Task A covers the highest-ranking region globally and the highest-ranking country in Southeast Asia during 2010–2017. Task B checks Indonesia’s values in 2010 and 2017 and their difference. Task C checks Indonesia in 2017 and data availability for 1993.
 
-Keberhasilan mandiri didefinisikan sebagai status completed, skor 1, dan bantuan none atau repeat_only, mengikuti rubrik pada plan.md. Skor 0,5 menunjukkan jawaban sebagian benar atau benar setelah bantuan. SEQ menggunakan skala 1–7, semakin tinggi semakin mudah. Durasi dihitung dalam detik dan diringkas dengan median. Semua trial resmi yang tersedia masuk dalam perhitungan.
+Independent success is defined as completed status, a score of 1, and assistance of none or repeat_only, following the rubric in plan.md. A score of 0,5 indicates a partially correct answer or a correct answer after assistance. SEQ uses a 1–7 scale, with higher scores indicating greater ease. Durations are measured in seconds and summarized using medians. All available official trials are included in the calculations.
 
-CSV memakai session_id yang berulang untuk setiap putaran. Pencocokan sesi dan trial pada ringkasan ini menggunakan pasangan session_id dan participant_code agar data peserta tidak tercampur.
+The CSV reuses session_id across rounds. Sessions and trials in this summary are matched using the session_id and participant_code pair to avoid mixing participants’ data.
 
-## Pilot internal
+## Internal pilot
 
-Pilot mencatat dua peserta dan enam trial. Keberhasilan mandiri adalah 0/2 pada A, 2/2 pada B, dan 0/2 pada C. P01 memerlukan petunjuk pada A dan menyebut 1993 sebagai nol pada C. P02 memakai ranking global untuk menjawab negara di Asia Tenggara pada A dan tidak menemukan angka tahunan pada C. Catatan ini menunjukkan kendala penemuan kontrol, lingkup ranking, serta pembacaan data kosong. Hubungan perbaikan setelah pilot belum dicatat dalam change.md.
+The pilot records two participants and six trials. Independent success is 0/2 for A, 2/2 for B, and 0/2 for C. P01 needed a hint on A and described 1993 as zero on C. P02 used the global ranking to answer the Southeast Asian country question on A and could not find the annual count on C. These notes indicate difficulties with control discovery, ranking scope, and interpreting missing data. The relationship to subsequent pilot improvements has not been recorded in change.md.
 
 ## Round 1
 
-| Tugas | Keberhasilan mandiri | Median durasi (detik) | Median SEQ | Rata-rata skor |
+| Task | Independent success | Median duration (seconds) | Median SEQ | Mean score |
 |---|---|---|---|---|
 | A | 1/5 | 94 | 3 | 0,5 |
 | B | 2/5 | 73 | 3 | 0,7 |
 | C | 2/5 | 54 | 4 | 0,7 |
 
-Secara keseluruhan, 5/15 trial memenuhi kriteria keberhasilan mandiri. Median durasi per trial adalah 69 detik dan median total waktu tiga tugas per peserta adalah 231 detik. Total waktu tersebut tidak mencakup consent, jeda, dan diskusi di luar pengukuran tugas.
+Overall, 5/15 trials meet the independent success criteria. The median duration per trial is 69 seconds and the median total time for three tasks per participant is 231 seconds. This total excludes consent, breaks, and discussion outside task measurement.
 
-Temuan utama pada Round 1 adalah sebagai berikut.
+The main Round 1 findings are as follows.
 
-- **Penemuan kontrol dan informasi.** Empat trial berkategori selector_discovery. S01 memerlukan hint pada A. S02 dan S04 tidak menemukan total wilayah pada A. S05 tidak menemukan selisih pada B.
-- **Nilai tahun dan perubahan tertukar.** S01 menyebut perubahan 27 insiden pada B, sedangkan S04 menyebut kenaikan 31 insiden. Keduanya mencatat endpoint 4 dan 27 dengan benar, tetapi selisihnya salah. Kategori period_vs_year muncul pada dua trial.
-- **Tidak tersedia dibaca sebagai nol.** S01, S02, dan S04 menafsirkan 1993 sebagai nol pada C. Status 1993 dipahami benar oleh 2/5 peserta.
-- **Lingkup ranking belum jelas.** S03 menjawab South Asia untuk wilayah tertinggi dan Iraq dari ranking global untuk negara tertinggi di Asia Tenggara pada A.
+- **Discovering controls and information.** Four trials are categorized as selector_discovery. S01 needed a hint on A. S02 and S04 could not find the regional total on A. S05 could not find the difference on B.
+- **Confusing annual values with change.** S01 reported a change of 27 incidents on B, while S04 reported an increase of 31 incidents. Both recorded the endpoints of 4 and 27 correctly, but calculated the difference incorrectly. The period_vs_year category appears in two trials.
+- **Reading unavailable data as zero.** S01, S02, and S04 interpreted 1993 as zero on C. The status of 1993 was understood correctly by 2/5 participants.
+- **Unclear ranking scope.** S03 answered South Asia for the highest-ranking region and Iraq from the global ranking for the highest-ranking country in Southeast Asia on A.
 
-Pada A, subjawaban wilayah benar pada 2/5 peserta dan negara pada 4/5 peserta. Angka ini mencakup jawaban S01 setelah hint, sehingga bukan ukuran keberhasilan mandiri. Pada B, semua peserta membaca kedua endpoint dengan benar, tetapi hanya 2/5 yang memberi arah/selisih benar. Pada C, semua peserta membaca angka 2017 dengan benar, sedangkan 2/5 memahami status 1993.
+On A, the regional subanswer was correct for 2/5 participants and the country subanswer for 4/5. These figures include S01’s answer after a hint, so they do not measure independent success. On B, all participants read both endpoints correctly, but only 2/5 gave the correct direction/difference. On C, all participants read the 2017 count correctly, while 2/5 understood the status of 1993.
 
-## Perubahan yang terlihat pada riwayat kode
+## Changes visible in the code history
 
-Build yang dicatat untuk Round 2 berbeda dari Round 1. Beberapa perubahan pada rentang commit b49088a–38cd116 yang relevan dengan interaksi adalah berikut.
+The recorded Round 2 build differs from Round 1. The following changes within the b49088a–38cd116 commit range are relevant to interaction.
 
-| Commit | Perubahan kode |
+| Commit | Code change |
 |---|---|
-| `e638815` | Pemilihan negara melalui klik peta |
-| `5e432b2` | Perbaikan drag ketika pegangan slider tahun bertumpuk |
-| `38cd116` | Kartu detail tahun pada hover grafik tren |
+| `e638815` | Country selection by clicking the map |
+| `5e432b2` | Fix for dragging when year slider handles overlap |
+| `38cd116` | Year detail card on trend chart hover |
 
-Riwayat tersebut menunjukkan perubahan implementasi, tetapi change.md masih berupa template. Belum tersedia pemetaan eksplisit dari temuan peserta ke diagnosis, PIC, keputusan revisi, dan uji ulang. Oleh karena itu, ringkasan ini tidak menyatakan bahwa perubahan tertentu terbukti menyebabkan peningkatan hasil. Catatan revisi perlu dilengkapi dengan bukti trial dan alasan keputusan tim.
+This history shows implementation changes, but change.md remains a template. No explicit mapping is available from participant findings to diagnosis, PIC, revision decisions, and retesting. This summary therefore does not claim that any specific change demonstrably caused improved results. Revision notes need to be completed with trial evidence and the rationale for team decisions.
 
-Commit `5cc3b81`, yang menambahkan total insiden pada tren, berada setelah build R2 yang dicatat. Perubahan itu tidak dimasukkan sebagai bagian dari versi R2 dalam analisis ini.
+Commit `5cc3b81`, which adds the total incident count to the trend, comes after the recorded R2 build. That change is not included as part of the R2 version in this analysis.
 
 ## Round 2
 
-| Tugas | Keberhasilan mandiri | Median durasi (detik) | Median SEQ | Rata-rata skor |
+| Task | Independent success | Median duration (seconds) | Median SEQ | Mean score |
 |---|---|---|---|---|
 | A | 2/5 | 74 | 4 | 0,7 |
 | B | 4/5 | 49 | 5 | 0,9 |
 | C | 3/5 | 44 | 5 | 0,8 |
 
-Secara keseluruhan, 9/15 trial memenuhi kriteria keberhasilan mandiri. Median durasi per trial adalah 54 detik dan median total waktu tiga tugas per peserta adalah 172 detik. S08 menerima repeat_only pada B dan mendapat skor 1, sehingga tetap dihitung mandiri sesuai rubrik.
+Overall, 9/15 trials meet the independent success criteria. The median duration per trial is 54 seconds and the median total time for three tasks per participant is 172 seconds. S08 received repeat_only on B and scored 1, so the trial still counts as independent under the rubric.
 
-Masalah yang masih tercatat adalah berikut.
+The following issues remain recorded.
 
-- **Ranking dalam wilayah.** S07 memilih Iraq dari ranking global. S08 dan S10 tidak menemukan ranking khusus Asia Tenggara. Ketiganya mendapat skor 0,5 pada A dengan kategori scope.
-- **Pembacaan angka dengan keyboard.** S08 tidak dapat membaca nilai tahunan tepat pada C. Status 1993 tetap dijawab benar, sehingga skor C adalah 0,5.
-- **Pemahaman data kosong.** S09 masih menjawab nol untuk 1993 pada C.
-- **Perubahan antartahun.** S10 kembali menyebut perubahan 27 insiden pada B, dengan endpoint benar.
+- **Ranking within a region.** S07 selected Iraq from the global ranking. S08 and S10 could not find a ranking specific to Southeast Asia. All three scored 0,5 on A with the scope category.
+- **Reading counts with the keyboard.** S08 could not read the exact annual value on C. The status of 1993 was still answered correctly, so the C score was 0,5.
+- **Understanding missing data.** S09 still answered zero for 1993 on C.
+- **Change between years.** S10 again reported a change of 27 incidents on B, with correct endpoints.
 
-Seluruh peserta R2 menjawab wilayah tertinggi dengan benar, tetapi hanya 2/5 yang menjawab negara tertinggi dalam Asia Tenggara dengan benar. Semua peserta membaca endpoint B dengan benar dan 4/5 menghitung selisih dengan benar. Pada C, angka 2017 benar pada 4/5 peserta dan status 1993 benar pada 4/5 peserta.
+All R2 participants answered the highest-ranking region correctly, but only 2/5 answered the highest-ranking country within Southeast Asia correctly. All participants read the B endpoints correctly and 4/5 calculated the difference correctly. On C, the 2017 count was correct for 4/5 participants and the status of 1993 was correct for 4/5 participants.
 
-## Perbandingan kedua putaran
+## Comparison between rounds
 
-| Ukuran | Round 1 | Round 2 |
+| Measure | Round 1 | Round 2 |
 |---|---|---|
-| Keberhasilan mandiri A | 1/5 | 2/5 |
-| Keberhasilan mandiri B | 2/5 | 4/5 |
-| Keberhasilan mandiri C | 2/5 | 3/5 |
-| Keberhasilan mandiri seluruh trial | 5/15 | 9/15 |
-| Median durasi A | 94 detik | 74 detik |
-| Median durasi B | 73 detik | 49 detik |
-| Median durasi C | 54 detik | 44 detik |
+| Independent success A | 1/5 | 2/5 |
+| Independent success B | 2/5 | 4/5 |
+| Independent success C | 2/5 | 3/5 |
+| Independent success across all trials | 5/15 | 9/15 |
+| Median duration A | 94 seconds | 74 seconds |
+| Median duration B | 73 seconds | 49 seconds |
+| Median duration C | 54 seconds | 44 seconds |
 | Median SEQ A | 3 | 4 |
 | Median SEQ B | 3 | 5 |
 | Median SEQ C | 4 | 5 |
-| Trial berkategori selector_discovery | 4 | 1 |
-| Trial berkategori period_vs_year | 2 | 1 |
-| Trial berkategori zero_vs_missing | 3 | 1 |
-| Trial berkategori scope | 1 | 3 |
+| Trials categorized as selector_discovery | 4 | 1 |
+| Trials categorized as period_vs_year | 2 | 1 |
+| Trials categorized as zero_vs_missing | 3 | 1 |
+| Trials categorized as scope | 1 | 3 |
 
-Pada catatan yang tersedia, keberhasilan tugas dan median SEQ lebih tinggi pada R2, sementara median durasi lebih rendah. Hasil subjawaban A menunjukkan batas penting. Pemahaman wilayah tertinggi meningkat dari 2/5 menjadi 5/5, tetapi jawaban negara tertinggi di Asia Tenggara menurun dari 4/5 menjadi 2/5. Angka 4/5 R1 mencakup satu jawaban dengan bantuan. Perbaikan pencarian wilayah belum disertai keberhasilan yang sama dalam memahami lingkup ranking negara.
+In the available records, task success and median SEQ are higher in R2, while median durations are lower. The A subanswers show an important limitation. Understanding of the highest-ranking region increased from 2/5 to 5/5, but correct answers for the highest-ranking country in Southeast Asia decreased from 4/5 to 2/5. The R1 figure of 4/5 includes one assisted answer. Improved region discovery was not accompanied by equivalent success in understanding the country ranking scope.
 
-Sampel tiap putaran kecil dan menggunakan kode peserta yang berbeda. Data tidak menunjukkan perbandingan berpasangan pada orang yang sama. Tiga trial dari seorang peserta juga tidak dianggap tiga peserta independen. Perbandingan ini bersifat deskriptif dan tidak membuktikan efek kausal revisi.
+Each round has a small sample and uses different participant codes. The data do not show a paired comparison of the same people. Three trials from one participant are also not treated as three independent participants. This comparison is descriptive and does not establish a causal effect of the revisions.
 
-## Durasi tiap peserta
+## Duration by participant
 
-| Tahap | Kode | Mode | A (detik) | B (detik) | C (detik) | Total tugas (detik) |
+| Stage | Code | Mode | A (seconds) | B (seconds) | C (seconds) | Total task time (seconds) |
 |---|---|---|---|---|---|---|
 | pilot | P01 | mouse | 91 | 63 | 58 | 212 |
 | pilot | P02 | keyboard | 80 | 51 | 73 | 204 |

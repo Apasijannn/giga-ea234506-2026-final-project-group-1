@@ -1,36 +1,36 @@
-# Tugas evaluasi
+# Evaluation tasks
 
-**Versi:** tasks-0.2-review
-**Status:** kunci dari Data PIC telah diterima; menunggu pilot dan penetapan versi Round 1.
+**Version:** tasks-0.2-review
+**Status:** the answer key from the Data PIC has been received; awaiting the pilot and confirmation of the Round 1 version.
 
-Tugas menggunakan agregat GTD START-UMD/gtd v3, July 2018 Release. Build pilot yang diarahkan Build Lead adalah `2c04728`. Versi final tugas ditetapkan setelah pilot selesai dan build Round 1 dikonfirmasi. Instruksi di bawah tidak menyebut kontrol atau membocorkan jawaban.
+Tasks use the GTD START-UMD/gtd v3 aggregate, July 2018 Release. The pilot build specified by the Build Lead is `2c04728`. The final task version will be established after the pilot is completed and the Round 1 build is confirmed. The instructions below do not name controls or reveal answers.
 
-## A. Wilayah dan negara tertinggi
+## A. Highest-ranking region and country
 
-> Selama 2010 sampai 2017, wilayah mana yang memiliki jumlah insiden tercatat tertinggi di dunia dan berapa jumlahnya? Di Asia Tenggara, negara mana yang tertinggi dan berapa jumlahnya? Jika ada nilai tertinggi yang sama, sebutkan semuanya.
+> From 2010 through 2017, which region had the highest number of recorded incidents worldwide, and how many? Within Southeast Asia, which country had the highest number, and how many? If there are ties for the highest value, name all of them.
 
-T1 menilai nama dan total wilayah tertinggi secara global. T2 menilai nama dan total negara tertinggi dalam Asia Tenggara, termasuk semua nilai seri. Wilayah target T2 disebutkan langsung agar jawabannya tidak bergantung pada keberhasilan T1. Label Asia Tenggara pada dashboard adalah **Southeast Asia**.
+T1 assesses the name and total of the highest-ranking region globally. T2 assesses the name and total of the highest-ranking country within Southeast Asia, including all ties. The target region for T2 is stated explicitly so its answer does not depend on success in T1. The dashboard label for this region is **Southeast Asia**.
 
-## B. Perubahan antartahun
+## B. Change between years
 
-> Untuk Indonesia, berapa jumlah insiden tercatat pada 2010 dan 2017? Apakah nilai akhirnya lebih tinggi, lebih rendah, atau sama, dan berapa selisihnya?
+> For Indonesia, how many incidents were recorded in 2010 and 2017? Is the final value higher, lower, or the same, and what is the difference?
 
-Komponen penilaian adalah nilai 2010, nilai 2017, dan arah/selisih. Selisih dihitung sebagai nilai 2017 dikurangi nilai 2010. Kesimpulan dibatasi pada kedua endpoint, bukan perubahan terus-menerus selama periode.
+The assessment components are the 2010 value, the 2017 value, and the direction/difference. The difference is calculated as the 2017 value minus the 2010 value. The conclusion concerns these two endpoints, rather than continuous change throughout the period.
 
-## C. Angka dan ketersediaan data
+## C. Counts and data availability
 
-> Untuk Indonesia pada periode 1993 sampai 2017, berapa jumlah insiden tercatat pada 2017? Lalu periksa 1993: apakah datanya tersedia, dan apakah jumlah insidennya dapat dinyatakan nol? Jelaskan alasannya.
+> For Indonesia during the period from 1993 through 2017, how many incidents were recorded in 2017? Then check 1993: are the data available, and can the incident count be stated as zero? Explain why.
 
-Y1 menilai angka dan status 2017. Y2 menilai status 1993 serta pembedaan data tidak tersedia dari nol. Periode C berbeda dari A/B agar kedua tahun dapat diakses. Penilaian mengikuti kunci independen, bukan hasil pembacaan dashboard saja.
+Y1 assesses the 2017 count and status. Y2 assesses the 1993 status and the distinction between unavailable data and zero. The period for C differs from A/B so both years can be accessed. Assessment follows the independent answer key, rather than dashboard readings alone.
 
-Agregat pada kandidat pilot tidak memiliki baris nol eksplisit. Penggunaan nol nyata tidak diuji sebagai kasus peserta pada rancangan ini; cakupan tersebut tetap dicatat melalui tes teknis sintetis. Ketiadaan baris tidak dijadikan nol.
+The pilot candidate aggregate has no explicit zero rows. Actual zero values are not tested as a participant case in this design; this coverage remains documented through synthetic technical tests. An absent row is not treated as zero.
 
-## Pertanyaan setelah setiap tugas
+## Question after each task
 
-> Seberapa mudah atau sulit tugas ini? Pilih angka 1 sampai 7: 1 sangat sulit dan 7 sangat mudah.
+> How easy or difficult was this task? Choose a number from 1 to 7: 1 is very difficult and 7 is very easy.
 
-## Catatan fasilitator
+## Facilitator notes
 
-Mulai setiap tugas dari kondisi bawaan yang sama sesuai plan.md. Baca instruksi persis tanpa menunjuk dropdown, tabel, titik grafik, atau tooltip. Catat subjawaban secara terpisah: A/T1, A/T2, B/awal, B/akhir, B/arah_selisih, C/Y1, C/Y2.
+Start each task from the same default state as specified in plan.md. Read the instructions verbatim without pointing to dropdowns, tables, chart points, or tooltips. Record subanswers separately: A/T1, A/T2, B/awal, B/akhir, B/arah_selisih, C/Y1, C/Y2.
 
-Kunci internal berada pada answer-key.csv dan tidak diberikan kepada peserta. Fa’iz telah menyampaikan kunci setiap komponen berdasarkan perhitungan SQLite langsung dari CSV sumber. Metode dan catatan sumber berada pada answer-key-source.md; kunci tidak ditunjukkan kepada peserta. Jika pilot memerlukan perubahan, beri versi baru dan gunakan instruksi serta rubrik yang sama pada kedua putaran resmi.
+The internal answer key is in answer-key.csv and is not provided to participants. Fa’iz has supplied the key for each component based on SQLite calculations directly from the source CSV. Methods and source notes are in answer-key-source.md; the key is not shown to participants. If the pilot requires changes, assign a new version and use the same instructions and rubric in both official rounds.

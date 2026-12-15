@@ -1,34 +1,34 @@
-# Sumber dan cakupan data
+# Data source and coverage
 
-Agregat dashboard bersumber dari [Global Terrorism Database (GTD)](https://www.start.umd.edu/data-tools/GTD), START, University of Maryland. Hanya agregat yang masuk `dashboard-2d/web/data/`.
+Dashboard aggregates come from the [Global Terrorism Database (GTD)](https://www.start.umd.edu/data-tools/GTD), START, University of Maryland. Only aggregates are included in `dashboard-2d/web/data/`.
 
-Untuk rekonsiliasi atau kunci jawaban studi, [unduh CSV asli GTD v3](https://github.com/Apasijannn/giga-ea234506-2026-final-project-group-1/releases/download/gtd-2018-v3/globalterrorismdb_0718dist.csv) (rilis Juli 2018, 1970–2017, tidak mencakup 1993). CSV disimpan sebagai aset GitHub Release, bukan di riwayat Git atau folder web. Lihat [catatan rilis](https://github.com/Apasijannn/giga-ea234506-2026-final-project-group-1/releases/tag/gtd-2018-v3) untuk atribusi dan SHA-256, serta [ketentuan penggunaan START](https://www.start.umd.edu/gtd-terms) sebelum mendistribusikan ulang.
+For reconciliation or study answer keys, [download the original GTD v3 CSV](https://github.com/Apasijannn/giga-ea234506-2026-final-project-group-1/releases/download/gtd-2018-v3/globalterrorismdb_0718dist.csv) (July 2018 release, 1970–2017, excluding 1993). The CSV is stored as a GitHub Release asset, outside Git history and the web directory. See the [release notes](https://github.com/Apasijannn/giga-ea234506-2026-final-project-group-1/releases/tag/gtd-2018-v3) for attribution and SHA-256, and the [START terms of use](https://www.start.umd.edu/gtd-terms) before redistribution.
 
-[FAQ START](https://www.start.umd.edu/gtd-faqs#q9) menjelaskan bahwa kartu sumber 1993 hilang. Statistik 1993 yang dipulihkan ada di lampiran terpisah; jangan gabungkan statistik itu dengan tabel kejadian. Jika manifest rilis meliputi 1993 tetapi tabel utama tidak mencakupnya, jangan masukkan 1993 ke `coveredYears`. Total dari dashboard dan scene tugas lama bukan pengganti data country × region × year.
+The [START FAQ](https://www.start.umd.edu/gtd-faqs#q9) explains that the 1993 source cards were lost. Recovered 1993 statistics are in a separate appendix. Do not combine them with the event table. If the release manifest includes 1993 but the main table does not cover it, exclude 1993 from `coveredYears`. Totals from earlier assignment dashboards and scenes cannot replace country × region × year data.
 
-## Ekspor lokal
+## Local export
 
-Gunakan Python 3.10+. Simpan unduhan, data kerja, manifest, dan hasil yang belum mendapat persetujuan publikasi di `data/private/` (diabaikan Git). Dari lembar kejadian rilis, simpan tabel utama sebagai CSV berheader dengan encoding UTF-8; pertahankan `eventid` sebagai teks 12 digit (hindari pembulatan atau notasi ilmiah). Kolom yang dibutuhkan: `eventid`, `iyear`, `region`, `region_txt`, `country`, `country_txt`. Simpan hash rilis asli di `sourceSha256`; exporter mencatat hash CSV input terpisah di `inputSha256`.
+Use Python 3.10+. Keep downloads, working data, manifests, and outputs awaiting publication approval in `data/private/` (ignored by Git). From the release event sheet, save the main table as a UTF-8 CSV with headers. Preserve `eventid` as 12-digit text to avoid rounding or scientific notation. Required columns are `eventid`, `iyear`, `region`, `region_txt`, `country`, `country_txt`. Store the original release hash in `sourceSha256`. The exporter records the input CSV hash separately in `inputSha256`.
 
 ```sh
 python tools/export_dashboard_data.py --events data/private/events.csv --manifest data/private/release.json --output data/private/dashboard.json
 ```
 
-Manifest JSON:
+JSON manifest:
 
-| Field | Isi |
+| Field | Content |
 |---|---|
-| `source`, `sourceUrl`, `release`, `sourceSha256` | Atribusi sumber, URL rilis, versi, dan SHA-256 berkas asli. |
-| `yearMin`, `yearMax`, `coveredYears`, `coverageEvidence` | Batas tahun inklusif, daftar tahun tercakup yang urut dan unik, serta rujukan yang membuktikan cakupan rilis. Cakupan global tidak membuktikan cakupan setiap negara. |
-| `positiveClassThresholds` | Batas bawah kelas positif, urut dan unik, dimulai dari 1. Tetapkan dari rilis terverifikasi sebelum integrasi F2, tidak dihitung ulang saat filter berubah. |
-| `checks` | Hitungan independen dari tabel sumber (mis. pivot dengan distinct count `eventid`): `totalIncidents`, `regionPeriod` (`regionId`, `startYear`, `endYear`, `incidents`), `countryYear` (`countryId`, `year`, `incidents`). Pilih grup yang punya observasi. Ekspor menolak hasil yang tidak cocok. |
-| `geometry` (opsional) | `source`, `release`, `license`, `attribution`, dan `countryToGeometry` (pemetaan ID negara → `Feature.id`). Jika menggunakan ini, tambahkan `--geometry <file.geo.json>`. Kosongkan entri yang tidak punya kecocokan geografis yang dapat dipertanggungjawabkan. |
+| `source`, `sourceUrl`, `release`, `sourceSha256` | Source attribution, release URL, version, and original file SHA-256. |
+| `yearMin`, `yearMax`, `coveredYears`, `coverageEvidence` | Inclusive year bounds, a sorted unique list of covered years, and references proving release coverage. Global coverage does not establish coverage for every country. |
+| `positiveClassThresholds` | Sorted unique lower bounds for positive classes, starting at 1. Set these from the verified release before F2 integration. Do not recalculate them when filters change. |
+| `checks` | Independent counts from the source table (e.g. a pivot with distinct `eventid` counts): `totalIncidents`, `regionPeriod` (`regionId`, `startYear`, `endYear`, `incidents`), `countryYear` (`countryId`, `year`, `incidents`). Choose groups with observations. The export rejects mismatched results. |
+| `geometry` (optional) | `source`, `release`, `license`, `attribution`, and `countryToGeometry` (country ID → `Feature.id` mapping). When used, add `--geometry <file.geo.json>`. Leave entries empty where no defensible geographic match exists. |
 
-Satu `eventid` dihitung sekali. Duplikat yang identik pada enam kolom analitis dihitung sekali; konflik pada kolom itu membatalkan ekspor. ID negara dan wilayah adalah kode sumber yang disimpan sebagai string. Pertahankan kategori bernama seperti `Unknown` dengan kode sumbernya; kolom kosong atau kode rusak bukan kategori yang boleh ditebak. Jika kode negara memiliki label atau wilayah berbeda, audit sumbernya sebelum ekspor; jangan paksa negara historis menjadi negara modern. Aset batas negara terpisah: periksa lisensi, atribusi, versi, ID poligon dan padanan historis sebelum publikasi. Negara tanpa geometri tetap ada di agregat, dropdown, ranking, tren, dan tabel.
+Each `eventid` is counted once. Duplicates identical across the six analytical columns are counted once. Conflicts in those columns cancel the export. Country and region IDs retain the source codes as strings. Preserve named categories such as `Unknown` with their source codes. Empty columns or malformed codes must not be guessed. If a country code has different labels or regions, audit the source before export. Do not force historical countries into modern countries. Country boundaries are separate assets. Check their licence, attribution, version, polygon IDs, and historical mappings before publication. Countries without geometry remain in aggregates, dropdowns, rankings, trends, and tables.
 
-## Kontrak `dashboard.json` v1
+## `dashboard.json` v1 contract
 
-- `meta`: versi skema, atribusi/versi sumber, batas tahun, cakupan, ambang kelas dan total insiden.
-- `regions`: `regionId`, `label`. `countries`: `countryId`, `label`, `regionId`, `geometryId` (boleh `null`). Untuk aset peta, padankan `geometryId` dengan `Feature.id` sebagai string.
-- `rows`: `year`, `regionId`, `countryId`, `incidents`. Kombinasi tiga kunci unik. Tidak ada baris berarti tidak tersedia untuk kombinasi itu, bukan nol. `0` sah hanya jika terverifikasi; exporter berbasis kejadian tidak menebak nol dari absennya baris.
-- [Fixture agregat](../tests/fixtures/dashboard.json) dan [geometri fiktif](../tests/fixtures/countries.geo.json) hanya untuk pengembangan. Global 74, R 64, S 10; B/1995 eksplisit 0, C/1992 dan semua seri 1993 tidak tersedia. Fitur produksi tidak memakai fixture sebagai fallback ketika fetch gagal.
+- `meta`: schema version, source attribution/version, year bounds, coverage, class thresholds, and total incidents.
+- `regions`: `regionId`, `label`. `countries`: `countryId`, `label`, `regionId`, `geometryId` (may be `null`). Match `geometryId` to the map asset's `Feature.id` as strings.
+- `rows`: `year`, `regionId`, `countryId`, `incidents`. The three-key combination is unique. A missing row means unavailable for that combination. It does not establish zero. `0` is valid only when verified. The event-based exporter does not infer zero from absent rows.
+- The [aggregate fixture](../tests/fixtures/dashboard.json) and [fictional geometry](../tests/fixtures/countries.geo.json) are for development only. Global 74, R 64, S 10. B/1995 is explicitly 0. C/1992 and all 1993 series are unavailable. Production features do not fall back to fixtures when fetch fails.

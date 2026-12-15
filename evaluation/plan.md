@@ -1,58 +1,58 @@
-# Rencana evaluasi pengguna
+# User evaluation plan
 
-**Proyek:** Global Incident Explorer — BANGKUBEHIND  
-**Koordinator:** Sitti Aminah  
-**Versi protokol:** 0.2-draft
-**Status:** persiapan Round 1
+**Project:** Global Incident Explorer — BANGKUBEHIND  
+**Coordinator:** Sitti Aminah  
+**Protocol version:** 0.2-draft
+**Status:** Round 1 preparation
 
-## Tujuan
+## Objectives
 
-Evaluasi mengukur keberhasilan pengguna menemukan wilayah dan negara dengan jumlah insiden tertinggi, membandingkan nilai antartahun, serta membaca angka dan status ketersediaan data. Pengamatan juga mencakup penemuan kontrol negara, percobaan memilih melalui peta, dan kemungkinan tertukarnya total periode dengan nilai satu tahun.
+The evaluation measures users’ success in finding the region and country with the highest incident counts, comparing values between years, and reading counts and data availability status. Observations also cover discovery of country controls, attempts to select through the map, and potential confusion between period totals and single-year values.
 
-Rancangan mengikuti pembagian tugas evaluasi dalam dokumen wireframe tim: Round 1 dengan lima peserta dewasa, revisi berdasarkan temuan, lalu Round 2 dengan tiga peserta. Pilot internal dicatat terpisah.
+The design follows the evaluation responsibilities in the team wireframe document: Round 1 with five adult participants, revisions based on findings, then Round 2 with three participants. The internal pilot is recorded separately.
 
-## Build dan data studi
+## Study build and data
 
-| Komponen | Status |
+| Component | Status |
 |---|---|
-| Build Round 1 | Belum dikunci untuk R1. Build Lead mengarahkan pilot ke `2c047285a9303ce321fb47c6acb94c4e9c58194b`; hasil pilot dan konfirmasi akhir masih diperlukan. |
-| URL atau lokasi build | Pilot: server lokal dari checkout commit `2c04728`. Port/alamat aktual dicatat saat sesi; URL resmi R1 belum dikonfirmasi. |
-| Versi dan checksum data asli | Data PIC menyebut GTD START-UMD/gtd v3, July 2018 Release. Agregat tersedia pada commit pilot. SHA-256 aset dashboard.json pada commit tersebut: `8737e56c41f48fee154a73e693a165b76f0101713732f5c7938238c8e2f3693c`. Konfirmasi aset yang sama digunakan pada build R1. |
-| Negara, wilayah, dan tahun pada tugas | Pertanyaan konkret tersedia pada tasks.md: 2010–2017, Asia Tenggara, Indonesia, serta pemeriksaan 1993. Kunci dari Data PIC diterima; hasil pilot dan penetapan versi akhir masih diperlukan. |
-| Kunci jawaban | Diterima dari Fa’iz; dicatat pada answer-key.csv dan answer-key-source.md. Semua komponen cocok dengan agregat pilot. Pemetaan checksum ZIP, CSV asli, dan input exporter sudah dikonfirmasi Data PIC pada answer-key-source.md; tanggal/jam hitungan belum dicantumkan. |
-| Versi tugas | `tasks-0.2-review` untuk verifikasi/pilot; versi final ditetapkan setelah pilot. |
-| Durasi sesi dan batas waktu tugas | Ditetapkan setelah pilot. |
-| Akses, retensi, dan penarikan catatan | Disepakati sebelum persetujuan peserta diminta. |
+| Round 1 build | Not yet locked for R1. The Build Lead directed the pilot to `2c047285a9303ce321fb47c6acb94c4e9c58194b`; pilot results and final confirmation are still required. |
+| Build URL or location | Pilot: local server from a checkout of commit `2c04728`. Record the actual port/address during the session; the official R1 URL has not been confirmed. |
+| Actual data version and checksum | The Data PIC specified GTD START-UMD/gtd v3, July 2018 Release. The aggregate is available at the pilot commit. SHA-256 of the dashboard.json asset at that commit: `8737e56c41f48fee154a73e693a165b76f0101713732f5c7938238c8e2f3693c`. Confirm that the same asset is used in the R1 build. |
+| Countries, regions, and years in the tasks | Concrete questions are available in tasks.md: 2010–2017, Southeast Asia, Indonesia, and a check of 1993. The Data PIC’s key has been received; pilot results and final version confirmation are still required. |
+| Answer key | Received from Fa’iz; recorded in answer-key.csv and answer-key-source.md. All components match the pilot aggregate. The Data PIC has confirmed the mapping of ZIP, original CSV, and exporter input checksums in answer-key-source.md; the calculation date/time has not been provided. |
+| Task version | `tasks-0.2-review` for verification/pilot; the final version will be established after the pilot. |
+| Session duration and task time limits | To be established after the pilot. |
+| Access, retention, and withdrawal of notes | To be agreed before requesting participant consent. |
 
-Round 1 dimulai setelah build, data, tugas, kunci jawaban, dan prosedur disepakati. Data sintetis digunakan untuk pengembangan dan pilot internal, bukan sebagai data studi resmi. Hasil tes otomatis dicatat sebagai validasi teknis, terpisah dari evaluasi peserta. Catatan studi sebelumnya, bila ada, diperiksa tanpa mengganti ID atau hasilnya.
+Round 1 begins after the build, data, tasks, answer key, and procedures have been agreed. Synthetic data are used for development and the internal pilot, rather than the official study. Automated test results are recorded as technical validation, separately from participant evaluation. Previous study records, if any, are checked without changing their IDs or results.
 
-## Catatan build pilot
+## Pilot build notes
 
-Data yang diperiksa berasal dari file agregat pada commit `2c04728`, bukan CSV mentah. Metadata mencantumkan cakupan 1970–2017 tanpa 1993. Nilai validasi yang disampaikan Data PIC tidak menggantikan kunci untuk seluruh tugas studi.
+The inspected data come from the aggregate file at commit `2c04728`, rather than the raw CSV. Metadata specifies coverage of 1970–2017 excluding 1993. Validation values supplied by the Data PIC do not replace the key for all study tasks.
 
-`classBreaks` pada aset pilot masih `[1]`, sehingga semua nilai positif berada dalam satu kelas warna. Sultan/Build Lead perlu meninjau kondisi ini sebelum build R1 dikunci. Perubahan encoding setelah pilot dicatat sebagai perubahan build; warna tidak diubah di tengah satu putaran.
+`classBreaks` in the pilot asset is still `[1]`, so all positive values fall into one color class. Sultan/the Build Lead need to review this before the R1 build is locked. Encoding changes after the pilot are recorded as build changes; colors are not changed during a round.
 
-Build pilot belum otomatis menjadi build R1. Jika build berubah setelah pilot, simpan commit, versi data dan versi tugas yang benar-benar digunakan. Hasil pilot internal dipisahkan dari sesi peserta.
+The pilot build does not automatically become the R1 build. If the build changes after the pilot, retain the commit, data version, and task version actually used. Internal pilot results are separated from participant sessions.
 
-## Tugas
+## Tasks
 
-| Tugas | Pertanyaan yang diuji | Komponen jawaban |
+| Task | Question assessed | Answer components |
 |---|---|---|
-| A — T1 dan T2 | Wilayah tertinggi pada suatu periode dan negara tertinggi dalam wilayah target | Nama, jumlah, dan seluruh peringkat seri |
-| B — T3 | Perubahan nilai suatu negara antara dua tahun | Nilai awal, nilai akhir, arah dan selisih atau batas perhitungan |
-| C — T4 dan T5 | Angka dan ketersediaan observasi pada tahun tertentu | Nilai serta status setiap tahun yang diperiksa |
+| A — T1 and T2 | Highest-ranking region in a period and highest-ranking country within the target region | Names, counts, and all tied ranks |
+| B — T3 | Change in a country’s value between two years | Initial value, final value, direction and difference or calculation limits |
+| C — T4 and T5 | Counts and observation availability in particular years | Value and status of each year inspected |
 
-Instruksi peserta tersedia di [tasks.md](tasks.md). Tugas mencakup filtering periode/wilayah (I1), seleksi negara (I2), dan inspeksi tahun (I3). Hover dan reset tidak dihitung sebagai teknik tambahan.
+Participant instructions are available in [tasks.md](tasks.md). Tasks cover period/region filtering (I1), country selection (I2), and year inspection (I3). Hover and reset are not counted as additional techniques.
 
-Tugas memakai periode 2010–2017, wilayah Asia Tenggara, dan Indonesia; C memeriksa 2017 serta 1993 pada periode 1993–2017. Negara/tahun telah dicocokkan dengan agregat kandidat pilot, dan kunci dari hitungan independen Data PIC telah diterima. Metode, pencocokan agregat, dan catatan checksum tersedia pada answer-key-source.md. Tidak ada baris nol eksplisit pada agregat ini. Kasus peserta menguji bahwa 1993 yang tidak tersedia tidak dapat dinyatakan nol; pembacaan nol eksplisit hanya tercakup pada tes teknis sintetis. Instruksi dan rubrik dipertahankan pada kedua putaran; perubahan diberi versi dan dijelaskan dalam analisis.
+Tasks use the period 2010–2017, Southeast Asia, and Indonesia; C checks 2017 and 1993 within the period 1993–2017. Countries/years have been reconciled against the pilot candidate aggregate, and the Data PIC’s independently calculated key has been received. Methods, aggregate reconciliation, and checksum notes are in answer-key-source.md. There are no explicit zero rows in this aggregate. The participant case tests that unavailable data for 1993 cannot be stated as zero; reading explicit zeros is covered only by synthetic technical tests. Instructions and rubrics are retained across both rounds; changes are versioned and explained in the analysis.
 
-## Peserta dan pembagian sesi
+## Participants and session assignments
 
-Peserta berusia 18 tahun atau lebih, bersedia secara sukarela, dan dapat berhenti kapan saja. Rekrutmen dilakukan bersama tim. Identitas dan kontak peserta tidak dicatat dalam repository.
+Participants are at least 18 years old, participate voluntarily, and may stop at any time. Recruitment is shared across the team. Participant identities and contact details are not recorded in the repository.
 
-Pembagian berikut masih berupa rencana slot, bukan daftar sesi yang telah berlangsung.
+The following assignments are planned slots, rather than a list of completed sessions.
 
-| Slot | Fasilitator | Pencatat |
+| Slot | Facilitator | Note-taker |
 |---|---|---|
 | R1-01 | Sitti | Fa’iz |
 | R1-02 | Dayyan | Sultan |
@@ -63,67 +63,67 @@ Pembagian berikut masih berupa rencana slot, bukan daftar sesi yang telah berlan
 | R2-02 | Fa’iz | Sultan |
 | R2-03 | Aditya | Sitti |
 
-Aditya telah menawarkan bantuan pada R1-03 dan R1-05; jadwal peserta belum ditetapkan. Sesi paralel hanya dilakukan bila pasangan tidak berbagi anggota. Peserta yang kembali pada Round 2 menggunakan kode yang sama agar efek belajar dapat dilaporkan.
+Aditya has offered to help with R1-03 and R1-05; participant schedules have not been established. Parallel sessions are conducted only when the pairs do not share a member. Participants returning for Round 2 use the same code so learning effects can be reported.
 
-## Prosedur
+## Procedure
 
-1. Lakukan pilot internal untuk memeriksa instruksi, pencatatan, durasi, dan batas waktu. Pisahkan catatannya dari Round 1.
-2. Finalisasi protokol, tugas, kunci jawaban, dan build. Sampaikan [consent-script.md](consent-script.md) dan catat persetujuan lisan sebelum tugas dimulai.
-3. Catat kode anonim, commit build, versi/checksum data, versi tugas, mode input, perangkat, dan browser pada `sessions.csv`.
-4. Jalankan tugas A, B, C. Sebelum setiap tugas, fasilitator mengembalikan dashboard ke seluruh periode, semua wilayah dan negara, tanpa tahun detail. Catat urutan aktual.
-5. Mulai timer setelah instruksi selesai dibacakan. Hentikan saat peserta menyelesaikan jawaban, berhenti, atau mencapai batas waktu yang telah ditetapkan.
-6. Catat subjawaban, tindakan, kesalahan, dan bantuan. Pengulangan instruksi persis diperbolehkan; penjelasan tambahan, petunjuk, atau demonstrasi dicatat sebagai bantuan. Fasilitator tidak membocorkan jawaban.
-7. Setelah setiap tugas, minta SEQ 1–7: 1 sangat sulit, 7 sangat mudah. Komentar pendalaman diminta setelah timer berhenti; think-aloud tidak diwajibkan selama pengukuran.
-8. Hentikan sesi bila peserta meminta. Gangguan teknis dan pengulangan tugas dicatat terpisah agar tidak dianggap sebagai kesalahan peserta.
+1. Conduct an internal pilot to check instructions, recording, duration, and time limits. Separate its notes from Round 1.
+2. Finalize the protocol, tasks, answer key, and build. Deliver [consent-script.md](consent-script.md) and record verbal consent before tasks begin.
+3. Record the anonymous code, build commit, data version/checksum, task version, input mode, device, and browser in `sessions.csv`.
+4. Run tasks A, B, C. Before each task, the facilitator resets the dashboard to the full period, all regions and countries, with no detail year. Record the actual order.
+5. Start the timer after reading the instructions. Stop when the participant completes the answer, stops, or reaches the established time limit.
+6. Record subanswers, actions, errors, and assistance. Verbatim repetition of instructions is allowed; additional explanation, hints, or demonstrations are recorded as assistance. The facilitator does not reveal answers.
+7. After each task, request SEQ 1–7: 1 very difficult, 7 very easy. Ask follow-up questions after the timer stops; think-aloud is not required during measurement.
+8. Stop the session if the participant requests it. Record technical interruptions and task repetitions separately so they are not treated as participant errors.
 
-Mode pengujian dicatat sesuai penggunaan nyata: mouse, keyboard, screen reader, touch, atau mixed. Simulasi sentuhan maupun struktur DOM tidak dianggap sebagai pengujian perangkat atau screen reader nyata.
+Testing modes are recorded according to actual use: mouse, keyboard, screen reader, touch, or mixed. Touch simulation or DOM structure does not count as actual device or screen reader testing.
 
-## Skoring
+## Scoring
 
-| Skor | Kriteria |
+| Score | Criteria |
 |---|---|
-| 1 | Semua unsur jawaban benar dan lengkap tanpa bantuan penunjuk arah. |
-| 0,5 | Jawaban sebagian benar, atau benar setelah bantuan tambahan. |
-| 0 | Jawaban salah atau tidak selesai setelah tugas dicoba. |
+| 1 | All answer elements are correct and complete without directional assistance. |
+| 0,5 | Partially correct answer, or correct after additional assistance. |
+| 0 | Incorrect answer or incomplete after attempting the task. |
 
-Subjawaban dinilai terpisah agar keberhasilan T1 tidak menutupi kesalahan T2. Skor tugas 1 memerlukan seluruh komponen benar; skor 0,5 diberikan jika ada unsur benar atau penyelesaian dengan bantuan; skor 0 jika tidak ada unsur yang benar. Jawaban “tidak tersedia” dapat mendapat skor penuh bila sesuai kunci.
+Subanswers are scored separately so success on T1 does not conceal errors on T2. A task score of 1 requires all components to be correct; 0,5 is assigned when some elements are correct or completion requires assistance; 0 is assigned when no elements are correct. An “unavailable” answer can receive full marks when it matches the key.
 
-Kategori bantuan: `none`, `repeat_only`, `clarification`, `hint`, `demonstration`. `repeat_only` berarti pengulangan instruksi tanpa tambahan informasi. Keberhasilan mandiri adalah tugas berstatus `completed`, skor 1, dan bantuan `none` atau `repeat_only`. Bila beberapa bantuan diberikan, catat kategori tertinggi dan rinciannya.
+Assistance categories: `none`, `repeat_only`, `clarification`, `hint`, `demonstration`. `repeat_only` means repeating instructions without additional information. Independent success is a task with `completed` status, a score of 1, and assistance of `none` or `repeat_only`. If multiple forms of assistance are provided, record the highest category and its details.
 
-Penarikan persetujuan dan gangguan teknis tidak otomatis diberi skor 0. Skor dibiarkan kosong bila trial tidak dinilai. Durasi yang tidak tercatat juga dibiarkan kosong. Tugas yang belum dimulai tidak dibuatkan baris trial.
+Consent withdrawal and technical interruptions are not automatically scored 0. Leave the score blank if the trial is not assessed. Unrecorded durations are also left blank. Tasks that have not started do not receive a trial row.
 
-## Pencatatan
+## Recording
 
-CSV menggunakan UTF-8 dan pemisah koma. Teks yang mengandung koma atau baris baru diapit tanda petik sesuai format CSV. Ketiga CSV saat ini hanya berisi header.
+CSV files use UTF-8 and comma separators. Text containing commas or newlines is enclosed in quotation marks according to CSV format. All three CSV files currently contain headers only.
 
-| Berkas | Isi |
+| File | Contents |
 |---|---|
-| `sessions.csv` | Satu baris per sesi nyata: kode anonim, putaran, build, data, versi protokol/tugas, mode, persetujuan, pasangan fasilitator/pencatat, waktu WIB, dan status. |
-| `trials.csv` | Satu baris per tugas yang dicoba: skor, bantuan, durasi detik, kesalahan, SEQ, subjawaban, dan observasi anonim. |
-| `answer-key.csv` | Kunci internal per komponen tugas, scope/tahun, jawaban/status, rubrik, metode validasi independen, serta penanggung jawab verifikasi. |
-| `change.md` | Temuan, diagnosis, perubahan, build revisi, dan hasil uji ulang. |
+| `sessions.csv` | One row per actual session: anonymous code, round, build, data, protocol/task version, mode, consent, facilitator/note-taker pair, WIB time, and status. |
+| `trials.csv` | One row per attempted task: score, assistance, duration in seconds, errors, SEQ, subanswers, and anonymous observations. |
+| `answer-key.csv` | Internal key per task component, scope/year, answer/status, rubric, independent validation method, and verification owner. |
+| `change.md` | Findings, diagnosis, changes, revised build, and retest results. |
 
-Aturan field:
+Field rules:
 
-- `session_id` unik, misalnya pola R1-01 atau R2-01. Pilot menggunakan awalan PILOT dan `round=pilot`; putaran resmi memakai R1/R2.
-- `participant_code` berupa kode anonim, bukan nama, inisial, NIM, atau kontak.
-- `build_id` menggunakan full commit hash; `data_version` dan `data_sha256` mengikuti aset analitis yang benar-benar diuji.
-- `protocol_version` dan `task_version` merujuk versi yang sudah ditetapkan sebelum sesi.
-- `adult_confirmed` dan `consent` memakai yes/no. Peserta tidak memulai tugas jika salah satunya no.
-- `started_at_wib` memakai ISO 8601 dengan offset `+07:00`.
-- Status sesi: completed, stopped, declined, technical_error. Status trial: completed, stopped, timeout, technical_error, withdrawn.
-- `trial_id` unik dan `session_id` harus merujuk sesi yang ada. Pengulangan menggunakan trial_id baru dan diberi catatan.
-- `task_id` memakai A/B/C; `task_order` mencatat urutan aktual. Skor CSV ditulis 0, 0.5, atau 1.
-- `subanswers` mencatat jawaban per komponen. `subanswer_scores` memakai format `T1=...; T2=...` untuk A, `awal=...; akhir=...; arah_selisih=...` untuk B, dan `Y1=...; Y2=...` untuk C.
-- `error_type` dapat memakai period_vs_year, zero_vs_missing, selector_discovery, scope, attempted_map_selection, technical, atau none. Beberapa kategori dipisahkan titik koma.
-- `seq` berupa integer 1–7 atau kosong bila peserta tidak menjawab. `anonymous_notes` tidak memuat identitas.
+- `session_id` is unique, for example R1-01 or R2-01. Pilots use the PILOT prefix and `round=pilot`; official rounds use R1/R2.
+- `participant_code` is an anonymous code, rather than a name, initials, student ID, or contact detail.
+- `build_id` uses the full commit hash; `data_version` and `data_sha256` follow the analytical asset actually tested.
+- `protocol_version` and `task_version` refer to versions established before the session.
+- `adult_confirmed` and `consent` use yes/no. Participants do not start tasks if either is no.
+- `started_at_wib` uses ISO 8601 with the `+07:00` offset.
+- Session status: completed, stopped, declined, technical_error. Trial status: completed, stopped, timeout, technical_error, withdrawn.
+- `trial_id` is unique and `session_id` must refer to an existing session. Repetitions use a new trial_id and are annotated.
+- `task_id` uses A/B/C; `task_order` records the actual order. CSV scores are written as 0, 0.5, or 1.
+- `subanswers` records answers per component. `subanswer_scores` uses `T1=...; T2=...` for A, `awal=...; akhir=...; arah_selisih=...` for B, and `Y1=...; Y2=...` for C.
+- `error_type` may use period_vs_year, zero_vs_missing, selector_discovery, scope, attempted_map_selection, technical, or none. Multiple categories are separated by semicolons.
+- `seq` is an integer from 1–7 or blank if the participant does not answer. `anonymous_notes` contains no identifying information.
 
-Catatan hanya digunakan untuk evaluasi tugas kuliah dan perbaikan dashboard. Pihak yang dapat mengakses, masa simpan, serta aturan penarikan disepakati sebelum studi dan dijelaskan saat consent. Protokol ini tidak menggunakan perekaman audio/video. Data mentah, identitas, kontak, dan rekaman peserta tidak dimasukkan ke repository atau hosting.
+Notes are used only for course evaluation and dashboard improvement. Access, retention, and withdrawal rules are agreed before the study and explained during consent. This protocol does not use audio/video recording. Raw data, participant identities, contact details, and recordings are not included in the repository or hosting.
 
-## Analisis dan Round 2
+## Analysis and Round 2
 
-Laporkan keberhasilan mandiri x/n menurut tugas dan putaran, skor subjawaban, bantuan, jenis kesalahan, SEQ, median serta setiap durasi aktual. Sebutkan jumlah sesi yang dimulai, selesai, berhenti, atau dikeluarkan karena masalah teknis. Pisahkan pilot, mode, putaran, dan versi tugas/data yang berbeda.
+Report independent success x/n by task and round, subanswer scores, assistance, error types, SEQ, medians, and each actual duration. State the number of sessions started, completed, stopped, or excluded due to technical issues. Separate pilots, modes, rounds, and different task/data versions.
 
-Setiap PIC menganalisis masalah fiturnya. Sitti menggabungkan bukti dengan alur tugas → bukti → diagnosis → perubahan → build → uji ulang. Round 2 dilakukan setelah temuan Round 1 menghasilkan minimal satu revisi spesifik dan build baru. Data dan tugas dipertahankan sejauh memungkinkan; perubahan serta efek belajar dilaporkan sebagai batas perbandingan.
+Each PIC analyzes issues in their feature. Sitti combines evidence through the sequence task → evidence → diagnosis → change → build → retest. Round 2 takes place after Round 1 findings produce at least one specific revision and a new build. Data and tasks are retained where possible; changes and learning effects are reported as comparison limitations.
 
-Target 24 trial berlaku bila lima sesi R1 dan tiga sesi R2 menyelesaikan tiga tugas. Jumlah aktual dilaporkan sesuai pelaksanaan. Sampel kecil tidak digunakan untuk menyimpulkan hubungan kausal.
+The target of 24 trials applies if five R1 sessions and three R2 sessions complete three tasks. Report actual counts according to what takes place. The small sample is not used to infer causal relationships.

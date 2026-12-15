@@ -1,67 +1,67 @@
-# F3: Dropdown negara, peringkat, dan tabel negara
+# F3: Country dropdown, ranking, and country table
 
 PIC: Sultan Hamdi (@sultanhamdi), BANGKUBEHIND. Branch: `fp/03-country-ranking`.
-Kode: `dashboard-2d/web/features/country-ranking/`. Tes: `tests/country-ranking/`.
+Code: `dashboard-2d/web/features/country-ranking/`. Tests: `tests/country-ranking/`.
 
-Dokumen ini menjelaskan keadaan kode pada 15 Desember 2026 WIB, dengan acuan Mode A di `FP-Track-D-Wireframe-dan-Pembagian-Tugas.md`. Dashboard belum terintegrasi penuh dan studi pengguna belum dilakukan. Semua angka contoh di sini berasal dari data **sintetis**, bukan GTD.
+This document describes the code as of 15 December 2026 WIB, based on Mode A in `FP-Track-D-Wireframe-dan-Pembagian-Tugas.md`. The dashboard is not yet fully integrated and no user study has been conducted. All example figures here come from **synthetic** data, rather than GTD.
 
-## Pertanyaan
+## Question
 
-Negara mana yang paling banyak mencatat insiden dalam wilayah dan periode pilihan, dan di mana posisi negara terpilih dibanding negara lain?
+Which country records the most incidents within the selected region and period, and where does the selected country stand relative to others?
 
-Metrik F3 adalah **jumlah insiden tercatat**. Metrik ini tidak mengukur kematian, risiko per kapita, maupun penyebab.
+The F3 metric is **recorded incident count**. It does not measure deaths, per-capita risk, or causes.
 
-## Data dan transformasi
+## Data and transformations
 
-- F3 membaca `countrySummaries` dari snapshot bersama (`core/query.mjs`, Dayyan). F3 **tidak menghitung ulang** total maupun peringkat, sehingga angkanya sama dengan tooltip F2 dan ringkasan F4.
-- Lingkup ranking: wilayah dan periode aktif, **sebelum** filter negara. Memilih negara tidak mengubah urutan, skala, atau negara pembanding.
-- Metode seri mengikuti query: competition ranking (1, 1, 3), dengan negara seri diurutkan secara alfabetis.
-- Status nilai:
+- F3 reads `countrySummaries` from the shared snapshot (`core/query.mjs`, Dayyan). F3 **does not recalculate** totals or ranks, so its figures match the F2 tooltip and F4 summary.
+- Ranking scope: the active region and period, **before** the country filter. Selecting a country does not change the order, scale, or comparison countries.
+- Ties follow the query: competition ranking (1, 1, 3), with tied countries sorted alphabetically.
+- Value status:
 
-| Status | Arti | Tampilan F3 |
+| Status | Meaning | F3 display |
 |---|---|---|
-| Teramati (`total > 0`) | Ada baris insiden | Batang, angka, peringkat |
-| Nol eksplisit (`total = 0`) | Nol yang terverifikasi | Batang panjang nol, angka "0", tetap diberi peringkat |
-| Tidak tersedia (`total = null`) | Tidak ada observasi | Tanpa batang dan tanpa peringkat; muncul di tabel sebagai "Tidak tersedia"; negara tetap bisa dipilih |
-| Cakupan parsial (`status = 'partial'`) | Sebagian tahun periode tidak tercakup | Angka tetap ditampilkan, ditambah catatan "Cakupan parsial" |
+| Observed (`total > 0`) | Incident rows exist | Bar, count, rank |
+| Explicit zero (`total = 0`) | Verified zero | Zero-length bar, count "0", still ranked |
+| Unavailable (`total = null`) | No observations | No bar or rank; appears in the table as "Tidak tersedia" (Unavailable); the country remains selectable |
+| Partial coverage (`status = 'partial'`) | Some years in the period are not covered | Count remains visible with a "Cakupan parsial" (Partial coverage) note |
 
-- `deriveModel(snapshot)` di `model.mjs` adalah fungsi murni. Fungsi ini hanya menyusun baris tampilan: Top 10, catatan pemotongan, baris tabel, opsi dropdown, dan pemberitahuan. Snapshot tidak diubah.
+- `deriveModel(snapshot)` in `model.mjs` is a pure function. It only prepares display rows: Top 10, truncation notes, table rows, dropdown options, and notices. The snapshot is not modified.
 
-## Tampilan
+## Display
 
-- **Dropdown "Negara"** (`<select>` native berlabel) berada di slot kontrol F3. Pilihannya "Semua negara" ditambah negara di wilayah aktif, diurutkan alfabetis. Keanggotaan wilayah diambil dari seluruh dataset, sehingga negara yang tidak punya data pada periode aktif tetap bisa dipilih. Nilai dropdown selalu dirender dari state store.
-- **Batang horizontal dari baseline nol.** Panjang batang linear terhadap jumlah insiden, dengan `xMax` sama dengan nilai tertinggi dalam lingkup. Nama negara ditulis horizontal dan boleh dibungkus ke baris berikutnya. Angka ditulis rata kanan dengan `tabular-nums`. Warna mark netral `#7186A3`.
-- **Satu baris per negara, dua tingkat:** `#peringkat | nama | Dipilih` di atas, lalu `batang | angka` di bawahnya.
-- **Top 10 beserta seri.** Semua negara yang seri di peringkat ke-10 ikut ditampilkan, diikuti catatan "Menampilkan N dari M negara berperingkat… Daftar lengkap ada di tabel." Bila negara terpilih berada di luar Top 10, negara itu ditampilkan setelah tanda `⋯` dengan peringkat aslinya.
-- **Negara terpilih** ditandai outline gelap `#172B4D` dengan celah putih 1 px, nama tebal, dan teks "Dipilih". Pilihan tidak ditandai dengan warna saja.
-- **Tabel lengkap** berada di dalam `<details>` berjudul "Semua negara di [wilayah]". Kolomnya Peringkat, Negara, Insiden, Wilayah, dilengkapi `<caption>` yang menyebut lingkup dan periode, serta `<th scope>`. Negara tidak tersedia diletakkan setelah negara berperingkat. Tabel bisa dibaca tanpa mengubah pilihan.
-- **Pesan status:**
-  - loading: "Memuat data…";
-  - error: "Data gagal dimuat, jadi peringkat tidak ditampilkan.";
-  - ranking kosong: "Tidak ada data teramati untuk … pada …".
+- **"Negara" (Country) dropdown** (labeled native `<select>`) appears in the F3 control slot. Options include "Semua negara" (All countries) and countries in the active region, sorted alphabetically. Region membership comes from the entire dataset, so countries with no data in the active period remain selectable. The dropdown value is always rendered from store state.
+- **Horizontal bars from a zero baseline.** Bar length is linear in incident count, with `xMax` equal to the highest value in scope. Country names are horizontal and may wrap. Counts are right-aligned with `tabular-nums`. The neutral mark color is `#7186A3`.
+- **One row per country, two levels:** `#rank | name | Selected` above, then `bar | count` below.
+- **Top 10 including ties.** All countries tied at rank 10 are included, followed by the note "Menampilkan N dari M negara berperingkat… Daftar lengkap ada di tabel." (Showing N of M ranked countries… The full list is in the table.) If the selected country is outside the Top 10, it appears after `⋯` with its actual rank.
+- **The selected country** is marked with a dark `#172B4D` outline and a 1 px white gap, a bold name, and "Dipilih" (Selected) text. Selection is not indicated by color alone.
+- **The complete table** is inside `<details>` titled "Semua negara di [wilayah]" (All countries in [region]). Its columns are Rank, Country, Incidents, Region, with a `<caption>` stating scope and period, and `<th scope>`. Unavailable countries follow ranked countries. Reading the table does not change selection.
+- **Status messages:**
+  - loading: "Memuat data…" (Loading data…);
+  - error: "Data gagal dimuat, jadi peringkat tidak ditampilkan." (Data could not be loaded, so rankings are not displayed.);
+  - empty ranking: "Tidak ada data teramati untuk … pada …" (No observed data for … during …).
 
-  Pada loading dan error, semua angka lama dikosongkan dan dropdown dinonaktifkan.
-- **Pemberitahuan negara:** ID tidak dikenal, negara di luar lingkup, atau negara tanpa data pada periode aktif.
+  During loading and error, all stale counts are cleared and the dropdown is disabled.
+- **Country notices:** unknown ID, country outside scope, or country with no data in the active period.
 
-## Aksi
+## Actions
 
-| Tindakan pengguna | Hasil |
+| User action | Result |
 |---|---|
-| Mengganti pilihan dropdown Negara | Tepat satu `{ type: 'SET_COUNTRY', countryId }`; "Semua negara" mengirim `countryId: null` |
-| Klik atau ketuk batang atau baris tabel | Tidak ada aksi. Batang dan baris tidak punya `cursor: pointer` maupun `tabindex` |
-| Membuka atau menutup tabel | Hanya membuka atau menutup tabel; state tidak berubah |
+| Change the Country dropdown selection | Exactly one `{ type: 'SET_COUNTRY', countryId }`; "Semua negara" (All countries) sends `countryId: null` |
+| Click or tap a bar or table row | No action. Bars and rows have neither `cursor: pointer` nor `tabindex` |
+| Expand or collapse the table | Only expands or collapses the table; state is unchanged |
 
-F3 adalah **satu-satunya** pengirim `SET_COUNTRY`. Saat wilayah diganti dan negara terpilih berada di luar wilayah baru, store menghapus pilihan itu (`notice COUNTRY_CLEARED`). Pengumumannya dipegang `app.mjs`. F3 tidak memakai `aria-live` sendiri.
+F3 is the **only** sender of `SET_COUNTRY`. When the region changes and the selected country is outside the new region, the store clears that selection (`notice COUNTRY_CLEARED`). Announcements are handled by `app.mjs`. F3 does not use its own `aria-live`.
 
-## Jalur keyboard dan nonvisual
+## Keyboard and nonvisual paths
 
-- Urutan Tab di dalam F3: dropdown Negara, lalu ringkasan tabel. Hanya dua elemen ini yang bisa difokus.
-- Batang bersifat `aria-hidden`. Untuk setiap negara, pembaca layar mendengar urutan "#1 Negara A 44 insiden Dipilih", dengan spasi antar-bagian agar angka tidak menempel pada nama.
-- Daftar batang memakai `<ol role="list">`, sehingga jumlah item diumumkan.
-- Tabel adalah jalur nonvisual lengkap. Negara tanpa geometri peta hanya bisa dibaca lewat F3 dan F4, sehingga tabel memuat semua negara dalam lingkup.
-- Elemen `select` dan `details` dibuat sekali. Render ulang tidak menghilangkan fokus dan tidak menutup tabel.
+- Tab order within F3: Country dropdown, then table summary. Only these two elements are focusable.
+- Bars are `aria-hidden`. For each country, the screen reader reads "#1 Negara A 44 insiden Dipilih", with spaces between parts so counts do not run into names.
+- The bar list uses `<ol role="list">`, so the item count is announced.
+- The table is a complete nonvisual path. Countries without map geometry can only be read through F3 and F4, so the table includes all countries in scope.
+- The `select` and `details` elements are created once. Rerendering preserves focus and keeps the table open.
 
-## Integrasi (untuk Build Lead)
+## Integration (for the Build Lead)
 
 ```js
 import { deriveModel } from './features/country-ranking/model.mjs';
@@ -71,114 +71,114 @@ const f3 = mount(roots.f3, store.dispatch);   // roots.f3 = { controls, content 
 store.subscribe(snapshot => f3.render(deriveModel(snapshot)));
 ```
 
-Stylesheet yang perlu dimuat: `styles/tokens.css`, `styles/layout.css`, `features/country-ranking/style.css`.
-`index.html` sudah punya `<h2 id="f3-heading">`, jadi judul dinamis F3 memakai `<h3>`.
-`mount()` mengganti isi kedua slot, sehingga teks placeholder di `index.html` hilang begitu F3 dipasang.
+Required stylesheets: `styles/tokens.css`, `styles/layout.css`, `features/country-ranking/style.css`.
+`index.html` already has `<h2 id="f3-heading">`, so the dynamic F3 heading uses `<h3>`.
+`mount()` replaces the contents of both slots, so placeholder text in `index.html` disappears when F3 is mounted.
 
-### Gladi integrasi (15 Des 2026)
+### Integration rehearsal (15 Dec 2026)
 
-Gladi dilakukan di worktree sementara (tidak di-commit): `origin/fp/01-time-coverage` (store, loader, dan announcer sudah tersambung), digabung dengan branch F3, ditambah patch dua baris di `app.mjs` dan dua `<link>` di `index.html`. Data yang dipakai adalah fixture sintetis yang disalin ke `dashboard-2d/web/data/dashboard.json`. Hasilnya di Chromium:
+The rehearsal used a temporary worktree (not committed): `origin/fp/01-time-coverage` (store, loader, and announcer already connected), merged with the F3 branch, plus a two-line patch in `app.mjs` and two `<link>` elements in `index.html`. The synthetic fixture was copied to `dashboard-2d/web/data/dashboard.json`. Chromium results:
 
-| Pemeriksaan | Hasil |
+| Check | Result |
 |---|---|
-| Merge F3 ke branch F1 | Tanpa konflik |
-| F3 tampil dengan loader dan store asli | Ya, A 44 #1, B 20 #2, C 10 #3 (parsial); konsol bersih |
-| Pilih negara lewat dropdown | Tanda "Dipilih" pindah, urutan tetap, fokus tetap di dropdown |
-| Ganti periode lewat F1 asli (1995) | F3 ikut berubah: A 24, C 3, B 0 #3, dan B tetap terpilih |
-| Periode 1993 | Ranking kosong + pemberitahuan B tidak tersedia, bukan error |
-| Data gagal dimuat | Angka dikosongkan, dropdown dinonaktifkan, tabel disembunyikan; tombol retry dari app muncul |
-| Retry setelah data tersedia | F3 kembali lengkap |
-| Ponsel 360 px | Tidak ada gulir horizontal |
+| Merge F3 into the F1 branch | No conflicts |
+| F3 renders with the actual loader and store | Yes, A 44 #1, B 20 #2, C 10 #3 (partial); clean console |
+| Select a country through the dropdown | The "Dipilih" (Selected) indicator moves, order is unchanged, focus stays in the dropdown |
+| Change the period through the actual F1 (1995) | F3 updates: A 24, C 3, B 0 #3, and B remains selected |
+| Period 1993 | Empty ranking + notice that B is unavailable, rather than an error |
+| Data fail to load | Counts are cleared, dropdown disabled, table hidden; the app’s retry button appears |
+| Retry after data become available | F3 is fully restored |
+| Phone at 360 px | No horizontal scrolling |
 
-Yang belum bisa diuji: interaksi dengan F2/F4/F5 di halaman yang sama (belum dipasang di `app.mjs`), pengumuman `COUNTRY_CLEARED`, dan data GTD asli (`dashboard-2d/web/data/dashboard.json` belum ada di branch mana pun).
+Not yet testable: interactions with F2/F4/F5 on the same page (not mounted in `app.mjs`), the `COUNTRY_CLEARED` announcement, and actual GTD data (`dashboard-2d/web/data/dashboard.json` does not yet exist on any branch).
 
-## Preview dan tes
+## Preview and tests
 
-Jalankan `python -m http.server 8765 --bind 127.0.0.1` dari root repo, lalu buka:
+Run `python -m http.server 8765 --bind 127.0.0.1` from the repo root, then open:
 
-- `http://127.0.0.1:8765/tests/country-ranking/preview.html`: 9 skenario sintetis memakai store dan query asli. Preview punya kontrol simulasi wilayah dan periode (pengganti F1/F2, hanya ada di preview) serta log aksi. Skenario bisa dibuka langsung lewat hash URL, misalnya `#large-outside-top`.
-- `http://127.0.0.1:8765/tests/country-ranking/view.test.html`: tes view di browser.
+- `http://127.0.0.1:8765/tests/country-ranking/preview.html`: 9 synthetic scenarios using the actual store and query. The preview has simulated region and period controls (substitutes for F1/F2, available only in the preview) and an action log. Scenarios can be opened directly through the URL hash, for example `#large-outside-top`.
+- `http://127.0.0.1:8765/tests/country-ranking/view.test.html`: in-browser view tests.
 
-Tes Node: `node --test "tests/**/*.test.mjs"`.
+Node tests: `node --test "tests/**/*.test.mjs"`.
 
-| Berkas | Jumlah | Hasil (15 Des 2026) |
+| File | Count | Result (15 Dec 2026) |
 |---|---:|---|
-| `tests/country-ranking/model.test.mjs` | 29 | Lulus |
-| `tests/country-ranking/store-integration.test.mjs` (store + query asli) | 10 | Lulus |
-| `tests/country-ranking/preview-scenarios.test.mjs` | 11 | Lulus |
-| `tests/country-ranking/view.test.mjs` | 2 | Lulus |
-| `tests/country-ranking/cross-panel.test.mjs` (F3 vs model F2 dan adapter F4) | 10 + 1 todo | Lulus; todo = temuan cakupan parsial di bawah |
-| `tests/country-ranking/view.test.html` (Chromium lewat Playwright) | 27 | Lulus |
-| `tests/format/format.test.mjs` (`core/format.mjs`) | 14 | Lulus |
+| `tests/country-ranking/model.test.mjs` | 29 | Passed |
+| `tests/country-ranking/store-integration.test.mjs` (actual store + query) | 10 | Passed |
+| `tests/country-ranking/preview-scenarios.test.mjs` | 11 | Passed |
+| `tests/country-ranking/view.test.mjs` | 2 | Passed |
+| `tests/country-ranking/cross-panel.test.mjs` (F3 vs F2 model and F4 adapter) | 10 + 1 todo | Passed; todo = partial coverage finding below |
+| `tests/country-ranking/view.test.html` (Chromium through Playwright) | 27 | Passed |
+| `tests/format/format.test.mjs` (`core/format.mjs`) | 14 | Passed |
 
-Kasus penerimaan yang dicakup:
+Acceptance cases covered:
 
 - R 1992–1995: A 44 #1, B 20 #2.
-- Semua wilayah: A, B, C 10 #3.
-- Seri A = B = 20 (keduanya #1).
-- Nol eksplisit B 1995 (#3).
-- C 1992 tidak tersedia, tetap bisa dipilih.
-- Ranking kosong pada 1993, yang berbeda dari error.
-- ID negara tidak dikenal.
-- Memilih negara tidak mengubah urutan maupun `xMax`.
-- Seri di peringkat 10 dan negara terpilih di luar Top 10.
-- Nama negara panjang muat pada lebar 312 px.
-- Klik batang tidak menghasilkan aksi.
-- Total, status, dan peringkat sama di F2, F3, dan F4 pada enam skenario; `SET_COUNTRY` tidak mengubah warna peta, urutan, maupun skala.
-- Satu perubahan dropdown menghasilkan tepat satu `SET_COUNTRY`.
+- All regions: A, B, C 10 #3.
+- Tie A = B = 20 (both #1).
+- Explicit zero B 1995 (#3).
+- C 1992 unavailable, still selectable.
+- Empty ranking in 1993, distinct from error.
+- Unknown country ID.
+- Selecting a country changes neither order nor `xMax`.
+- Ties at rank 10 and a selected country outside the Top 10.
+- Long country names fit at a width of 312 px.
+- Clicking bars produces no action.
+- Totals, status, and ranks match in F2, F3, and F4 across six scenarios; `SET_COUNTRY` does not change map colors, order, or scale.
+- One dropdown change produces exactly one `SET_COUNTRY`.
 
-**Belum diuji:** pembaca layar nyata (NVDA atau VoiceOver), perangkat sentuh fisik, Firefox dan Safari, mode grayscale dan forced-colors, data GTD final.
+**Not tested:** actual screen readers (NVDA or VoiceOver), physical touch devices, Firefox and Safari, grayscale and forced-colors modes, final GTD data.
 
-## Alasan encoding
+## Encoding rationale
 
-Nomor bab Ware (*Information Visualization: Perception for Design*, ed. 4) mengikuti daftar bacaan di halaman kuliah, yang diperiksa 15 Des 2026. Rinciannya ada di [encoding-decisions.md](../encoding-decisions.md#rujukan).
+Chapter numbers for Ware (*Information Visualization: Perception for Design*, ed. 4) follow the reading list on the course page, checked on 15 Dec 2026. Details are in [encoding-decisions.md](../encoding-decisions.md#references).
 
-| Keputusan | Alasan | Rujukan |
+| Decision | Rationale | Reference |
 |---|---|---|
-| Batang dari baseline nol, panjang linear | Panjang dibaca hampir proporsional (eksponen sekitar 1), sedangkan luas dibaca lebih kecil dari ukuran sebenarnya. Baseline nol menjaga rasio antarnegara | [W08 #r2](https://giga-iv.github.io/course/lectures/w08-ets-fix-it-carry-the-rule/index.html#r2) |
-| Angka selalu dicetak | Terang dan panjang hanya memberi perkiraan; nilai pasti harus bisa dibaca | [W02](https://giga-iv.github.io/course/lectures/w02-information-and-vision/index.html#concept), Ware 3–4 |
-| Satu sorotan (outline + teks), batang lain netral | Target tunggal dengan satu fitur unik ditemukan secara paralel | [W03](https://giga-iv.github.io/course/lectures/w03-visual-salience-and-chart-critique/index.html#gestalt), Ware 5–6 |
-| Outline gelap, bukan biru aksen | Biru aksen hanya 1,89:1 di atas batang netral dan 1,50:1 di atas kelas peta tergelap. Outline gelap 3,79:1 di atas batang | W02, Ware 3 (diukur, lihat encoding-decisions) |
-| Label horizontal, dropdown alfabetis | Nama dibaca tanpa memutar kepala, dan negara dicari berdasarkan nama, bukan posisi | Ware 9–10 (lihat catatan rujukan) |
-| Urutan dan skala tetap saat negara dipilih | Identitas yang konsisten antartampilan memungkinkan pembaca menghubungkan tampilan dengan mata | [W05](https://giga-iv.github.io/course/lectures/w05-interaction-layout-view-complexity/index.html#linking), Ware 10 |
-| Tabel sebagai jalur nonvisual | Struktur tabel bisa dinavigasi pembaca layar sel demi sel | [W11](https://giga-iv.github.io/course/lectures/w11-what-a-chart-gives/index.html#tree) |
-| 2D, tanpa kedalaman | Data berupa perbandingan, sehingga 2D cukup | [W04](https://giga-iv.github.io/course/lectures/w04-space-objects-2d-vs-3d-decision/index.html#rule), Ware 7–8 |
+| Bars from a zero baseline, linear length | Length is perceived approximately proportionally (exponent around 1), while area is underestimated. A zero baseline preserves ratios between countries | [W08 #r2](https://giga-iv.github.io/course/lectures/w08-ets-fix-it-carry-the-rule/index.html#r2) |
+| Counts are always printed | Lightness and length provide estimates; exact values must be readable | [W02](https://giga-iv.github.io/course/lectures/w02-information-and-vision/index.html#concept), Ware 3–4 |
+| One highlight (outline + text), other bars neutral | A single target with one unique feature is found in parallel | [W03](https://giga-iv.github.io/course/lectures/w03-visual-salience-and-chart-critique/index.html#gestalt), Ware 5–6 |
+| Dark outline instead of accent blue | Accent blue is only 1,89:1 against the neutral bar and 1,50:1 against the darkest map class. The dark outline is 3,79:1 against the bar | W02, Ware 3 (measured; see encoding-decisions) |
+| Horizontal labels, alphabetical dropdown | Names can be read without tilting the head, and countries are searched by name rather than position | Ware 9–10 (see reference notes) |
+| Order and scale remain fixed when a country is selected | Consistent identity across views lets readers visually connect the views | [W05](https://giga-iv.github.io/course/lectures/w05-interaction-layout-view-complexity/index.html#linking), Ware 10 |
+| Table as a nonvisual path | Screen readers can navigate table structure cell by cell | [W11](https://giga-iv.github.io/course/lectures/w11-what-a-chart-gives/index.html#tree) |
+| 2D, no depth | The data are comparisons, so 2D is sufficient | [W04](https://giga-iv.github.io/course/lectures/w04-space-objects-2d-vs-3d-decision/index.html#rule), Ware 7–8 |
 
-### Alternatif yang tidak dipilih
+### Alternatives not selected
 
-- **Batang vertikal:** nama negara panjang (32 karakter) harus diputar atau dipotong.
-- **Batang SVG:** label tidak bisa dibungkus, dan skala viewBox membuat teks mengecil di ponsel. Batang HTML/CSS tetap linear dari baseline yang sama dan mendapat semantik daftar secara native.
-- **Klik batang untuk memilih:** akan ada dua jalur pemilihan, dan target kecil sulit diketuk. Kontrak menetapkan dropdown sebagai satu-satunya jalur.
-- **Menampilkan semua negara sebagai batang:** wilayah besar menghasilkan daftar yang sangat panjang. Top 10 ditambah tabel menjaga perbandingan utama tetap ringkas.
-- **Warna per wilayah:** Mode A tidak memakai warna identitas wilayah. Warna sudah dipakai untuk besaran pada peta.
+- **Vertical bars:** long country names (32 characters) would need rotation or truncation.
+- **SVG bars:** labels cannot wrap, and viewBox scaling makes text smaller on phones. HTML/CSS bars remain linear from a shared baseline and receive native list semantics.
+- **Click bars to select:** this would create two selection paths, and small targets are difficult to tap. The contract specifies the dropdown as the only path.
+- **Show all countries as bars:** large regions produce very long lists. Top 10 plus a table keeps the primary comparison concise.
+- **Colors by region:** Mode A does not use colors for region identity. Color already encodes magnitude on the map.
 
-### Trade-off
+### Trade-offs
 
-- **Jumlah mentah, bukan rasio per kapita.** Negara besar dan negara dengan banyak catatan akan mendominasi. Keterbatasan ini dinyatakan lewat metrik "insiden tercatat".
-- **Top 10 memotong sisanya.** Negara di bawah peringkat 10 hanya terlihat di tabel. Pemotongan ditandai dengan catatan.
-- **Jumlah batang bisa lebih dari 10** bila ada seri di batas.
-- **Teks Indonesia, sedangkan `index.html` berbahasa Inggris.** Keputusan bahasa UI masih menunggu kesepakatan tim (blocker).
+- **Raw counts rather than per-capita ratios.** Large countries and those with many records will dominate. This limitation is stated through the "recorded incidents" metric.
+- **Top 10 truncates the remainder.** Countries below rank 10 are visible only in the table. A note identifies the truncation.
+- **The bar count can exceed 10** when ties occur at the cutoff.
+- **Indonesian text while `index.html` is in English.** The UI language decision still awaits team agreement (blocker).
 
-## Bug yang ditemukan dan diperbaiki saat pengembangan
+## Bugs found and fixed during development
 
-Semua bug berikut ditemukan oleh tes pengembang, bukan studi pengguna.
+All bugs below were found through developer tests, rather than user studies.
 
-- Kolom Insiden terpotong pada lebar 360 px. Diperbaiki dengan mengubah urutan kolom (Insiden sebelum Wilayah), merapatkan padding, dan membatasi `max-height` tabel hanya di layar ≥ 768 px.
-- Pembaca layar membaca "#1Negara A44 insiden" tanpa jeda. Diperbaiki dengan pemisah spasi antar-bagian.
-- Judul wilayah tampil sebagai "Wilayah Wilayah R". Diperbaiki dengan memakai label wilayah apa adanya.
-- Nama kontrak tidak cocok dengan kode tim: `countrySummary` vs `countrySummaries`, dan root `{controlSlot, contentSlot}` vs `{controls, content}`. Disesuaikan dengan kode Dayyan dan Aditya.
-- Teks cakupan sempat memakai 12 px, di bawah minimum 14 px. Dikembalikan ke 14 px.
-- Ditemukan saat gladi integrasi: teks placeholder `index.html` tetap tampil di atas F3. Diperbaiki: `mount()` mengganti isi slot.
-- Ditemukan saat gladi integrasi: "untuk Semua wilayah pada 1993" dan caption "…, Semua wilayah, …" memakai huruf kapital di tengah kalimat. Diperbaiki: di dalam kalimat ditulis "semua wilayah".
+- The Incidents column was clipped at 360 px. Fixed by reordering columns (Incidents before Region), tightening padding, and limiting table `max-height` only on screens ≥ 768 px.
+- Screen readers read "#1Negara A44 insiden" without pauses. Fixed by adding spaces between parts.
+- The region heading appeared as "Wilayah Wilayah R". Fixed by using the region label as supplied.
+- Contract names did not match team code: `countrySummary` vs `countrySummaries`, and root `{controlSlot, contentSlot}` vs `{controls, content}`. Aligned with Dayyan’s and Aditya’s code.
+- Coverage text briefly used 12 px, below the 14 px minimum. Restored to 14 px.
+- Found during integration rehearsal: placeholder text from `index.html` remained above F3. Fixed: `mount()` replaces slot contents.
+- Found during integration rehearsal: "untuk Semua wilayah pada 1993" and the caption "…, Semua wilayah, …" used a capital letter mid-sentence. Fixed: "semua wilayah" is used within sentences.
 
-## Temuan integrasi untuk tim
+## Integration findings for the team
 
-- **Dua arti "Cakupan parsial".** Untuk periode yang memuat tahun yang tidak tercakup sumber (1993), query, F2, dan F3 menyebut A `complete` (semua tahun *tercakup* teramati), sedangkan F4 menurunkannya menjadi "Cakupan parsial" (kalender periode tidak lengkap). Negara yang sama bisa tampil "lengkap" di satu panel dan "parsial" di panel lain. Perlu satu definisi dari Dayyan, Sitti, dan Sultan. Tercatat sebagai tes `todo` di `cross-panel.test.mjs`.
-- **`<style>` scaffold di `index.html` menambah padding ganda** (body 1rem di atas padding `layout.css`) dan membatasi lebar ke 72rem. Di ponsel 360 px, lebar konten panel turun ke sekitar 247 px, dan pada lebar itu kata di tabel bisa terpotong. Tanpa scaffold, lebar konten 294 px (ponsel 360 px) atau 254 px (320 px), dan keduanya lolos tes. Usulan: Aditya menghapus scaffold `<style>`.
-- **Announcer app hanya mengumumkan pesan F1.** Perubahan negara dan `COUNTRY_CLEARED` belum diumumkan. Ini tanggung jawab `app.mjs`; F3 sengaja tidak memakai `aria-live`.
-- **F1 mengumumkan "1995–1995"** untuk satu tahun. `formatPeriod` di `core/format.mjs` sudah menghasilkan "1995".
-- **Panel F1 bertumpuk:** kartu F1 (border dan padding sendiri) berada di dalam panel kontrol `layout.css`, sehingga ada dua bingkai. Perlu disepakati dengan Fa'iz siapa yang memberi bingkai.
+- **Two meanings of "Cakupan parsial" (Partial coverage).** For a period containing a year not covered by the source (1993), the query, F2, and F3 describe A as `complete` (all *covered* years are observed), whereas F4 downgrades it to "Cakupan parsial" (an incomplete calendar period). The same country can appear "complete" in one panel and "partial" in another. Dayyan, Sitti, and Sultan need one definition. Recorded as a `todo` test in `cross-panel.test.mjs`.
+- **The scaffold `<style>` in `index.html` adds double padding** (body 1rem on top of `layout.css` padding) and limits width to 72rem. On a 360 px phone, panel content width drops to about 247 px, where table words can be clipped. Without the scaffold, content width is 294 px (360 px phone) or 254 px (320 px), both passing tests. Proposal: Aditya removes the scaffold `<style>`.
+- **The app announcer only announces F1 messages.** Country changes and `COUNTRY_CLEARED` are not yet announced. This belongs to `app.mjs`; F3 deliberately does not use `aria-live`.
+- **F1 announces "1995–1995"** for a single year. `formatPeriod` in `core/format.mjs` already produces "1995".
+- **Nested F1 panels:** the F1 card (with its own border and padding) sits inside the `layout.css` controls panel, creating two frames. Agree with Fa'iz on who supplies the frame.
 
-## Perubahan dari studi pengguna
+## Changes from user studies
 
-Belum ada. Akan diisi setelah Round 1 dengan format: tugas, bukti, diagnosis, perubahan, commit, hasil uji ulang.
+None yet. To be completed after Round 1 using: task, evidence, diagnosis, change, commit, retest result.

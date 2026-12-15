@@ -39,6 +39,11 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .picker{position:absolute;inset:0;display:flex;flex-direction:column;padding:20px 18px 16px}
 .titlebar{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .map{width:100%;display:block;margin:12px 0 8px}
+.map.is-zoomed{cursor:grab;touch-action:none}
+.map.is-dragging{cursor:grabbing}
+.map-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.map-tools button{min-width:44px;padding:6px 10px}
+.map-tools .map-help{color:var(--text-2);font-size:13px;margin-left:4px}
 .map path{stroke:#fff;stroke-width:.5;stroke-linejoin:round}
 .map .none{fill:url(#hatch)}.map .out{fill:var(--outside)}.map .zero{fill:#fff;stroke:var(--mark)}
 .map #land path:hover{stroke:var(--sel);stroke-width:1.5;stroke-dasharray:4 2}
@@ -169,6 +174,12 @@ footer{font-size:14px;color:var(--text-2);padding:20px 0 40px}
       </div>
       <p class="sr" id="yearHelp"></p>
       <p class="coverage" id="coverage"></p>
+      <div class="map-tools" role="group" aria-label="Map navigation">
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomReset">Reset map</button>
+        <span class="map-help" id="mapHelp">Zoom, then drag or use arrow keys to move.</span>
+      </div>
 
       <div class="trend">
         <div class="kicker">CHANGE OVER TIME</div>
@@ -321,7 +332,7 @@ $('list').addEventListener('keydown',e=>{
   const t=items[Math.max(0,Math.min(items.length-1,next))];
   items[i].tabIndex=-1;t.tabIndex=0;t.focus();
 });
-$('reset').addEventListener('click',()=>{stop();Object.assign(state,{start:YMIN,end:YMAX,sel:[],sort:'value',type:'all',q:''});slotOf.clear();$('sort').value='value';$('type').value='all';$('q').value='';render();announce('Everything reset: global, '+period(YMIN,YMAX)+'.')});
+$('reset').addEventListener('click',()=>{stop();zoomMap(1);Object.assign(state,{start:YMIN,end:YMAX,sel:[],sort:'value',type:'all',q:''});slotOf.clear();$('sort').value='value';$('type').value='all';$('q').value='';render();announce('Everything reset: global, '+period(YMIN,YMAX)+'.')});
 
 function toggle(key){
   const e=byKey.get(key),i=state.sel.indexOf(key);
@@ -380,6 +391,64 @@ function renderList(){
 }
 
 /* ---- Map ---- */
+const map=$('map'), mapWidth=1000, mapHeight=435;
+let mapZoom=1, mapX=0, mapY=0, drag=null;
+map.setAttribute('tabindex','0');
+map.setAttribute('aria-describedby','mapHelp');
+function updateMapView(){
+  const width=mapWidth/mapZoom,height=mapHeight/mapZoom;
+  mapX=Math.max(0,Math.min(mapWidth-width,mapX));
+  mapY=Math.max(0,Math.min(mapHeight-height,mapY));
+  map.setAttribute('viewBox',[mapX,mapY,width,height].join(' '));
+  map.classList.toggle('is-zoomed',mapZoom>1);
+  $('zoomIn').disabled=mapZoom>=8;
+  $('zoomOut').disabled=mapZoom<=1;
+  $('zoomReset').disabled=mapZoom===1;
+}
+function zoomMap(next){
+  const previous=mapZoom;
+  mapZoom=Math.max(1,Math.min(8,next));
+  mapX+=(mapWidth/previous-mapWidth/mapZoom)/2;
+  mapY+=(mapHeight/previous-mapHeight/mapZoom)/2;
+  $('tip').hidden=true;
+  updateMapView();
+}
+$('zoomIn').addEventListener('click',()=>zoomMap(mapZoom*2));
+$('zoomOut').addEventListener('click',()=>zoomMap(mapZoom/2));
+$('zoomReset').addEventListener('click',()=>zoomMap(1));
+map.addEventListener('keydown',e=>{
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!delta||mapZoom===1)return;
+  e.preventDefault();
+  mapX+=delta[0]*mapWidth/mapZoom*.15;
+  mapY+=delta[1]*mapHeight/mapZoom*.15;
+  $('tip').hidden=true;
+  updateMapView();
+});
+map.addEventListener('pointerdown',e=>{
+  if(mapZoom===1||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  map.setPointerCapture(e.pointerId);
+  map.classList.add('is-dragging');
+  $('tip').hidden=true;
+});
+map.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const bounds=map.getBoundingClientRect();
+  mapX-=(e.clientX-drag.x)*mapWidth/mapZoom/bounds.width;
+  mapY-=(e.clientY-drag.y)*mapHeight/mapZoom/bounds.height;
+  drag.x=e.clientX;drag.y=e.clientY;
+  updateMapView();
+});
+function endMapDrag(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  drag=null;
+  map.classList.remove('is-dragging');
+}
+map.addEventListener('pointerup',endMapDrag);
+map.addEventListener('pointercancel',endMapDrag);
+map.addEventListener('lostpointercapture',endMapDrag);
+updateMapView();
 const paths=[...$('land').querySelectorAll('path')];
 function renderMap(){
   const sel=selectedList(),regs=new Set(sel.filter(e=>e.key.startsWith('r:')).map(e=>e.id)),cr=rankMap(countries);
@@ -398,7 +467,7 @@ let info=null,tipTimer=null;
 /* 'Outside region' grey only applies when a region is selected; individually selected countries are never greyed */
 function isOutside(c,regs){return regs.size>0&&!regs.has(c.regionId)&&!state.sel.includes(c.key)}
 $('land').addEventListener('pointermove',e=>{
-  const p=e.target.closest('path');if(!p||e.pointerType==='touch')return;
+  const p=e.target.closest('path');if(!p||e.pointerType==='touch'||drag)return;
   const c=byGeo.get(p.dataset.id),t=$('tip');
   if(!c){t.innerHTML='<b>'+esc(p.dataset.id)+'</b><br>Not in the GTD data';}
   else{const v=total(c),rk=info.map.get(c.key),outside=isOutside(c,new Set(selectedList().filter(e=>e.key.startsWith('r:')).map(e=>e.id)));

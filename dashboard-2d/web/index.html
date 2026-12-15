@@ -5,10 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Global Incident Explorer</title>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./features/time-coverage/style.css">
   <style>
     /* Scaffold layout only; final design tokens and styles will follow. */
     body { max-width: 72rem; margin: 1rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
     .overview-panels { display: grid; gap: 1rem; }
+    .app-status--announcer {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
     @media (min-width: 48rem) {
       .overview-panels { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
     }
@@ -24,11 +34,12 @@
   </header>
 
   <main id="dashboard-main" tabindex="-1">
-    <p id="app-status" role="status">This is a dashboard scaffold. Controls, panel content, and data are not yet available.</p>
+    <p id="app-status" role="status">Loading dashboard data…</p>
 
     <section aria-labelledby="controls-heading">
       <h2 id="controls-heading">Analysis controls</h2>
-      <div id="f1-controls"><p>The year range, data coverage, and reset options are not yet available.</p></div>
+      <div id="f1-controls" lang="id" tabindex="-1"></div>
+      <button id="retry-data" type="button" hidden>Retry loading data</button>
       <div id="f2-controls"><p>The region selector is not yet available.</p></div>
       <div id="f3-controls"><p>The country selector is not yet available.</p></div>
     </section>

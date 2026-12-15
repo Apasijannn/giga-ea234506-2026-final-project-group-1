@@ -1,6 +1,6 @@
 .time-coverage {
   --coverage-ink: var(--color-text, oklch(0.28 0.045 260));
-  --coverage-muted: var(--color-text-muted, oklch(0.44 0.043 254));
+  --coverage-muted: var(--color-text-secondary, oklch(0.44 0.043 254));
   --coverage-surface: var(--color-surface, oklch(1 0 0));
   --coverage-border: var(--color-border, oklch(0.82 0.024 254));
   --coverage-accent: var(--color-accent, oklch(0.47 0.158 259));

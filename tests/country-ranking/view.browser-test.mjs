@@ -7,6 +7,7 @@ import {
   SUMMARY_R_FULL,
   SUMMARY_ALL_1992,
   SUMMARY_ALL_1993,
+  SUMMARY_ALL_FULL,
 } from './snapshots.mjs';
 
 const sandbox = document.getElementById('sandbox');
@@ -18,16 +19,17 @@ function setup() {
   const contentSlot = document.createElement('div');
   sandbox.append(controlSlot, contentSlot);
   const actions = [];
-  const view = mount({ controlSlot, contentSlot }, (action) => actions.push(action));
+  // Bentuk root mengikuti app.mjs: roots.f3 = { controls, content }
+  const view = mount({ controls: controlSlot, content: contentSlot }, (action) => actions.push(action));
   return { controlSlot, contentSlot, view, actions };
 }
 
 const modelR = (state = {}) =>
-  deriveModel(makeSnapshot({ state: { regionId: 'R', ...state }, countrySummary: SUMMARY_R_FULL }));
+  deriveModel(makeSnapshot({ state: { regionId: 'R', ...state }, countrySummaries: SUMMARY_R_FULL }));
 
 function largeModel(state = {}) {
-  const { countries, countrySummary, regions } = makeLargeRegion();
-  return deriveModel(makeSnapshot({ state: { regionId: 'L', ...state }, countries, countrySummary, regions }));
+  const { countries, countrySummaries, regions } = makeLargeRegion();
+  return deriveModel(makeSnapshot({ state: { regionId: 'L', ...state }, countries, countrySummaries, regions }));
 }
 
 const barRows = (slot) => [...slot.querySelectorAll('.f3-bars > li.f3-bar-row')];
@@ -96,10 +98,11 @@ test('batang: peringkat, nama, nilai dan panjang dari nol', () => {
   assertEqual(rows[1].querySelector('.f3-bar').style.width, '45.45%');
 });
 
-test('judul panel dan subjudul periode', () => {
+test('judul dinamis memakai h3 (h2 panel ada di index.html) dan subjudul periode', () => {
   const { contentSlot, view } = setup();
   view.render(modelR());
-  assertEqual(text(contentSlot.querySelector('h2')), 'Peringkat di R');
+  assertEqual(contentSlot.querySelectorAll('h2').length, 0, 'no h2');
+  assertEqual(text(contentSlot.querySelector('h3')), 'Peringkat di Wilayah R');
   assertTrue(text(contentSlot.querySelector('.f3-sub')).includes('1992–1995'), 'periode');
 });
 
@@ -145,7 +148,7 @@ test('tanpa pemotongan: catatan disembunyikan', () => {
 test('tabel lengkap: ringkasan, caption, header, dan semua baris', () => {
   const { contentSlot, view } = setup();
   view.render(largeModel());
-  assertEqual(text(contentSlot.querySelector('details > summary')), 'Semua negara di L');
+  assertEqual(text(contentSlot.querySelector('details > summary')), 'Semua negara di Wilayah L');
   assertEqual(text(contentSlot.querySelector('caption')), 'Insiden tercatat dan peringkat per negara, Wilayah L, 1992–1995');
   const heads = [...contentSlot.querySelectorAll('thead th')].map((th) => [text(th), th.getAttribute('scope')]);
   assertEqual(heads, [['Peringkat', 'col'], ['Negara', 'col'], ['Insiden', 'col'], ['Wilayah', 'col']]);
@@ -155,10 +158,10 @@ test('tabel lengkap: ringkasan, caption, header, dan semua baris', () => {
 
 test('baris tidak tersedia di tabel menulis status, bukan angka', () => {
   const { contentSlot, view } = setup();
-  view.render(deriveModel(makeSnapshot({ state: { startYear: 1992, endYear: 1992 }, countrySummary: SUMMARY_ALL_1992 })));
+  view.render(deriveModel(makeSnapshot({ state: { startYear: 1992, endYear: 1992 }, countrySummaries: SUMMARY_ALL_1992 })));
   const last = [...contentSlot.querySelectorAll('tbody tr')].at(-1);
   const cells = [...last.children].map(text);
-  assertEqual(cells, ['Tanpa peringkat', 'Negara C', 'Tidak tersedia', 'S']);
+  assertEqual(cells, ['Tanpa peringkat', 'Negara C', 'Tidak tersedia', 'Wilayah S']);
 });
 
 test('baris tabel negara terpilih ditandai', () => {
@@ -182,7 +185,7 @@ test('status buka/tutup tabel bertahan antar-render', () => {
 test('pemberitahuan negara tampil bila ada dan hilang bila tidak', () => {
   const { contentSlot, view } = setup();
   view.render(deriveModel(makeSnapshot({
-    state: { startYear: 1992, endYear: 1992, countryId: 'C' }, countrySummary: SUMMARY_ALL_1992,
+    state: { startYear: 1992, endYear: 1992, countryId: 'C' }, countrySummaries: SUMMARY_ALL_1992,
   })));
   const notice = contentSlot.querySelector('.f3-notice');
   assertTrue(visible(notice), 'visible');
@@ -193,17 +196,17 @@ test('pemberitahuan negara tampil bila ada dan hilang bila tidak', () => {
 
 test('ranking kosong: pesan tampil, tidak ada batang, tabel tetap ada', () => {
   const { contentSlot, view } = setup();
-  view.render(deriveModel(makeSnapshot({ state: { startYear: 1993, endYear: 1993 }, countrySummary: SUMMARY_ALL_1993 })));
+  view.render(deriveModel(makeSnapshot({ state: { startYear: 1993, endYear: 1993 }, countrySummaries: SUMMARY_ALL_1993 })));
   assertEqual(barRows(contentSlot).length, 0, 'bars');
   assertTrue(visible(contentSlot.querySelector('.f3-message')), 'message');
-  assertEqual(text(contentSlot.querySelector('.f3-message')), 'Tidak ada data teramati untuk Semua wilayah pada 1993.');
+  assertEqual(text(contentSlot.querySelector('.f3-message')), 'Tidak ada data teramati untuk semua wilayah pada 1993.');
   assertTrue(visible(contentSlot.querySelector('details')), 'table');
 });
 
 test('error setelah data tampil: angka lama hilang, dropdown nonaktif', () => {
   const { controlSlot, contentSlot, view } = setup();
   view.render(modelR({ countryId: 'A' }));
-  view.render(deriveModel(makeSnapshot({ loadState: 'error', countrySummary: SUMMARY_R_FULL })));
+  view.render(deriveModel(makeSnapshot({ loadState: 'error', countrySummaries: SUMMARY_R_FULL })));
   assertEqual(barRows(contentSlot).length, 0, 'bars');
   assertTrue(!text(contentSlot).includes('44'), 'no stale number');
   assertTrue(!visible(contentSlot.querySelector('details')), 'table hidden');
@@ -213,7 +216,7 @@ test('error setelah data tampil: angka lama hilang, dropdown nonaktif', () => {
 
 test('loading: dropdown nonaktif dan pesan memuat', () => {
   const { controlSlot, contentSlot, view } = setup();
-  view.render(deriveModel(makeSnapshot({ loadState: 'loading', countrySummary: [] })));
+  view.render(deriveModel(makeSnapshot({ loadState: 'loading', countrySummaries: [] })));
   assertEqual(controlSlot.querySelector('select').disabled, true);
   assertEqual(text(contentSlot.querySelector('.f3-message')), 'Memuat data…');
 });
@@ -230,7 +233,7 @@ test('nama panjang ditampilkan utuh tanpa elipsis teks', () => {
   const snapshot = makeSnapshot({
     countries: [{ countryId: 'CD', label: longName, regionId: 'R', geometryId: null }],
     state: { regionId: 'R' },
-    countrySummary: [{ countryId: 'CD', label: longName, regionId: 'R', total: 5, rank: 1 }],
+    countrySummaries: [{ countryId: 'CD', label: longName, regionId: 'R', total: 5, rank: 1 }],
   });
   view.render(deriveModel(snapshot));
   assertEqual(text(barRows(contentSlot)[0].querySelector('.f3-name')), longName);
@@ -251,12 +254,12 @@ test('destroy mengosongkan slot dan melepas listener', () => {
 test('tabel muat di area konten ponsel 360 px (312 px) tanpa gulir horizontal', () => {
   const { contentSlot, view } = setup();
   sandbox.style.width = '312px';
-  const { countries, countrySummary, regions } = makeLargeRegion();
+  const { countries, countrySummaries, regions } = makeLargeRegion();
   const longName = 'Democratic Republic of the Congo';
   countries[13] = { ...countries[13], label: longName };
-  countrySummary[13] = { ...countrySummary[13], label: longName };
+  countrySummaries[13] = { ...countrySummaries[13], label: longName };
   view.render(deriveModel(makeSnapshot({
-    state: { regionId: 'L', countryId: 'L14' }, countries, countrySummary, regions,
+    state: { regionId: 'L', countryId: 'L14' }, countries, countrySummaries, regions,
   })));
   contentSlot.querySelector('details').open = true;
   const scroller = contentSlot.querySelector('.f3-table-scroll');
@@ -269,6 +272,78 @@ test('teks item batang untuk pembaca layar dipisah spasi (tidak "A44")', () => {
   const { contentSlot, view } = setup();
   view.render(modelR({ countryId: 'A' }));
   assertEqual(barRows(contentSlot)[0].textContent, '#1 Negara A 44 insiden Dipilih');
+});
+
+test('cakupan parsial tampil di batang dan di sel Insiden tabel', () => {
+  const { contentSlot, view } = setup();
+  view.render(deriveModel(makeSnapshot({ countrySummaries: SUMMARY_ALL_FULL })));
+  const c = barRows(contentSlot)[2];
+  assertEqual(text(c.querySelector('.f3-coverage')), 'Cakupan parsial');
+  assertEqual(barRows(contentSlot)[0].querySelector('.f3-coverage'), null, 'complete: no marker');
+  const cells = [...contentSlot.querySelectorAll('tbody tr')[2].children].map(text);
+  assertEqual(cells, ['#3', 'Negara C', '10 Cakupan parsial', 'Wilayah S']);
+});
+
+test('mount mengganti teks placeholder yang sudah ada di slot (index.html)', () => {
+  sandbox.replaceChildren();
+  const controls = document.createElement('div');
+  const content = document.createElement('div');
+  controls.innerHTML = '<p>The country selector is not yet available.</p>';
+  content.innerHTML = '<p>The country rankings and table are not yet available.</p>';
+  sandbox.append(controls, content);
+  const view = mount({ controls, content }, () => {});
+  view.render(modelR());
+  assertTrue(!/not yet available/.test(controls.textContent), `kontrol: "${text(controls)}"`);
+  assertTrue(!/not yet available/.test(content.textContent), 'konten masih memuat placeholder');
+  view.destroy();
+});
+
+/** Jumlah baris visual yang dipakai satu kata di dalam elemen (1 = tidak terpotong). */
+function lineBoxesOfWord(element, word) {
+  const node = [...element.childNodes].find((n) => n.nodeType === 3 && n.data.includes(word))
+    ?? element.firstChild;
+  const start = node.data.indexOf(word);
+  const range = node.ownerDocument.createRange();
+  range.setStart(node, start);
+  range.setEnd(node, start + word.length);
+  return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+}
+
+/**
+ * Pengaman regresi (bukan tes TDD: lulus sejak sebelum perubahan apa pun).
+ * Viewport ponsel sungguhan lewat iframe 320 px (acuan reflow WCAG 1.4.10), supaya media query
+ * F3 untuk layar <= 480 px ikut berlaku. Lebar konten 254 px = 320 - padding main dan panel
+ * dari layout.css (2 x 16 + 2 x 16 + 2 x 1 border). Di bawah ~250 px (mis. bila <style> scaffold
+ * index.html menambah padding) kata bisa terpotong; penyebabnya padding ganda, bukan CSS F3.
+ */
+async function mountInPhoneFrame(model) {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'width:320px;height:900px;border:0';
+  sandbox.append(frame);
+  const base = new URL('../../dashboard-2d/web/', import.meta.url).href;
+  frame.srcdoc = `<!DOCTYPE html><html lang="id"><head>
+    <link rel="stylesheet" href="${base}styles/tokens.css">
+    <link rel="stylesheet" href="${base}features/country-ranking/style.css">
+    </head><body style="margin:0"><div id="c" style="width:254px"></div><div id="k"></div></body></html>`;
+  await new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
+  const doc = frame.contentDocument;
+  const content = doc.getElementById('c');
+  const view = mount({ controls: doc.getElementById('k'), content }, () => {});
+  view.render(model);
+  content.querySelector('details').open = true;
+  return { frame, content };
+}
+
+test('ponsel 320 px: catatan cakupan di tabel tidak terpotong di tengah kata dan tabel muat', async () => {
+  const { frame, content } = await mountInPhoneFrame(
+    deriveModel(makeSnapshot({ countrySummaries: SUMMARY_ALL_FULL })));
+  const note = content.querySelectorAll('tbody tr')[2].querySelector('.f3-coverage');
+  const lines = ['Cakupan', 'parsial'].map((word) => lineBoxesOfWord(note, word));
+  const scroller = content.querySelector('.f3-table-scroll');
+  const overflow = scroller.scrollWidth - scroller.clientWidth;
+  frame.remove();
+  assertEqual(lines, [1, 1], 'baris per kata');
+  assertTrue(overflow <= 0, `overflow ${overflow}px`);
 });
 
 run(document.getElementById('results'));

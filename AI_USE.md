@@ -2,8 +2,8 @@
 
 ### Fa’iz Akbar Hizbullah
 
-- **What I used an AI assistant for:** [Name the tool and describe the tasks it helped with.]
-- **One thing I disagreed with it about, and what I did instead:** [Describe an actual suggestion you revised or rejected and explain your decision.]
+- **What I used an AI assistant for:** I used Codex to help inspect and aggregate the Global Terrorism Database (GTD) data, implement and integrate the F1 time-coverage controls, and check the dashboard against the original local data. It also helped me refine the dashboard interface and interactions, including map zoom, country selection, hover details, the year-range slider, and incident totals. I used it to run relevant automated tests and inspect the interface in a browser.
+- **One thing I disagreed with it about, and what I did instead:** The assistant added a coverage calendar alongside the year-selection controls. I thought the calendar made the interface unnecessarily busy because users could already choose a period with the existing controls. I asked the assistant to remove it and keep the simpler period-selection interface.
 
 ### Muhammad Dayyan Ghazanfar Latief
 

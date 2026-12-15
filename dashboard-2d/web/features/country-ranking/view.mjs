@@ -2,9 +2,10 @@
  * F3: tampilan dropdown Negara, batang peringkat, dan tabel lengkap.
  * Pemilik: Sultan.
  *
- * ASUMSI KONTRAK (menunggu konfirmasi Aditya):
- *   mount(root, dispatch) dengan root = { controlSlot, contentSlot }
+ * Kontrak (app.mjs dan core/store.mjs):
+ *   mount(root, dispatch) dengan root = roots.f3 = { controls: #f3-controls, content: #f3-content }
  *   aksi: { type: 'SET_COUNTRY', countryId: string|null }
+ *   #f3-content berada di dalam <section> index.html yang sudah punya <h2>; judul dinamis F3 memakai <h3>.
  *
  * Aturan:
  * - Hanya dropdown yang mengirim aksi. Batang dan baris tabel bukan tombol.
@@ -21,7 +22,7 @@ export function countryActionFromValue(value) {
 }
 
 export function mount(root, dispatch) {
-  const { controlSlot, contentSlot } = root;
+  const { controls: controlSlot, content: contentSlot } = root;
   const doc = contentSlot.ownerDocument;
   const uid = `f3-${++instanceCount}`;
   const el = (tag, props = {}, children = []) => {
@@ -42,7 +43,7 @@ export function mount(root, dispatch) {
   controlSlot.append(control);
 
   // --- Slot isi ---
-  const heading = el('h2', { id: `${uid}-heading`, className: 'f3-heading' });
+  const heading = el('h3', { id: `${uid}-heading`, className: 'f3-heading' });
   const sub = el('p', { className: 'f3-sub' });
   const notice = el('p', { className: 'f3-notice', hidden: true });
   const message = el('p', { className: 'f3-message', hidden: true });
@@ -66,9 +67,9 @@ export function mount(root, dispatch) {
     el('div', { className: 'f3-table-scroll' }, [table]),
   ]);
 
-  const section = el('section', { className: 'f3' }, [heading, sub, notice, message, bars, cutoff, details]);
-  section.setAttribute('aria-labelledby', heading.id);
-  contentSlot.append(section);
+  // div, bukan section: landmark panel sudah disediakan <section> di index.html.
+  const panel = el('div', { className: 'f3' }, [heading, sub, notice, message, bars, cutoff, details]);
+  contentSlot.append(panel);
 
   function headerCell(label, className = '') {
     const th = el('th', { textContent: label, className });
@@ -93,10 +94,15 @@ export function mount(root, dispatch) {
       el('span', { className: 'visually-hidden', textContent: 'insiden' }),
     ];
     if (row.isSelected) children.push(selectedTag());
+    if (row.coverageText) children.push(coverageNote(row.coverageText));
     // Spasi antar-elemen agar pembaca layar tidak menggabungkan "Negara A" dan "44".
     // Spasi kosong di dalam grid CSS tidak dirender.
     const spaced = children.flatMap((child, i) => (i === 0 || child === track ? [child] : [' ', child]));
     return el('li', { className: `f3-bar-row${row.isSelected ? ' is-selected' : ''}` }, spaced);
+  }
+
+  function coverageNote(textValue) {
+    return el('span', { className: 'f3-coverage', textContent: textValue });
   }
 
   function gapItem() {
@@ -112,7 +118,9 @@ export function mount(root, dispatch) {
     return el('tr', { className: row.isSelected ? 'is-selected' : '' }, [
       el('td', { textContent: row.rankText }),
       name,
-      el('td', { className: 'num', textContent: row.valueText }),
+      el('td', { className: 'num' }, row.coverageText
+        ? [row.valueText, ' ', coverageNote(row.coverageText)]
+        : [row.valueText]),
       el('td', { textContent: row.regionLabel ?? '' }),
     ]);
   }

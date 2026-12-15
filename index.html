@@ -405,17 +405,27 @@ function updateMapView(){
   $('zoomOut').disabled=mapZoom<=1;
   $('zoomReset').disabled=mapZoom===1;
 }
-function zoomMap(next){
+function zoomMap(next,anchorX=.5,anchorY=.5){
   const previous=mapZoom;
   mapZoom=Math.max(1,Math.min(8,next));
-  mapX+=(mapWidth/previous-mapWidth/mapZoom)/2;
-  mapY+=(mapHeight/previous-mapHeight/mapZoom)/2;
+  mapX+=(mapWidth/previous-mapWidth/mapZoom)*anchorX;
+  mapY+=(mapHeight/previous-mapHeight/mapZoom)*anchorY;
   $('tip').hidden=true;
   updateMapView();
 }
 $('zoomIn').addEventListener('click',()=>zoomMap(mapZoom*2));
 $('zoomOut').addEventListener('click',()=>zoomMap(mapZoom/2));
 $('zoomReset').addEventListener('click',()=>zoomMap(1));
+map.addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY)return;
+  const next=Math.max(1,Math.min(8,mapZoom*(e.deltaY<0?1.25:1/1.25)));
+  if(next===mapZoom)return;
+  e.preventDefault();
+  const bounds=map.getBoundingClientRect();
+  const anchorX=Math.max(0,Math.min(1,(e.clientX-bounds.left)/bounds.width));
+  const anchorY=Math.max(0,Math.min(1,(e.clientY-bounds.top)/bounds.height));
+  zoomMap(next,anchorX,anchorY);
+},{passive:false});
 map.addEventListener('keydown',e=>{
   const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(!delta||mapZoom===1)return;

@@ -66,9 +66,10 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 
 /* Year range slider (two thumbs) */
 .time{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;margin:14px 0 4px}
-.play{width:44px;padding:0;display:grid;place-items:center;border-radius:3px}
+.play{width:44px;padding:0;display:grid;place-items:center;border-radius:6px}
 .play svg{width:14px;height:14px;fill:var(--text)}
-.time .yearbox{font:inherit;font-weight:700;color:inherit;width:5.2em;min-height:44px;padding:8px 6px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:3px;-moz-appearance:textfield}
+.play[aria-pressed=false] svg path{stroke:var(--text);stroke-width:1;stroke-linejoin:round}
+.time .yearbox{font:inherit;font-weight:700;color:inherit;width:5.2em;min-height:44px;padding:8px 6px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:6px;-moz-appearance:textfield}
 .time .yearbox::-webkit-inner-spin-button,.time .yearbox::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .time .yearbox[aria-invalid=true]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
 .range{position:relative;height:44px}
@@ -96,13 +97,13 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 
 /* Side list: every region and country, scrollable */
 .picker h3{font-size:13px;letter-spacing:1.4px;color:var(--text-2)}
-.picker input[type=search]{width:100%}
+.picker input[type=search]{width:100%;border-radius:6px}
 .control-icon{position:relative;display:block;min-width:0}
 .control-icon svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text-2);pointer-events:none}
 .control-icon input,.control-icon select{padding-left:38px}
 .search-control{margin-top:10px}
 .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
-.pickrow select{width:100%;font-size:15px}
+.pickrow select{width:100%;font-size:15px;border-radius:6px}
 .list{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--rule);overscroll-behavior:contain}
 .sect{position:sticky;top:0;z-index:1;background:#F1F4F8;font-size:13px;letter-spacing:1px;font-weight:700;color:var(--text-2);padding:6px 8px;margin:0;border-bottom:1px solid var(--rule)}
 .item{position:relative;display:grid;grid-template-columns:2.6em 1fr auto;grid-template-areas:"rk nm vl" ". bar bar";align-items:center;gap:2px 8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:#fff;padding:7px 8px;min-height:44px;font-size:15px}
@@ -121,7 +122,7 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .plot .lbl{font-size:17px;fill:var(--text)}
 .listbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
 .sel-note{font-size:13px;color:var(--text-2);margin:0;flex:1;min-width:0}
-.listbar button{flex:none;color:var(--accent);font-weight:600;padding:8px 14px}
+.listbar button{flex:none;color:var(--accent);font-weight:600;padding:8px 14px;border-radius:6px}
 .empty{padding:14px 8px;color:var(--text-2);font-size:14px}
 .scale-note{font-size:13px;color:var(--text-2);margin-top:6px}
 

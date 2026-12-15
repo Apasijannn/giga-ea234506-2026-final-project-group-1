@@ -1,42 +1,48 @@
 # Global Incident Explorer
 
-Final Project EA234506 Visualisasi Informasi, Group 1 (BANGKUBEHIND), Track D (Dashboard).
+EA234506 Information Visualization Final Project, Group 1 (BANGKUBEHIND), Track D (Dashboard).
 
-Dashboard web 2D satu halaman untuk menjelajahi jumlah insiden tercatat menurut wilayah, negara, dan tahun.
+A single-page 2D web dashboard for exploring recorded incident counts by region, country, and year.
 
-> **Status:** tahap awal. Belum ada build yang bisa dijalankan.
+> **Status:** The Mode A scaffold runs locally. Interactive features and data are not yet available.
 
-## Fitur dan tim
+## Features and team
 
-| Fitur | PIC | Branch |
+| Feature | Owner | Branch |
 |---|---|---|
-| F1: Periode dan cakupan data | Fa'iz ([@paibull](https://github.com/paibull)) | `fp/01-time-coverage` |
-| F2: Peta dunia, hover, dan wilayah | Dayyan ([@Apasijannn](https://github.com/Apasijannn)) | `fp/02-regional-explorer` |
-| F3: Dropdown, peringkat, dan tabel negara | Sultan ([@sultanhamdi](https://github.com/sultanhamdi)) | `fp/03-country-ranking` |
-| F4: Ringkasan negara dan tabel tahunan | Sitti ([@Penelo-page](https://github.com/Penelo-page)) | `fp/04-data-inspector` |
-| F5: Tren dan perubahan antartahun | Aditya ([@JustDitz](https://github.com/JustDitz)) | `fp/05-temporal-analysis` |
+| F1: Year range and data coverage | Fa'iz ([@paibull](https://github.com/paibull)) | `fp/01-time-coverage` |
+| F2: World map, hover previews, and region selection | Dayyan ([@Apasijannn](https://github.com/Apasijannn)) | `fp/02-regional-explorer` |
+| F3: Country selector, rankings, and country table | Sultan ([@sultanhamdi](https://github.com/sultanhamdi)) | `fp/03-country-ranking` |
+| F4: Country summary and annual data table | Sitti ([@Penelo-page](https://github.com/Penelo-page)) | `fp/04-data-inspector` |
+| F5: Annual trends and change over time | Muhammad Aditya Nugraha ([@JustDitz](https://github.com/JustDitz)) | `Adit` |
 
-## Teknologi
+## Technology
 
-HTML, CSS, SVG, dan JavaScript ES modules. Python dipakai untuk praproses data.
+HTML, CSS, SVG, and JavaScript ES modules. Python is used for data preprocessing.
 
-## Rencana struktur
+## Planned repository structure
 
 ```text
-dashboard-2d/web/   aplikasi web
-tools/              exporter data
-data/               dokumentasi sumber data
-tests/              tes dan data sintetis
-docs/               catatan fitur dan keputusan desain
-evaluation/         protokol dan hasil studi pengguna
+dashboard-2d/web/   web application
+tools/              data export scripts
+data/               data source documentation
+tests/              tests and synthetic fixtures
+docs/               feature notes and design decisions
+evaluation/         user study protocol and results
 ```
 
 ## Data
 
-Sumber: [Global Terrorism Database (GTD)](https://www.start.umd.edu/gtd), START, University of Maryland.
+Planned source: [Global Terrorism Database (GTD)](https://www.start.umd.edu/gtd), START, University of Maryland.
 
-Dashboard hanya memakai data agregat. Jangan commit data mentah GTD atau identitas peserta studi. Data sintetis hanya untuk pengembangan dan pengujian.
+The dashboard uses only aggregate data. Do not commit raw GTD data or information that identifies study participants. Synthetic data is for development and testing only.
 
-## Menjalankan
+## Run locally
 
-Instruksi dan versi tool akan ditambahkan setelah build pertama tersedia.
+From the repository root, run this command with Python 3:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory dashboard-2d/web
+```
+
+Open `http://127.0.0.1:8000/` in a browser. Press `Ctrl+C` to stop the server.

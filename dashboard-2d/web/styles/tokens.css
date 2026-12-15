@@ -1,0 +1,87 @@
+/*
+ * tokens.css: token desain bersama Global Incident Explorer.
+ * Pemilik: Sultan (Encoding Lead). Ubah nama token hanya setelah dibahas dengan pemakainya.
+ * Alasan dan hasil ukur kontras: docs/encoding-decisions.md.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Permukaan dan teks */
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-text: #172B4D;            /* 14,10:1 di permukaan, 13,14:1 di latar */
+  --color-text-secondary: #43566F;  /*  7,50:1 di permukaan,  6,99:1 di latar */
+  --color-border: #C2CAD5;
+
+  /* Interaksi */
+  --color-accent: #1556B0;          /* fokus, teks "Dipilih"; 7,02:1 di permukaan */
+  --focus-ring: 3px solid var(--color-accent);
+  --focus-offset: 2px;
+
+  /* Mark netral (batang peringkat, titik tren) */
+  --color-mark: #7186A3;            /* 3,72:1 di permukaan (non-teks, >= 3:1) */
+
+  /*
+   * Penanda pilihan: garis gelap + halo putih.
+   * Bukan --color-accent: aksen hanya 1,89:1 di atas --color-mark dan 1,50:1 di atas kelas 5.
+   */
+  --selection-stroke: #172B4D;      /* 3,79:1 di atas --color-mark, 6,86:1 di atas kelas 1 */
+  --selection-halo: #FFFFFF;        /* 10,57:1 di atas kelas 5 */
+  --selection-stroke-width: 2px;
+  --selection-halo-width: 4px;      /* digambar di bawah stroke */
+
+  /* Pratinjau hover (peta): beda gaya dari pilihan */
+  --hover-stroke: #172B4D;
+  --hover-stroke-width: 1.5px;
+  --hover-stroke-dasharray: 4 2;
+
+  /*
+   * Choropleth: lima kelas positif, satu hue biru, muda ke gelap.
+   * Lolos validator ordinal (monoton, beda L >= 0,06, ujung muda 2,06:1, sebaran hue 7 derajat).
+   * Ambang numerik kelas berasal dari metadata versi data, bukan dari file ini.
+   */
+  --choropleth-1: #84B9F3;
+  --choropleth-2: #519CED;
+  --choropleth-3: #257DE0;
+  --choropleth-4: #1B64BE;
+  --choropleth-5: #0E3D7E;
+
+  /* Status khusus peta: selalu disertai teks di legenda */
+  --map-zero-fill: #FFFFFF;          /* nol terverifikasi */
+  --map-zero-stroke: #7186A3;        /* tepi agar putih tetap terlihat */
+  --map-unavailable-fill: #FFFFFF;   /* data tidak tersedia: dasar arsiran */
+  --map-unavailable-hatch: #7186A3;  /* garis arsiran 45 derajat */
+  --map-outside-fill: #D3D9E1;       /* luar wilayah: abu-abu polos, 1,42:1 vs putih */
+  --map-country-stroke: #FFFFFF;
+  --map-country-stroke-width: 0.5px;
+
+  /* Tipografi */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-body: 16px;
+  --font-size-label: 14px;
+  --font-size-heading: 20px;
+  --font-size-title: 24px;
+  --line-height-body: 1.5;
+  --font-weight-regular: 400;
+  --font-weight-bold: 600;
+
+  /* Jarak */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+
+  /* Bentuk */
+  --radius-panel: 8px;
+  --radius-mark: 2px;
+}
+
+/* Mode kontras tinggi sistem: pertahankan batas dan fokus */
+@media (forced-colors: active) {
+  :root {
+    --focus-ring: 3px solid Highlight;
+    --selection-stroke: CanvasText;
+    --selection-halo: Canvas;
+  }
+}

@@ -1,4 +1,4 @@
-# Catatan lokal agen AI (tidak dibagikan)
+# Local AI agent files (not shared)
 AGENTS.md
 CLAUDE.md
 .claude/
@@ -12,16 +12,20 @@ __pycache__/
 .venv/
 venv/
 
-# Unduhan GTD dan hasil yang belum boleh dipublikasikan
+# Private GTD data and unpublished exports
 /data/private/
 
-# Rahasia dan lingkungan
+# Secrets and environment files
 .env
 .env.*
+README.md
 
-# Sistem operasi dan editor
+# Operating system and editor files
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Artefak Playwright (tes browser lokal)
+.playwright-mcp/

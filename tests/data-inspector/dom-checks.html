@@ -1,0 +1,4 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Pemeriksaan DOM F4</title><h1>Pemeriksaan perilaku DOM F4</h1><p>Bukan pengujian screen reader atau studi pengguna.</p><pre id="results">Menjalankan…</pre><script type="module">
+import {runDOMChecks} from './dom-checks.mjs';
+const results=runDOMChecks(window);document.querySelector('#results').textContent=results.map(r=>`${r.pass?'LULUS':'GAGAL'}: ${r.name}${r.error?' — '+r.error:''}`).join('\n');
+</script></html>

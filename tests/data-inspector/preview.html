@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview pengembangan F4 — Sitti</title>
+<link rel="stylesheet" href="../../dashboard-2d/web/features/data-inspector/style.css">
+<style>
+body{margin:0;background:#f5f7fa;color:#172b4d;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header{margin-bottom:24px}.dev{border:1px dashed #7186a3;padding:16px;margin:16px 0}select,button{font:inherit;padding:8px;min-height:44px}label{display:block;margin-top:8px}:focus-visible{outline:3px solid #1556b0;outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<main><header><p>PREVIEW PENGEMBANGAN · DATA SINTETIS</p><h1>F4 · Data Inspector</h1><p>Komponen untuk dashboard bersama. Angka A/B/C berasal dari fixture MD, bukan statistik GTD.</p></header>
+<div class="dev"><strong>Kontrol pengujian — bukan kontrol produk</strong>
+<label for="scenario">Snapshot konteks</label><select id="scenario"><option value="A">Negara A · R</option><option value="B">Negara B · R</option><option value="C">Negara C · S</option><option value="R">Semua negara · R</option><option value="global">Global</option></select>
+<label for="load">Status pengujian</label><select id="load"><option value="ready">Siap</option><option value="loading">Memuat</option><option value="error">Gagal muat</option><option value="empty">Tidak ada hasil</option></select>
+<button id="external" type="button">Simulasi aksi F5: pilih 1993</button> <button id="reset" type="button">Simulasi Reset</button>
+<p id="log">Belum ada aksi.</p></div>
+<div id="root"></div><p id="status" class="sr-only"></p>
+<p>Preview ini tidak memuat F1/F2/F3/F5 dan tidak membuktikan integrasi dashboard atau hasil evaluasi pengguna.</p>
+</main><script type="module" src="./preview.mjs"></script></html>

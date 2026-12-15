@@ -2,7 +2,7 @@
 
 **Proyek:** Global Incident Explorer — BANGKUBEHIND  
 **Koordinator:** Sitti Aminah  
-**Versi protokol:** 0.1-draft  
+**Versi protokol:** 0.2-draft
 **Status:** persiapan Round 1
 
 ## Tujuan
@@ -15,16 +15,24 @@ Rancangan mengikuti pembagian tugas evaluasi dalam dokumen wireframe tim: Round 
 
 | Komponen | Status |
 |---|---|
-| Build Round 1 | Belum ditetapkan. Commit `22139cf` disampaikan Build Lead sebagai kandidat; pengujiannya masih menggunakan data sintetis. |
-| URL atau lokasi build | Belum dikonfirmasi oleh Build Lead. |
-| Versi dan checksum data asli | Menunggu konfirmasi Data PIC. |
-| Negara, wilayah, dan tahun pada tugas | Ditetapkan setelah data diverifikasi. |
-| Kunci jawaban | Menunggu hitungan independen dari Data PIC. |
-| Versi tugas | Ditetapkan setelah pilot. |
+| Build Round 1 | Belum dikunci untuk R1. Build Lead mengarahkan pilot ke `2c047285a9303ce321fb47c6acb94c4e9c58194b`; hasil pilot dan konfirmasi akhir masih diperlukan. |
+| URL atau lokasi build | Pilot: server lokal dari checkout commit `2c04728`. Port/alamat aktual dicatat saat sesi; URL resmi R1 belum dikonfirmasi. |
+| Versi dan checksum data asli | Data PIC menyebut GTD START-UMD/gtd v3, July 2018 Release. Agregat tersedia pada commit pilot. SHA-256 aset dashboard.json pada commit tersebut: `8737e56c41f48fee154a73e693a165b76f0101713732f5c7938238c8e2f3693c`. Konfirmasi aset yang sama digunakan pada build R1. |
+| Negara, wilayah, dan tahun pada tugas | Pertanyaan konkret tersedia pada tasks.md: 2010–2017, Asia Tenggara, Indonesia, serta pemeriksaan 1993. Kunci dari Data PIC diterima; hasil pilot dan penetapan versi akhir masih diperlukan. |
+| Kunci jawaban | Diterima dari Fa’iz; dicatat pada answer-key.csv dan answer-key-source.md. Semua komponen cocok dengan agregat pilot. Pemetaan checksum ZIP, CSV asli, dan input exporter sudah dikonfirmasi Data PIC pada answer-key-source.md; tanggal/jam hitungan belum dicantumkan. |
+| Versi tugas | `tasks-0.2-review` untuk verifikasi/pilot; versi final ditetapkan setelah pilot. |
 | Durasi sesi dan batas waktu tugas | Ditetapkan setelah pilot. |
 | Akses, retensi, dan penarikan catatan | Disepakati sebelum persetujuan peserta diminta. |
 
 Round 1 dimulai setelah build, data, tugas, kunci jawaban, dan prosedur disepakati. Data sintetis digunakan untuk pengembangan dan pilot internal, bukan sebagai data studi resmi. Hasil tes otomatis dicatat sebagai validasi teknis, terpisah dari evaluasi peserta. Catatan studi sebelumnya, bila ada, diperiksa tanpa mengganti ID atau hasilnya.
+
+## Catatan build pilot
+
+Data yang diperiksa berasal dari file agregat pada commit `2c04728`, bukan CSV mentah. Metadata mencantumkan cakupan 1970–2017 tanpa 1993. Nilai validasi yang disampaikan Data PIC tidak menggantikan kunci untuk seluruh tugas studi.
+
+`classBreaks` pada aset pilot masih `[1]`, sehingga semua nilai positif berada dalam satu kelas warna. Sultan/Build Lead perlu meninjau kondisi ini sebelum build R1 dikunci. Perubahan encoding setelah pilot dicatat sebagai perubahan build; warna tidak diubah di tengah satu putaran.
+
+Build pilot belum otomatis menjadi build R1. Jika build berubah setelah pilot, simpan commit, versi data dan versi tugas yang benar-benar digunakan. Hasil pilot internal dipisahkan dari sesi peserta.
 
 ## Tugas
 
@@ -36,7 +44,7 @@ Round 1 dimulai setelah build, data, tugas, kunci jawaban, dan prosedur disepaka
 
 Instruksi peserta tersedia di [tasks.md](tasks.md). Tugas mencakup filtering periode/wilayah (I1), seleksi negara (I2), dan inspeksi tahun (I3). Hover dan reset tidak dihitung sebagai teknik tambahan.
 
-Negara dan tahun dipilih dari data asli yang sudah diverifikasi. Kasus nol digunakan hanya jika nol terkonfirmasi tersedia pada sumber. Bila tidak tersedia, keterbatasan tersebut dilaporkan. Instruksi dan rubrik dipertahankan pada kedua putaran; perubahan diberi versi dan dijelaskan dalam analisis.
+Tugas memakai periode 2010–2017, wilayah Asia Tenggara, dan Indonesia; C memeriksa 2017 serta 1993 pada periode 1993–2017. Negara/tahun telah dicocokkan dengan agregat kandidat pilot, dan kunci dari hitungan independen Data PIC telah diterima. Metode, pencocokan agregat, dan catatan checksum tersedia pada answer-key-source.md. Tidak ada baris nol eksplisit pada agregat ini. Kasus peserta menguji bahwa 1993 yang tidak tersedia tidak dapat dinyatakan nol; pembacaan nol eksplisit hanya tercakup pada tes teknis sintetis. Instruksi dan rubrik dipertahankan pada kedua putaran; perubahan diberi versi dan dijelaskan dalam analisis.
 
 ## Peserta dan pembagian sesi
 

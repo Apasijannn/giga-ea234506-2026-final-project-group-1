@@ -30,15 +30,12 @@ export function deriveModel({ loadState, meta, state, rangeError }) {
     return { ...period, status: 'invalid-period', message: 'Tahun Dari tidak boleh sesudah tahun Sampai.' };
   }
 
-  const calendar = [];
   const missingYears = [];
   let coveredIndex = 0;
-  for (let year = yearMin; year <= yearMax; year++) {
-    const covered = coveredYears[coveredIndex] === year;
-    if (covered) coveredIndex++;
-    const active = year >= startYear && year <= endYear;
-    if (active && !covered) missingYears.push(year);
-    calendar.push({ year, active, covered });
+  while (coveredIndex < coveredYears.length && coveredYears[coveredIndex] < startYear) coveredIndex++;
+  for (let year = startYear; year <= endYear; year++) {
+    if (coveredYears[coveredIndex] === year) coveredIndex++;
+    else missingYears.push(year);
   }
   const yearCount = endYear - startYear + 1;
   const coveredCount = yearCount - missingYears.length;
@@ -46,5 +43,5 @@ export function deriveModel({ loadState, meta, state, rangeError }) {
   const message = coveredCount === 0
     ? `Tidak ada tahun tercakup dalam periode ini (0 dari ${yearCount} tahun).`
     : `${coveredCount} dari ${yearCount} tahun tersedia.`;
-  return { ...period, status, message, calendar, yearCount, coveredCount, missingYears };
+  return { ...period, status, message, yearCount, coveredCount, missingYears };
 }

@@ -73,7 +73,7 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .time .yearbox{font:inherit;font-weight:700;color:inherit;width:5.2em;min-height:44px;padding:8px 6px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:6px;-moz-appearance:textfield}
 .time .yearbox::-webkit-inner-spin-button,.time .yearbox::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .time .yearbox[aria-invalid=true]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
-.range{position:relative;height:44px}
+.range{position:relative;height:44px;touch-action:none}
 .range .track,.range .fill{position:absolute;top:50%;height:4px;transform:translateY(-50%)}
 .range .track{left:10px;right:10px;background:#C9D3DE}
 .range .fill{background:var(--accent)}
@@ -294,6 +294,32 @@ function syncRange(){
 $('start').addEventListener('input',()=>{stop();state.start=Math.min(+$('start').value,state.end);render()});
 $('end').addEventListener('input',()=>{stop();state.end=Math.max(+$('end').value,state.start);render()});
 for(const id of ['start','end'])$(id).addEventListener('change',()=>announce('Period '+period(state.start,state.end)+'.'));
+const range=$('range');
+let overlapDrag=null;
+range.addEventListener('pointerdown',e=>{
+  if(state.start!==state.end||e.button!==0||!['start','end'].includes(e.target.id))return;
+  e.preventDefault();
+  overlapDrag={id:e.pointerId,x:e.clientX,year:state.start,target:e.target.id};
+  range.setPointerCapture(e.pointerId);
+});
+range.addEventListener('pointermove',e=>{
+  if(!overlapDrag||overlapDrag.id!==e.pointerId)return;
+  const delta=e.clientX-overlapDrag.x;
+  const year=Math.max(YMIN,Math.min(YMAX,overlapDrag.year+Math.round(delta/(range.clientWidth-22)*(YMAX-YMIN))));
+  const start=Math.min(year,overlapDrag.year),end=Math.max(year,overlapDrag.year);
+  if(start===state.start&&end===state.end)return;
+  stop();state.start=start;state.end=end;render();
+});
+function endOverlapDrag(e){
+  if(!overlapDrag||overlapDrag.id!==e.pointerId)return;
+  const target=state.start<overlapDrag.year?'start':state.end>overlapDrag.year?'end':overlapDrag.target;
+  overlapDrag=null;
+  if(e.type==='pointerup')$(target).focus({preventScroll:true});
+  announce('Period '+period(state.start,state.end)+'.');
+}
+range.addEventListener('pointerup',endOverlapDrag);
+range.addEventListener('pointercancel',endOverlapDrag);
+range.addEventListener('lostpointercapture',endOverlapDrag);
 /* Year boxes: applied on Enter or when focus leaves (change), not on every keystroke */
 function commitYear(which){
   const el=$(which+'In'),raw=el.value.trim(),y=Number(raw);

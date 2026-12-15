@@ -1,6 +1,6 @@
 # AI use declaration
 
-Global Incident Explorer · BANGKUBEHIND · EA234506
+Global Terrorist Attacks · BANGKUBEHIND · EA234506 Visualisasi Informasi
 
 - **Fa’iz Akbar Hizbullah []** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
 

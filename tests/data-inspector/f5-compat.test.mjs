@@ -57,6 +57,6 @@ test('reset clears detail and region change clears incompatible country',()=>{
  const store=countryStore();store.dispatch({type:'SET_REGION',regionId:'S'});
  const s=store.getSnapshot();assert.equal(s.state.countryId,null);
  const annual=buildAnnualSeries({startYear:1992,endYear:1995,annualTotals:[{year:1994,incidents:7},{year:1995,incidents:3}]});
- const m=deriveInspector(fromSharedSnapshot(s,annual));assert.equal(m.kind,'ready');assert.equal(m.label,'Wilayah S');assert.equal(m.ranking,'');
+ const m=deriveInspector(fromSharedSnapshot(s,annual));assert.equal(m.kind,'ready');assert.equal(m.label,s.regions.find(region=>region.regionId==='S').label);assert.equal(m.ranking,'');
  store.dispatch({type:'RESET'});assert.equal(store.getSnapshot().state.detailYear,null);
 });

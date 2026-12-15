@@ -11,7 +11,7 @@ function render(snapshot) {
   const model = deriveModel(snapshot);
   panel.render(model);
   retry.hidden = model.status !== 'load-error' && model.status !== 'metadata-error';
-  live.textContent = model.calendar
+  live.textContent = model.missingYears
     ? `${model.startYear}–${model.endYear}. ${model.message}${model.missingYears.length
       ? ` Tahun tidak tersedia: ${model.missingYears.join(', ')}.` : ''}`
     : model.message;

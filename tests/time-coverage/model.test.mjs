@@ -13,16 +13,13 @@ test('default inclusive period includes 1995 and reports 1993 as unavailable, no
   assert.equal(model.coveredCount, 3);
   assert.equal(model.yearCount, 4);
   assert.deepEqual(model.missingYears, [1993]);
-  assert.deepEqual(model.calendar[1], { year: 1993, covered: false, active: true });
   assert.equal(model.message, '3 dari 4 tahun tersedia.');
 });
 
-test('single-year period includes only that year without changing global coverage', () => {
+test('single-year period excludes missing years outside the active range', () => {
   const model = deriveModel(snapshot(1994, 1994));
-  assert.equal(model.coveredCount, 1);
-  assert.deepEqual(model.calendar.filter((year) => year.active).map((year) => year.year), [1994]);
+  assert.equal(model.message, '1 dari 1 tahun tersedia.');
   assert.deepEqual(model.missingYears, []);
-  assert.equal(model.calendar[3].covered, true);
 });
 
 test('period with no observations is valid but distinct from load failure', () => {
@@ -36,7 +33,7 @@ test('period with no observations is valid but distinct from load failure', () =
 test('reversed and out-of-bounds periods do not produce stale coverage', () => {
   const reversed = deriveModel(snapshot(1995, 1994));
   assert.equal(reversed.status, 'invalid-period');
-  assert.equal(reversed.calendar, undefined);
+  assert.equal(reversed.missingYears, undefined);
   assert.match(reversed.message, /Dari tidak boleh sesudah tahun Sampai/);
   const outOfBounds = deriveModel(snapshot(1991, 1994));
   assert.equal(outOfBounds.status, 'invalid-period');
@@ -54,7 +51,7 @@ test('shared store keeps the last valid query but F1 reports the attempted perio
   assert.equal(rejected.state.detailYear, 1995);
   assert.deepEqual([model.startYear, model.endYear], [1995, 1994]);
   assert.equal(model.status, 'invalid-period');
-  assert.equal(model.calendar, undefined);
+  assert.equal(model.missingYears, undefined);
 
   store.dispatch({ type: 'SET_PERIOD', startYear: 1994, endYear: 1994 });
   const corrected = store.getSnapshot();
@@ -74,14 +71,14 @@ test('missing or corrupt metadata blocks year controls and answers', () => {
     const model = deriveModel({ ...snapshot(1992, 1995), meta: badMeta });
     assert.equal(model.status, 'metadata-error');
     assert.equal(model.yearMin, undefined);
-    assert.equal(model.calendar, undefined);
+    assert.equal(model.missingYears, undefined);
   }
 });
 
 test('loading and fetch failure clear previous period answers', () => {
-  assert.equal(deriveModel({ ...snapshot(1992, 1995), loadState: 'loading' }).calendar, undefined);
+  assert.equal(deriveModel({ ...snapshot(1992, 1995), loadState: 'loading' }).missingYears, undefined);
   const error = deriveModel({ ...snapshot(1992, 1995), loadState: 'error' });
   assert.equal(error.status, 'load-error');
-  assert.equal(error.calendar, undefined);
+  assert.equal(error.missingYears, undefined);
   assert.match(error.message, /tidak dapat dimuat/);
 });

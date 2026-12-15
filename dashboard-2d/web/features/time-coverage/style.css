@@ -16,8 +16,7 @@
 .time-coverage [hidden] { display: none; }
 
 .time-coverage__header,
-.time-coverage__controls,
-.time-coverage__legend {
+.time-coverage__controls {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
@@ -45,62 +44,10 @@
 .time-coverage__controls :focus-visible { outline: 2px solid var(--coverage-accent); outline-offset: 3px; }
 .time-coverage__controls [aria-invalid='true'] { border-color: oklch(0.43 0.16 27); }
 
-.time-coverage .time-coverage__status { margin-block: 1.125rem 0.625rem; font-weight: 650; }
+.time-coverage .time-coverage__status { margin-block-start: 1.125rem; font-weight: 650; }
 .time-coverage__status[data-error='true'] { color: oklch(0.43 0.16 27); }
 
-.time-coverage__years {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.125rem, 1fr));
-  gap: 0.375rem;
-  padding: 0;
-  margin: 0 0 0.75rem;
-  list-style: none;
-}
-
-.time-coverage__years li,
-.time-coverage__mark {
-  border: 1px solid var(--coverage-border);
-  border-radius: 0.25rem;
-  background: var(--coverage-surface);
-}
-
-.time-coverage__years li {
-  min-block-size: 2.625rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  padding-block: 0.25rem;
-  font-size: 0.8125rem;
-  color: var(--coverage-muted);
-}
-
-.time-coverage [data-active='true'] { border-color: var(--coverage-accent); outline: 1px solid var(--coverage-accent); }
-.time-coverage__years [data-active='true'] { color: var(--coverage-ink); font-weight: 650; }
-.time-coverage [data-covered='true'] { background: var(--coverage-tint); }
-.time-coverage__years [data-covered='true']::after {
-  content: '';
-  inline-size: 0.375rem;
-  block-size: 0.375rem;
-  border-radius: 50%;
-  background: var(--coverage-accent);
-}
-
-.time-coverage [data-covered='false'] { border-style: dashed; }
-.time-coverage [data-covered='false'][data-active='true'] { border-style: solid; }
-.time-coverage [data-covered='false']::after {
-  content: '';
-  inline-size: 0.625rem;
-  block-size: 0.375rem;
-  border-inline: 1px solid currentColor;
-  transform: skewX(-28deg);
-}
-
-.time-coverage__legend { color: var(--coverage-muted); font-size: 0.8125rem; }
-.time-coverage__legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
-.time-coverage__mark { display: inline-grid; place-items: center; inline-size: 0.875rem; block-size: 0.875rem; }
-.time-coverage .time-coverage__missing { margin-block-start: 0.75rem; }
+.time-coverage .time-coverage__missing { margin-block-start: 0.25rem; color: var(--coverage-muted); }
 
 @media (max-width: 28rem) {
   .time-coverage { padding: 1rem; }

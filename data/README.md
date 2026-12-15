@@ -1,6 +1,8 @@
 # Sumber dan cakupan data
 
-Agregat dashboard bersumber dari [Global Terrorism Database (GTD)](https://www.start.umd.edu/data-tools/GTD), START, University of Maryland. [EULA START](https://www.start.umd.edu/gtd-terms) membedakan publikasi analisis atau visualisasi nonkomersial dari distribusi data sumber. Hanya agregat yang telah disetujui untuk publikasi yang masuk `dashboard-2d/web/data/`. Jangan publikasikan berkas GTD mentah, lampiran, atau data per kejadian.
+Agregat dashboard bersumber dari [Global Terrorism Database (GTD)](https://www.start.umd.edu/data-tools/GTD), START, University of Maryland. Hanya agregat yang masuk `dashboard-2d/web/data/`.
+
+Untuk rekonsiliasi atau kunci jawaban studi, [unduh CSV asli GTD v3](https://github.com/Apasijannn/giga-ea234506-2026-final-project-group-1/releases/download/gtd-2018-v3/globalterrorismdb_0718dist.csv) (rilis Juli 2018, 1970–2017, tidak mencakup 1993). CSV disimpan sebagai aset GitHub Release, bukan di riwayat Git atau folder web. Lihat [catatan rilis](https://github.com/Apasijannn/giga-ea234506-2026-final-project-group-1/releases/tag/gtd-2018-v3) untuk atribusi dan SHA-256, serta [ketentuan penggunaan START](https://www.start.umd.edu/gtd-terms) sebelum mendistribusikan ulang.
 
 [FAQ START](https://www.start.umd.edu/gtd-faqs#q9) menjelaskan bahwa kartu sumber 1993 hilang. Statistik 1993 yang dipulihkan ada di lampiran terpisah; jangan gabungkan statistik itu dengan tabel kejadian. Jika manifest rilis meliputi 1993 tetapi tabel utama tidak mencakupnya, jangan masukkan 1993 ke `coveredYears`. Total dari dashboard dan scene tugas lama bukan pengganti data country × region × year.
 

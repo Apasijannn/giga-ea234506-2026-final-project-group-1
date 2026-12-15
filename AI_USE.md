@@ -1,55 +1,13 @@
 # AI use declaration
 
-Global Incident Explorer · BANGKUBEHIND · EA234506
+Global Terrorist Attacks · BANGKUBEHIND · EA234506 Visualisasi Informasi
 
-Each member reviews their entry before submission. An empty field means the information is pending. If no AI tools were used, the member can state that explicitly.
+- **Fa’iz Akbar Hizbullah** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
 
-## Fa'iz Akbar Hizbullah · 5054241005
+- **Muhammad Dayyan Ghazanfar Latief** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
 
-| Item | Declaration |
-|---|---|
-| Tools and models |  |
-| Purpose and scope |  |
-| Material used or adapted |  |
-| Verification and limitations |  |
-| Member confirmation and date |  |
+- **Sultan Hamdi Jailani Daulay** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].
 
-## Muhammad Dayyan Ghazanfar Latief · 5054241036
+- **Sitti Aminah** — I used ChatGPT and Codex to assist with implementing F4, writing documentation, and preparing user evaluation materials. The code was checked through automated tests and browser checks.
 
-| Item | Declaration |
-|---|---|
-| Tools and models |  |
-| Purpose and scope |  |
-| Material used or adapted |  |
-| Verification and limitations |  |
-| Member confirmation and date |  |
-
-## Sultan Hamdi Jailani Daulay · 5054241013
-
-| Item | Declaration |
-|---|---|
-| Tools and models |  |
-| Purpose and scope |  |
-| Material used or adapted |  |
-| Verification and limitations |  |
-| Member confirmation and date |  |
-
-## Sitti Aminah · 5054241041
-
-| Item | Declaration |
-|---|---|
-| Tools and models |  |
-| Purpose and scope |  |
-| Material used or adapted |  |
-| Verification and limitations |  |
-| Member confirmation and date |  |
-
-## Muhammad Aditya Nugraha · 5054241004
-
-| Item | Declaration |
-|---|---|
-| Tools and models |  |
-| Purpose and scope |  |
-| Material used or adapted |  |
-| Verification and limitations |  |
-| Member confirmation and date |  |
+- **Muhammad Aditya Nugraha** — I used [tool/model] to assist with [tasks]. I reviewed and verified the output by [verification method].

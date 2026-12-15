@@ -16,21 +16,21 @@ All sessions are recorded as in person with completed status. All age 18+ and ve
 
 Task A covers the highest-ranking region globally and the highest-ranking country in Southeast Asia during 2010–2017. Task B checks Indonesia’s values in 2010 and 2017 and their difference. Task C checks Indonesia in 2017 and data availability for 1993.
 
-Independent success is defined as completed status, a score of 1, and assistance of none or repeat_only, following the rubric in plan.md. A score of 0,5 indicates a partially correct answer or a correct answer after assistance. SEQ uses a 1–7 scale, with higher scores indicating greater ease. Durations are measured in seconds and summarized using medians. All available official trials are included in the calculations.
+Independent success is defined as completed status, a score of 1, and assistance of none or repeat_only, following the rubric in plan.md. A score of 0.5 indicates a partially correct answer or a correct answer after assistance. SEQ uses a 1–7 scale, with higher scores indicating greater ease. Durations are measured in seconds and summarized using medians. All available official trials are included in the calculations.
 
 The CSV reuses session_id across rounds. Sessions and trials in this summary are matched using the session_id and participant_code pair to avoid mixing participants’ data.
 
 ## Internal pilot
 
-The pilot records two participants and six trials. Independent success is 0/2 for A, 2/2 for B, and 0/2 for C. P01 needed a hint on A and described 1993 as zero on C. P02 used the global ranking to answer the Southeast Asian country question on A and could not find the annual count on C. These notes indicate difficulties with control discovery, ranking scope, and interpreting missing data. The relationship to subsequent pilot improvements has not been recorded in change.md.
+The pilot records two participants and six trials. Independent success is 0/2 for A, 2/2 for B, and 0/2 for C. P01 needed a hint on A and described 1993 as zero on C. P02 used the global ranking to answer the Southeast Asian country question on A and could not find the annual count on C. These notes indicate difficulties with control discovery, ranking scope, and interpreting missing data. Pilot observations are documented separately in change.md; no separate post-pilot revision is established by the session records because pilot and Round 1 share the same recorded build.
 
 ## Round 1
 
 | Task | Independent success | Median duration (seconds) | Median SEQ | Mean score |
 |---|---|---|---|---|
-| A | 1/5 | 94 | 3 | 0,5 |
-| B | 2/5 | 73 | 3 | 0,7 |
-| C | 2/5 | 54 | 4 | 0,7 |
+| A | 1/5 | 94 | 3 | 0.5 |
+| B | 2/5 | 73 | 3 | 0.7 |
+| C | 2/5 | 54 | 4 | 0.7 |
 
 Overall, 5/15 trials meet the independent success criteria. The median duration per trial is 69 seconds and the median total time for three tasks per participant is 231 seconds. This total excludes consent, breaks, and discussion outside task measurement.
 
@@ -53,7 +53,7 @@ The recorded Round 2 build differs from Round 1. The following changes within th
 | `5e432b2` | Fix for dragging when year slider handles overlap |
 | `38cd116` | Year detail card on trend chart hover |
 
-This history shows implementation changes, but change.md remains a template. No explicit mapping is available from participant findings to diagnosis, PIC, revision decisions, and retesting. This summary therefore does not claim that any specific change demonstrably caused improved results. Revision notes need to be completed with trial evidence and the rationale for team decisions.
+change.md now records the team’s mapping from participant findings to diagnoses, owners, revisions, and Round 2 observations. The commit table above identifies additional code changes and is not a complete list of the design revisions. Team diagnoses and revision claims are distinct from directly recorded participant answers; this unpaired study does not prove that a specific change caused an improvement.
 
 Commit `5cc3b81`, which adds the total incident count to the trend, comes after the recorded R2 build. That change is not included as part of the R2 version in this analysis.
 
@@ -61,16 +61,16 @@ Commit `5cc3b81`, which adds the total incident count to the trend, comes after 
 
 | Task | Independent success | Median duration (seconds) | Median SEQ | Mean score |
 |---|---|---|---|---|
-| A | 2/5 | 74 | 4 | 0,7 |
-| B | 4/5 | 49 | 5 | 0,9 |
-| C | 3/5 | 44 | 5 | 0,8 |
+| A | 2/5 | 74 | 4 | 0.7 |
+| B | 4/5 | 49 | 5 | 0.9 |
+| C | 3/5 | 44 | 5 | 0.8 |
 
 Overall, 9/15 trials meet the independent success criteria. The median duration per trial is 54 seconds and the median total time for three tasks per participant is 172 seconds. S08 received repeat_only on B and scored 1, so the trial still counts as independent under the rubric.
 
 The following issues remain recorded.
 
-- **Ranking within a region.** S07 selected Iraq from the global ranking. S08 and S10 could not find a ranking specific to Southeast Asia. All three scored 0,5 on A with the scope category.
-- **Reading counts with the keyboard.** S08 could not read the exact annual value on C. The status of 1993 was still answered correctly, so the C score was 0,5.
+- **Ranking within a region.** S07 selected Iraq from the global ranking. S08 and S10 could not find a ranking specific to Southeast Asia. All three scored 0.5 on A with the scope category.
+- **Reading counts with the keyboard.** S08 could not read the exact annual value on C. The status of 1993 was still answered correctly, so the C score was 0.5.
 - **Understanding missing data.** S09 still answered zero for 1993 on C.
 - **Change between years.** S10 again reported a change of 27 incidents on B, with correct endpoints.
 

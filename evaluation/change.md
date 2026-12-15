@@ -13,7 +13,9 @@ This file traces each participant finding from the task, through the evidence an
 | Tasks | `tasks-0.2-review` (A, B, C in that order) | Same |
 | Input modes | Mouse 4, keyboard 1 | Mouse 4, keyboard 1 |
 
-Records: `sessions.csv` and `trials.csv`. Pilot sessions P01–P02 (14 Dec 2026, build `b49088a`) are not counted below.
+Records: `sessions.csv` and `trials.csv`. Pilot sessions P01–P02 (15 Dec 2026, build `b49088a`) are not counted below.
+
+Build identifiers follow sessions.csv. `before.html` is a reconstruction, not a preserved original session artifact; do not treat its later addition as evidence of the exact page served during Round 1. Diagnoses and design decisions below are team records, while counts and answer observations can be checked against trials.csv. The CSVs do not record the session URL or browser.
 
 ## Summary
 
@@ -22,8 +24,8 @@ Records: `sessions.csv` and `trials.csv`. Pilot sessions P01–P02 (14 Dec 2026,
 | F-01 | Region totals hard to find | A/T1 correct 2/5 | 5/5 | Resolved in this sample |
 | F-02 | Difference between two years read wrongly | B/difference correct 2/5 | 4/5 | Improved; one error remains |
 | F-03 | Unavailable year 1993 read as zero | C/Y2 correct 2/5 | 4/5 | Improved; one error remains |
-| F-04 | Highest country within a region not found | A/T2 correct 4/5 | 2/5 | New in Round 2; open |
-| F-05 | Exact yearly value not read with the keyboard | C/Y1 correct 5/5 | 4/5 (keyboard user failed) | New in Round 2; open |
+| F-04 | Highest country within a region not found | A/T2 correct 4/5 | 2/5 | Observed in Round 2; open |
+| F-05 | Exact yearly value not read with the keyboard | C/Y1 correct 5/5 | 4/5 (keyboard user failed) | Observed in Round 2; open |
 
 ## F-01 Region totals hard to find
 
@@ -78,7 +80,7 @@ Records: `sessions.csv` and `trials.csv`. Pilot sessions P01–P02 (14 Dec 2026,
 | Evidence source | Round 2, task A, component T2: R2-S07-A, R2-S08-A, R2-S10-A |
 | Context | Build `38cd116` (`index.html`), tasks-0.2-review, mouse and keyboard |
 | Observation | Only 2 of 5 named the Philippines as the highest country in Southeast Asia (Round 1: 4 of 5). R2-S07-A answered Iraq from the global ranking; R2-S08-A and R2-S10-A could not find a ranking within Southeast Asia. All three were coded as scope errors. |
-| Diagnosis | The revised side list ranks all countries globally. Selecting a region greys out other countries on the map but does not filter or re-rank the country list, so the regional answer has to be read from the map or by searching. This side effect came with the F-01 revision. |
+| Diagnosis | The revised side list ranks all countries globally. Selecting a region greys out other countries on the map but does not filter or re-rank the country list, so the regional answer has to be read from the map or by searching. The team associates this issue with the F-01 revision; the participant records alone do not establish causation. |
 | Owner | Side list: Sultan (F3); region filter: Dayyan (F2). Priority: high. |
 | Revision | Not made before the freeze. Proposed: when one region is selected, rank the countries inside that region (or add a "Countries in selected region" filter to Show). |
 | Revised version | None |

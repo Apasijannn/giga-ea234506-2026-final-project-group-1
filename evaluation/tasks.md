@@ -1,9 +1,9 @@
 # Evaluation tasks
 
 **Version:** tasks-0.2-review
-**Status:** the answer key from the Data PIC has been received; awaiting the pilot and confirmation of the Round 1 version.
+**Status:** task and answer-key reference for the recorded pilot and two evaluation rounds. The version identifier is retained; sessions.csv does not record a task version.
 
-Tasks use the GTD START-UMD/gtd v3 aggregate, July 2018 Release. The pilot build specified by the Build Lead is `2c04728`. The final task version will be established after the pilot is completed and the Round 1 build is confirmed. The instructions below do not name controls or reveal answers.
+Tasks use the GTD START-UMD/gtd v3 aggregate, July 2018 Release. The earlier candidate was `2c04728`. sessions.csv records `b49088a` for the pilot and Round 1, and `38cd116` for Round 2. change.md reports that the task wording and scoring were unchanged. No unrecorded final version is assigned retrospectively. The instructions below do not name controls or reveal answers.
 
 ## A. Highest-ranking region and country
 
@@ -23,7 +23,7 @@ The assessment components are the 2010 value, the 2017 value, and the direction/
 
 Y1 assesses the 2017 count and status. Y2 assesses the 1993 status and the distinction between unavailable data and zero. The period for C differs from A/B so both years can be accessed. Assessment follows the independent answer key, rather than dashboard readings alone.
 
-The pilot candidate aggregate has no explicit zero rows. Actual zero values are not tested as a participant case in this design; this coverage remains documented through synthetic technical tests. An absent row is not treated as zero.
+The inspected aggregate has no explicit zero rows. Actual zero values are not tested as a participant case in this design; this coverage remains documented through synthetic technical tests. An absent row is not treated as zero.
 
 ## Question after each task
 
@@ -33,4 +33,4 @@ The pilot candidate aggregate has no explicit zero rows. Actual zero values are 
 
 Start each task from the same default state as specified in plan.md. Read the instructions verbatim without pointing to dropdowns, tables, chart points, or tooltips. Record subanswers separately: A/T1, A/T2, B/awal, B/akhir, B/arah_selisih, C/Y1, C/Y2.
 
-The internal answer key is in answer-key.csv and is not provided to participants. Fa’iz has supplied the key for each component based on SQLite calculations directly from the source CSV. Methods and source notes are in answer-key-source.md; the key is not shown to participants. If the pilot requires changes, assign a new version and use the same instructions and rubric in both official rounds.
+The internal answer key is in answer-key.csv and is not provided to participants. Fa’iz has supplied the key for each component based on SQLite calculations directly from the source CSV. Methods and source notes are in answer-key-source.md; the key is not shown to participants. The current English wording is documentation; the language and exact wording delivered in each session are not recorded in the CSVs. Any future instruction or rubric changes must receive a new version.

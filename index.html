@@ -85,7 +85,6 @@ label{font-size:14px;font-weight:600;display:grid;gap:4px;min-width:0}
 .range input:focus-visible{outline:none}
 .range input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--accent);outline-offset:2px}
 .range input:focus-visible::-moz-range-thumb{outline:3px solid var(--accent);outline-offset:2px}
-.coverage{font-size:14px;color:var(--text-2)}
 
 /* Trend below the map */
 .trend{border-top:1px solid var(--rule);margin-top:16px;padding-top:16px}
@@ -186,7 +185,6 @@ footer{font-size:14px;color:var(--text-2);padding:20px 0 40px}
         <input class="yearbox" type="number" id="endIn" inputmode="numeric" aria-label="End year, type a number" aria-describedby="yearHelp">
       </div>
       <p class="sr" id="yearHelp"></p>
-      <p class="coverage" id="coverage"></p>
 
       <div class="trend">
         <div class="kicker">CHANGE OVER TIME</div>
@@ -584,8 +582,6 @@ function renderTrend(){
 function render(){
   syncRange();
   $('titleYears').textContent=period(state.start,state.end);
-  const miss=YEARS.filter(y=>y>=state.start&&y<=state.end&&!COVERED.has(y));
-  $('coverage').textContent=miss.length?'Not available in source: '+miss.join(', ')+'.':'Every year in this period is covered by the source.';
   renderMap();renderList();renderTrend();
 }
 let statusTimer=null;
